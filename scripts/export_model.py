@@ -90,38 +90,58 @@ def _framing(scene, cam, parts):
 
 def render_previews(parts, out_dir, slug):
     scene, cam = _setup_scene()
+    focus_parts = [o for o in parts if o.name.startswith((
+        "Head", "Muzzle", "Nose", "Jaw", "Cheek", "Ear", "Eye",
+        "Harness", "Rune", "ShoulderClasp", "Neck",
+    ))]
+    if not focus_parts:
+        raise SystemExit("Head/harness close-up has no focus meshes")
     views = {
-        "front": ((0, -2.9, 0.68), (0, 0, 0.64)),
-        "three-quarter": ((1.9, -2.2, 1.15), (0, 0, 0.62)),
-        "back": ((0, 2.9, 0.68), (0, 0, 0.64)),
+        "front": ((0, -2.9, 0.68), (0, 0, 0.64), parts, 50),
+        "side": ((3.2, 0, 0.76), (0, 0, 0.64), parts, 50),
+        "three-quarter": ((1.9, -2.2, 1.15), (0, 0, 0.62), parts, 50),
+        "back": ((0, 2.9, 0.68), (0, 0, 0.64), parts, 50),
+        "rear-three-quarter": ((1.9, 2.2, 1.15), (0, 0, 0.62), parts, 50),
+        "head-harness-closeup": ((0.85, -1.7, 1.15), (0, -0.70, 0.90), focus_parts, 85),
     }
-    # views are tuned for a ~1.3 m figure; scale the camera distance for bigger/wider models
     pts = [o.matrix_world @ v.co for o in parts for v in o.data.vertices]
-    size = max(max(p.x for p in pts) - min(p.x for p in pts), max(p.z for p in pts))
-    k = max(1.0, size / 1.45)
+    spans = (
+        max(p.x for p in pts) - min(p.x for p in pts),
+        max(p.y for p in pts) - min(p.y for p in pts),
+        max(p.z for p in pts) - min(p.z for p in pts),
+    )
+    k = max(1.0, max(spans) / 1.45)
     results = []
-    for view, (loc, target) in views.items():
-        target = Vector(target) * k
-        base_location = Vector(loc) * k
-        # Fit each view independently. Wider quadrupeds need more room than the
-        # original humanoid presets; move the camera back without changing its aim.
+    for view, (loc, target, frame_parts, lens) in views.items():
+        closeup = view == "head-harness-closeup"
+        target = Vector(target) if closeup else Vector(target) * k
+        base_location = Vector(loc) if closeup else Vector(loc) * k
+        cam.data.lens = lens
+        scene.render.resolution_x = 1000 if closeup else 800
+        scene.render.resolution_y = 1000 if closeup else 800
         in_frame = False
-        for attempt in range(10):
-            distance_scale = 1.0 + attempt * 0.18
+        for attempt in range(14):
+            distance_scale = 1.0 + attempt * 0.14
             cam.location = target + (base_location - target) * distance_scale
             _look_at(cam, target)
             bpy.context.view_layer.update()
-            x0, x1, y0, y1 = _framing(scene, cam, parts)
+            x0, x1, y0, y1 = _framing(scene, cam, frame_parts)
             in_frame = x0 > 0.025 and x1 < 0.975 and y0 > 0.025 and y1 < 0.975
             if in_frame:
                 break
         if not in_frame:
-            raise SystemExit(f"Preview '{view}' still clips after adaptive framing: x={x0:.3f}..{x1:.3f} y={y0:.3f}..{y1:.3f}")
+            raise SystemExit(
+                f"Preview '{view}' clips after adaptive framing: "
+                f"x={x0:.3f}..{x1:.3f} y={y0:.3f}..{y1:.3f}"
+            )
         path = os.path.abspath(os.path.join(out_dir, f"{slug}-{view}.png"))
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
         if not os.path.isfile(path) or os.path.getsize(path) < 10_000:
             raise SystemExit(f"Preview render failed or is suspiciously small: {path}")
-        results.append({"view": view, "file": os.path.basename(path),
-                        "frame_extent": [round(v, 3) for v in (x0, x1, y0, y1)]})
+        results.append({
+            "view": view, "file": os.path.basename(path),
+            "frame_extent": [round(v, 3) for v in (x0, x1, y0, y1)],
+            "focus_meshes": len(frame_parts),
+        })
     return results
