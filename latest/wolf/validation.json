@@ -25,12 +25,12 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "11627200 bytes"
+      "detail": "11690448 bytes"
     },
     {
       "check": "expected_parts_present",
       "pass": true,
-      "detail": "28 parts"
+      "detail": "34 parts"
     },
     {
       "check": "geometry_finite",
@@ -108,6 +108,26 @@
       "detail": "Blender -Y is the forward direction"
     },
     {
+      "check": "wolf_adult_head_scale",
+      "pass": true,
+      "detail": "head width 0.317 m; head height 0.221 m"
+    },
+    {
+      "check": "wolf_muzzle_projection",
+      "pass": true,
+      "detail": "nose-to-skull projection 0.390 m"
+    },
+    {
+      "check": "wolf_harness_seated_on_chest",
+      "pass": true,
+      "detail": "leather band and gold edging are present at the front of the chest"
+    },
+    {
+      "check": "wolf_left_right_paw_separation",
+      "pass": true,
+      "detail": "left and right paws remain on their respective sides"
+    },
+    {
       "check": "skin_in_glb",
       "pass": true,
       "detail": "1 skins, 96 skinned primitives"
@@ -126,6 +146,11 @@
       "check": "meshes_bound_to_armature",
       "pass": true,
       "detail": "all meshes skinned"
+    },
+    {
+      "check": "wolf_vertex_weights_normalized",
+      "pass": true,
+      "detail": "all imported vertices sum to 1.0"
     },
     {
       "check": "quadruped_rig_structure",
@@ -225,7 +250,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 11627200,
+    "bytes": 11690448,
     "meshes": 96,
     "mesh_nodes": [
       "BackFur_0",

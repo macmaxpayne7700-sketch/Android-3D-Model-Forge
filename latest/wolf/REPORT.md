@@ -1,6 +1,6 @@
 # Model report: Nordic Wolf
 
-**Validation: PASS** — 44/44 checks passed
+**Validation: PASS** — 49/49 checks passed
 
 | Property | Value |
 |---|---|
@@ -13,7 +13,7 @@
 | Vertices / triangles (GLB) | 239176 / 477968 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights |
 | Rig | 21 bones, constrained blended per-vertex skinning |
-| GLB size | 11355 KB |
+| GLB size | 11416 KB |
 
 ## Checks
 
@@ -21,8 +21,8 @@
 - ✅ `glb_structure_valid` 96 meshes, 239176 verts, 477968 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 11627200 bytes
-- ✅ `expected_parts_present` 28 parts
+- ✅ `size_reasonable` 11690448 bytes
+- ✅ `expected_parts_present` 34 parts
 - ✅ `geometry_finite` 
 - ✅ `bbox_nonzero` size (0.675, 2.075, 1.236) m
 - ✅ `scale_usable` height 1.236 m (expected 0.5-3.0)
@@ -38,10 +38,15 @@
 - ✅ `wolf_front_hind_separation` front centre y -0.485, hind centre y 0.225
 - ✅ `wolf_tail_behind_body` tail y 0.475, body y 0.060
 - ✅ `wolf_nose_faces_forward` Blender -Y is the forward direction
+- ✅ `wolf_adult_head_scale` head width 0.317 m; head height 0.221 m
+- ✅ `wolf_muzzle_projection` nose-to-skull projection 0.390 m
+- ✅ `wolf_harness_seated_on_chest` leather band and gold edging are present at the front of the chest
+- ✅ `wolf_left_right_paw_separation` left and right paws remain on their respective sides
 - ✅ `skin_in_glb` 1 skins, 96 skinned primitives
 - ✅ `armature_present` 1 armatures
 - ✅ `expected_bones` 21 bones
 - ✅ `meshes_bound_to_armature` all meshes skinned
+- ✅ `wolf_vertex_weights_normalized` all imported vertices sum to 1.0
 - ✅ `quadruped_rig_structure` four articulated paw chains present
 - ✅ `wolf_tail_chain` three independently articulated tail segments
 - ✅ `wolf_deform_front_upper_L` 3787 weighted vertices; movement 0.0712 m; torso drift 0.0000 m
