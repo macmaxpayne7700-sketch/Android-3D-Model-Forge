@@ -162,13 +162,28 @@ def build(a, material, part):
     # Norse leather chest harness, gold edging and rune-like medallion.
     # Curved leather ribbons follow the chest surface; no straight rods through the torso.
     def strap(name, path, width, mat, bone):
+        # Closed, volumetric leather ribbon. A zero-thickness strip can lose its
+        # joint weights during glTF export, so give it a real 12 mm thickness.
+        thickness = 0.012
         verts, faces = [], []
         for x, y, z in path:
-            verts.extend([(x, y - 0.006, z - width * 0.5),
-                          (x, y - 0.006, z + width * 0.5)])
+            verts.extend([
+                (x, y - thickness * 0.5, z - width * 0.5),
+                (x, y - thickness * 0.5, z + width * 0.5),
+                (x, y + thickness * 0.5, z - width * 0.5),
+                (x, y + thickness * 0.5, z + width * 0.5),
+            ])
         for i in range(len(path) - 1):
-            a0 = 2 * i
-            faces.append((a0, a0 + 1, a0 + 3, a0 + 2))
+            a = 4 * i
+            b = a + 4
+            faces.extend([
+                (a, a + 1, b + 1, b),
+                (a + 2, b + 2, b + 3, a + 3),
+                (a, b, b + 2, a + 2),
+                (a + 1, a + 3, b + 3, b + 1),
+            ])
+        faces.extend([(0, 2, 3, 1),
+                      tuple(4 * (len(path) - 1) + j for j in (0, 1, 3, 2))])
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(verts, [], faces)
         mesh.update()
