@@ -37,9 +37,24 @@ def bones():
 
 
 def build(a, material, part):
-    coat = material("Silver frost coat", a.skin or "#C9D4DF", 0.78)
-    shadow = material("Slate underfur", "#647789", 0.88)
-    white = material("Snow highlights", "#F1F6FA", 0.72)
+    coat = material("Silver frost coat", a.skin or "#AEBECC", 0.82)
+    # Fine procedural grain catches the light like short guard fur without cartoon spikes.
+    coat_nodes = coat.node_tree.nodes
+    coat_links = coat.node_tree.links
+    coat_bsdf = coat_nodes.get("Principled BSDF")
+    fur_noise = coat_nodes.new("ShaderNodeTexNoise")
+    fur_noise.inputs["Scale"].default_value = 145.0
+    fur_noise.inputs["Detail"].default_value = 2.4
+    fur_noise.inputs["Roughness"].default_value = 0.72
+    fur_bump = coat_nodes.new("ShaderNodeBump")
+    fur_bump.inputs["Strength"].default_value = 0.19
+    fur_bump.inputs["Distance"].default_value = 0.012
+    fur_coord = coat_nodes.new("ShaderNodeTexCoord")
+    coat_links.new(fur_coord.outputs["Generated"], fur_noise.inputs["Vector"])
+    coat_links.new(fur_noise.outputs["Fac"], fur_bump.inputs["Height"])
+    coat_links.new(fur_bump.outputs["Normal"], coat_bsdf.inputs["Normal"])
+    shadow = material("Slate underfur", "#536A7D", 0.88)
+    white = material("Snow highlights", "#DCE6EF", 0.76)
     dark = material("Charcoal details", "#202B37", 0.48)
     gold = material("Aged Norse gold", "#B88A42", 0.34)
     blue = material("Glacial blue eyes", "#36C9F4", 0.18)
@@ -112,15 +127,15 @@ def build(a, material, part):
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.095, 0.085, 0.12), (sx * 0.17, -0.58, 1.075), coat, "head", (sx * -12, 0, sx * -8))
-        P.append(part(f"EarTip_{side}", "cone", (0.105, 0.11, 0.19),
-                      (sx * 0.155, -0.57, 1.145), coat, "head",
-                      rot=(sx * -10, 0, sx * -12), segments=16))
+        ell(f"EarBase_{side}", (0.078, 0.072, 0.095), (sx * 0.155, -0.58, 1.065), coat, "head", (sx * -12, 0, sx * -8))
+        P.append(part(f"EarTip_{side}", "cone", (0.082, 0.085, 0.145),
+                      (sx * 0.150, -0.57, 1.125), coat, "head",
+                      rot=(sx * -10, 0, sx * -12), segments=20, subsurf=1))
         ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
-        ell(f"EyeSocket_{side}", (0.046, 0.014, 0.034), (sx * 0.125, -0.752, 0.985), dark, "head")
-        ell(f"Eye_{side}", (0.025, 0.012, 0.023), (sx * 0.125, -0.762, 0.985), blue, "head")
-        ell(f"EyeGlint_{side}", (0.006, 0.004, 0.007), (sx * 0.120, -0.771, 0.994), white, "head")
+        ell(f"EyeSocket_{side}", (0.034, 0.012, 0.025), (sx * 0.118, -0.752, 0.985), dark, "head")
+        ell(f"Eye_{side}", (0.014, 0.009, 0.014), (sx * 0.118, -0.761, 0.985), blue, "head")
+        ell(f"EyeGlint_{side}", (0.0035, 0.003, 0.004), (sx * 0.115, -0.768, 0.990), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -226,3 +241,68 @@ def build(a, material, part):
             (sx * 0.245, -0.43, 0.85), gold, "neck")
 
     return P
+
+
+
+def fuse_anatomy(parts):
+    """Voxel-union overlapping anatomical volumes so the wolf reads as one animal, not capsules."""
+    coat = next((mat for obj in parts for mat in obj.data.materials
+                 if mat and mat.name == "Silver frost coat"), None)
+    if coat is None:
+        raise RuntimeError("Silver frost coat material is missing")
+
+    def merge(names, merged_name, region, voxel_size):
+        selected = [obj for obj in parts if obj.name in set(names)]
+        if len(selected) < 2:
+            raise RuntimeError(f"Cannot fuse {merged_name}: missing source meshes")
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in selected:
+            obj.select_set(True)
+        active = selected[0]
+        bpy.context.view_layer.objects.active = active
+        bpy.ops.object.join()
+        active.name = merged_name
+        active.data.name = merged_name
+        active.data.remesh_mode = "VOXEL"
+        active.data.remesh_voxel_size = voxel_size
+        active.data.remesh_voxel_adaptivity = 0.0
+        bpy.ops.object.voxel_remesh()
+        if not active.data.vertices:
+            raise RuntimeError(f"Voxel union produced an empty mesh: {merged_name}")
+        active.data.materials.clear()
+        active.data.materials.append(coat)
+        for poly in active.data.polygons:
+            poly.material_index = 0
+            poly.use_smooth = True
+        relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
+        relax.factor = 0.42
+        relax.iterations = 3
+        bpy.context.view_layer.objects.active = active
+        bpy.ops.object.modifier_apply(modifier=relax.name)
+        active["wolf_region"] = region
+        active["bone"] = "spine"
+        parts[:] = [obj for obj in parts if obj not in selected]
+        parts.append(active)
+
+    merge(
+        ["Body", "Ribcage", "Hindquarters", "Shoulder_Mane", "Neck"]
+        + [f"Ruff_{i}" for i in range(7)]
+        + [f"BackFur_{i}" for i in range(9)],
+        "Body", "torso", 0.014,
+    )
+    merge(
+        ["Head", "Cheek_L", "Cheek_R", "Muzzle"]
+        + [f"CheekFur_{side}_{i}" for side in ("L", "R") for i in range(3)],
+        "Head", "head", 0.010,
+    )
+    for side in ("L", "R"):
+        merge(
+            [f"FrontLegUpper_{side}", f"FrontLegLower_{side}"],
+            f"FrontLegUpper_{side}", f"front_leg.{side}", 0.010,
+        )
+        merge(
+            [f"HindLegUpper_{side}", f"HindLegLower_{side}"],
+            f"HindLegUpper_{side}", f"hind_leg.{side}", 0.010,
+        )
+    bpy.ops.object.select_all(action="DESELECT")
+    return parts
