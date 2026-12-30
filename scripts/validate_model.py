@@ -171,7 +171,7 @@ def main():
         if arms:
             arm = arms[0]
             names = {b.name for b in arm.data.bones}
-            expected_bones = (["root", "pelvis", "spine", "neck", "head", "jaw", "tail"] +
+            expected_bones = (["root", "pelvis", "spine", "neck", "head", "jaw", "tail", "tail_mid", "tail_tip"] +
                               [f"{leg}_{joint}.{side}" for leg in ("front", "hind")
                                for joint in ("upper", "lower", "paw") for side in ("L", "R")]) if a.model_type == "wolf" else EXPECTED_BONES
             miss_b = [b for b in expected_bones if b not in names]
@@ -182,6 +182,9 @@ def main():
             if not miss_b and a.model_type == "wolf":
                 c.add("quadruped_rig_structure", all(f"{leg}_paw.{side}" in names for leg in ("front", "hind") for side in ("L", "R")),
                       "four articulated paw chains present")
+                c.add("wolf_tail_chain", all(n in names for n in ("tail", "tail_mid", "tail_tip")),
+                      "three independently articulated tail segments")
+                wolf_deformation_checks(c, arm, meshes)
             elif not miss_b:
                 W = arm.matrix_world
                 hp = {n: W @ arm.data.bones[n].head_local for n in EXPECTED_BONES}
@@ -195,6 +198,68 @@ def main():
             rig_info = {"bones": sorted(names), "skins": summary["skins"]}
     return finish(a, c, summary, rig_info, height=height, size=size, lo=lo, hi=hi)
 
+
+
+def _wolf_mesh_group_points(meshes, group, min_weight=0.15):
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = []
+    for obj in meshes.values():
+        vg = obj.vertex_groups.get(group)
+        if vg is None:
+            continue
+        ev = obj.evaluated_get(dg)
+        for vertex in obj.data.vertices:
+            if any(g.group == vg.index and g.weight >= min_weight for g in vertex.groups):
+                out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
+    return out
+
+
+def _wolf_torso_points(meshes):
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = []
+    for name in ("Body", "Ribcage", "Hindquarters", "Belly"):
+        obj = meshes.get(name)
+        if obj is None:
+            continue
+        ev = obj.evaluated_get(dg)
+        out.extend(ev.matrix_world @ ev.data.vertices[v.index].co for v in obj.data.vertices)
+    return out
+
+
+def _wolf_point_centroid(points):
+    return sum(points, Vector()) / len(points) if points else Vector()
+
+
+def wolf_deformation_checks(c, arm, meshes):
+    """Test the exported GLB skin itself: every paw chain, head/jaw and articulated tail."""
+    joints = (
+        "front_upper.L", "front_lower.L", "front_paw.L",
+        "front_upper.R", "front_lower.R", "front_paw.R",
+        "hind_upper.L", "hind_lower.L", "hind_paw.L",
+        "hind_upper.R", "hind_lower.R", "hind_paw.R",
+        "head", "jaw", "tail", "tail_mid", "tail_tip",
+    )
+    for name in joints:
+        pb = arm.pose.bones.get(name)
+        before = _wolf_mesh_group_points(meshes, name)
+        torso_before = _wolf_torso_points(meshes)
+        if pb is None or not before or not torso_before:
+            c.add(f"wolf_deform_{name.replace('.', '_')}", False,
+                  "missing bone, weighted vertices, or torso sample")
+            continue
+        original = pb.rotation_euler.copy()
+        pb.rotation_mode = "XYZ"
+        pb.rotation_euler = (math.radians(18), 0, 0)
+        bpy.context.view_layer.update()
+        after = _wolf_mesh_group_points(meshes, name)
+        torso_after = _wolf_torso_points(meshes)
+        pb.rotation_euler = original
+        bpy.context.view_layer.update()
+        moved = (_wolf_point_centroid(after) - _wolf_point_centroid(before)).length if after else 0.0
+        drift = max(((b - a).length for a, b in zip(torso_before, torso_after)), default=0.0)
+        ok = len(before) == len(after) and moved > 0.002 and drift < 0.002
+        c.add(f"wolf_deform_{name.replace('.', '_')}", ok,
+              f"{len(before)} weighted vertices; movement {moved:.4f} m; torso drift {drift:.4f} m")
 
 
 def wolf_geometry_checks(c, B, lo, hi, size, height):
