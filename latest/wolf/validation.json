@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "9593452 bytes"
+      "detail": "9625080 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,7 +40,7 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.642, 1.955, 1.236) m"
+      "detail": "size (0.642, 1.89, 1.236) m"
     },
     {
       "check": "scale_usable",
@@ -55,12 +55,12 @@
     {
       "check": "centered",
       "pass": true,
-      "detail": "center x 0.0000, y -0.0121"
+      "detail": "center x 0.0000, y 0.0204"
     },
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.236, depth 1.955 m"
+      "detail": "height 1.236, depth 1.890 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,12 +70,12 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 1.955, width 0.642, height 1.236 m"
+      "detail": "length 1.890, width 0.642, height 1.236 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
       "pass": true,
-      "detail": "nose y -0.965, torso y 0.060"
+      "detail": "nose y -0.900, torso y 0.060"
     },
     {
       "check": "wolf_muzzle_ahead_of_head",
@@ -135,7 +135,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 9593452,
+    "bytes": 9625080,
     "meshes": 82,
     "mesh_nodes": [
       "BackFur_0",
@@ -262,12 +262,12 @@
     "height": 1.2355,
     "size_xyz": [
       0.6424,
-      1.9553,
+      1.8903,
       1.2355
     ],
     "bbox_min": [
       -0.3212,
-      -0.9897,
+      -0.9247,
       0.003
     ],
     "bbox_max": [
