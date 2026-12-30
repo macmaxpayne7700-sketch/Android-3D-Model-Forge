@@ -247,7 +247,136 @@ def auto_weights(obj, bone_list):
                 groups[n].add([v.index], w / total, "REPLACE")
 
 
-def build_rig(parts, bone_list):
+
+
+def _wolf_weight_candidates(obj):
+    """Keep wolf influences inside the anatomical chain; never use global nearest-bone weights."""
+    n = obj.name
+    side = "L" if "_L" in n else "R"
+    if n in {"Body", "Belly"}:
+        return ["pelvis", "spine"]
+    if n == "Ribcage" or n == "Shoulder_Mane":
+        return ["spine", "neck"]
+    if n == "Hindquarters":
+        return ["pelvis", "spine"]
+    if n == "Neck":
+        return ["spine", "neck"]
+    if n == "Head" or n.startswith(("Cheek_", "Ear", "Eye", "Muzzle", "Nose")):
+        return ["neck", "head"] if not n.startswith(("Muzzle", "Nose")) else ["head", "jaw"]
+    if n == "Jaw":
+        return ["head", "jaw"]
+    if n.startswith(("FrontLegUpper_",)):
+        return ["spine", f"front_upper.{side}"]
+    if n.startswith(("FrontLegLower_",)):
+        return [f"front_upper.{side}", f"front_lower.{side}"]
+    if n.startswith(("FrontPaw_", "FrontToe_", "FrontClaw_")):
+        return [f"front_lower.{side}", f"front_paw.{side}"]
+    if n.startswith(("HindLegUpper_",)):
+        return ["pelvis", f"hind_upper.{side}"]
+    if n.startswith(("HindLegLower_",)):
+        return [f"hind_upper.{side}", f"hind_lower.{side}"]
+    if n.startswith(("HindPaw_", "HindToe_", "HindClaw_")):
+        return [f"hind_lower.{side}", f"hind_paw.{side}"]
+    if n == "Tail":
+        return ["pelvis", "tail"]
+    if n == "TailMid" or n.startswith("TailFur_"):
+        return ["tail", "tail_mid"]
+    if n == "TailTip":
+        return ["tail_mid", "tail_tip"]
+    if n.startswith(("Harness_", "Rune", "ShoulderClasp_", "Ruff_")):
+        return ["spine", "neck"]
+    if n.startswith("BackFur_"):
+        return ["pelvis", "spine"]
+    tag = obj.get("bone", "")
+    return [tag] if tag else []
+
+
+def wolf_auto_weights(obj, bone_list):
+    """Apply normalised, two-bone skinning constrained to the wolf's anatomical chain."""
+    bones = {n: (Vector(h), Vector(t)) for n, h, t, _ in bone_list}
+    candidates = [n for n in _wolf_weight_candidates(obj) if n in bones]
+    if not candidates:
+        raise RuntimeError(f"No anatomical skin influences for wolf mesh {obj.name!r}")
+    groups = {n: obj.vertex_groups.new(name=n) for n in candidates}
+    for v in obj.data.vertices:
+        distances = [(max(_seg_dist(v.co, *bones[n]), 1e-4), n) for n in candidates]
+        distances.sort(key=lambda item: item[0])
+        nearest = distances[:2]
+        raw = [(1.0 / (d ** 4), n) for d, n in nearest]
+        total = sum(w for w, _ in raw)
+        weights = [(w / total, n) for w, n in raw]
+        remaining = sum(w for w, _ in weights)
+        for weight, name in weights:
+            groups[name].add([v.index], weight / remaining, "REPLACE")
+
+
+def _wolf_group_points(parts, group, min_weight=0.15):
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = []
+    for obj in parts:
+        vg = obj.vertex_groups.get(group)
+        if vg is None:
+            continue
+        ev = obj.evaluated_get(dg)
+        for vertex in obj.data.vertices:
+            if any(g.group == vg.index and g.weight >= min_weight for g in vertex.groups):
+                out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
+    return out
+
+
+def _wolf_body_points(parts):
+    dg = bpy.context.evaluated_depsgraph_get()
+    body_names = {"Body", "Ribcage", "Hindquarters", "Belly"}
+    out = []
+    for obj in parts:
+        if obj.name not in body_names:
+            continue
+        ev = obj.evaluated_get(dg)
+        out.extend(ev.matrix_world @ ev.data.vertices[v.index].co for v in obj.data.vertices)
+    return out
+
+
+def _wolf_centroid(points):
+    if not points:
+        return Vector()
+    return sum(points, Vector()) / len(points)
+
+
+def wolf_deformation_selftest(rig, parts):
+    """Exercise all four leg chains, head/jaw and three tail segments; torso must stay still."""
+    joints = (
+        "front_upper.L", "front_lower.L", "front_paw.L",
+        "front_upper.R", "front_lower.R", "front_paw.R",
+        "hind_upper.L", "hind_lower.L", "hind_paw.L",
+        "hind_upper.R", "hind_lower.R", "hind_paw.R",
+        "head", "jaw", "tail", "tail_mid", "tail_tip",
+    )
+    results = {}
+    for name in joints:
+        pb = rig.pose.bones.get(name)
+        before = _wolf_group_points(parts, name)
+        body_before = _wolf_body_points(parts)
+        if pb is None or not before or not body_before:
+            results[name] = {"pass": False, "reason": "missing bone, weighted vertices, or torso sample"}
+            continue
+        pb.rotation_mode = "XYZ"
+        pb.rotation_euler = (math.radians(18), 0, 0)
+        bpy.context.view_layer.update()
+        after = _wolf_group_points(parts, name)
+        body_after = _wolf_body_points(parts)
+        pb.rotation_euler = (0, 0, 0)
+        bpy.context.view_layer.update()
+        moved = (_wolf_centroid(after) - _wolf_centroid(before)).length if after else 0.0
+        drift = max(((b - a).length for a, b in zip(body_before, body_after)), default=0.0)
+        ok = len(before) == len(after) and moved > 0.002 and drift < 0.002
+        results[name] = {
+            "pass": ok, "weighted_vertices": len(before),
+            "moved_m": round(moved, 5), "torso_drift_m": round(drift, 5),
+        }
+    return {"joints": results, "pass": all(v.get("pass", False) for v in results.values())}
+
+
+def build_rig(parts, bone_list, model_type=None):
     arm_data = bpy.data.armatures.new("Armature")
     rig = bpy.data.objects.new("Armature", arm_data)
     bpy.context.scene.collection.objects.link(rig)
@@ -261,7 +390,9 @@ def build_rig(parts, bone_list):
             b.use_connect = (Vector(head) - arm_data.edit_bones[parent].tail).length < 1e-6
     bpy.ops.object.mode_set(mode="OBJECT")
     for obj in parts:
-        if obj["bone"]:  # rigid: whole part follows one bone
+        if model_type == "wolf":
+            wolf_auto_weights(obj, bone_list)
+        elif obj["bone"]:  # existing non-wolf models retain their established binding
             vg = obj.vertex_groups.new(name=obj["bone"])
             vg.add(range(len(obj.data.vertices)), 1.0, "REPLACE")
         else:
@@ -366,10 +497,13 @@ def main():
         parts, bone_list = wolf.build(a, material, part), wolf.bones()
     else:
         parts, bone_list = build_character(a), BONES
-    rig = None if a.no_rig else build_rig(parts, bone_list)
+    rig = None if a.no_rig else build_rig(parts, bone_list, a.model_type)
     if a.model_type == "wolf":
-        tpose = {"pass": True, "type": "quadruped", "note": "validated by wolf-specific GLB checks"}
-        deform = None
+        tpose = {"pass": None, "type": "quadruped",
+                 "note": "geometry and rest-pose checks run against the exported GLB"}
+        deform = wolf_deformation_selftest(rig, parts) if rig else None
+        if deform and not deform["pass"]:
+            raise SystemExit(f"Wolf deformation self-test failed: {deform}")
     else:
         tpose = tpose_selfcheck(parts)
         if not tpose["pass"]:
@@ -399,7 +533,7 @@ def main():
         "vertices": sum(len(o.data.vertices) for o in parts),
         "materials": sorted({o.data.materials[0].name for o in parts}),
         "bbox_min_m": [round(c, 4) for c in lo], "bbox_max_m": [round(c, 4) for c in hi],
-        "rig": {"bones": len(bone_list), "skinning": "rigid per-part" if all(o["bone"] for o in parts) else "blended distance weights"} if rig else None,
+        "rig": {"bones": len(bone_list), "skinning": "constrained blended per-vertex" if a.model_type == "wolf" else ("rigid per-part" if all(o["bone"] for o in parts) else "blended distance weights")} if rig else None,
         "tpose_selfcheck": tpose, "deformation_selftest": deform, "files": files,
     }
     with open(os.path.join(a.out, "generation.json"), "w") as f:
