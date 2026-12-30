@@ -1,0 +1,82 @@
+{
+  "generator": "wolf",
+  "generator_version": "0.2.0",
+  "blender": "4.2.3 LTS",
+  "name": "Nordic Wolf",
+  "slug": "nordic-wolf",
+  "colors": {
+    "skin": "default",
+    "hair": "default",
+    "shirt": "#E8553D",
+    "shorts": "#2F4A8A",
+    "shoes": "#F4F1EA"
+  },
+  "parts": 86,
+  "triangles": 55654,
+  "vertices": 27999,
+  "materials": [
+    "Aged Norse gold",
+    "Charcoal details",
+    "Ear inner",
+    "Glacial blue eyes",
+    "Silver frost coat",
+    "Slate underfur",
+    "Snow highlights"
+  ],
+  "bbox_min_m": [
+    -0.3192,
+    -1.0911,
+    0.003
+  ],
+  "bbox_max_m": [
+    0.3192,
+    0.9656,
+    1.3677
+  ],
+  "rig": {
+    "bones": 19,
+    "skinning": "rigid per-part"
+  },
+  "tpose_selfcheck": {
+    "pass": true,
+    "type": "quadruped",
+    "note": "validated by wolf-specific GLB checks"
+  },
+  "deformation_selftest": null,
+  "files": {
+    "glb": "nordic-wolf.glb",
+    "blend": "nordic-wolf.blend",
+    "previews": [
+      {
+        "view": "front",
+        "file": "nordic-wolf-front.png",
+        "frame_extent": [
+          0.318,
+          0.682,
+          0.102,
+          0.946
+        ]
+      },
+      {
+        "view": "three-quarter",
+        "file": "nordic-wolf-three-quarter.png",
+        "frame_extent": [
+          0.094,
+          0.733,
+          0.155,
+          0.817
+        ]
+      },
+      {
+        "view": "back",
+        "file": "nordic-wolf-back.png",
+        "frame_extent": [
+          0.322,
+          0.678,
+          0.17,
+          0.805
+        ]
+      }
+    ]
+  }
+}
