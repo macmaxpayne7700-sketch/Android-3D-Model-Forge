@@ -25,7 +25,7 @@
   ],
   "bbox_min_m": [
     -0.3212,
-    -1.0622,
+    -0.9897,
     0.003
   ],
   "bbox_max_m": [
@@ -61,7 +61,7 @@
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.031,
+          0.066,
           0.767,
           0.078,
           0.809
