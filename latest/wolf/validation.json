@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "9106748 bytes"
+      "detail": "9170004 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -135,7 +135,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 9106748,
+    "bytes": 9170004,
     "meshes": 81,
     "mesh_nodes": [
       "BackFur_0",
