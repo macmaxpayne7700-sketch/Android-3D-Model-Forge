@@ -66,23 +66,23 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.35, 0.32, 0.255), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
-    ell("Cheek_L", (0.105, 0.14, 0.12), (0.12, -0.69, 0.84), white, "head")
-    ell("Cheek_R", (0.105, 0.14, 0.12), (-0.12, -0.69, 0.84), white, "head")
-    link("Muzzle", (0, -0.76, 0.91), (0, -1.00, 0.84), 0.082, white, "head")
-    ell("Nose", (0.085, 0.065, 0.060), (0, -1.015, 0.85), dark, "head")
+    ell("Head", (0.36, 0.34, 0.27), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
+    ell("Cheek_L", (0.085, 0.105, 0.085), (0.105, -0.72, 0.85), white, "head")
+    ell("Cheek_R", (0.085, 0.105, 0.085), (-0.105, -0.72, 0.85), white, "head")
+    ell("Muzzle", (0.155, 0.245, 0.125), (0, -0.865, 0.865), white, "head", (8, 0, 0))
+    ell("Nose", (0.075, 0.055, 0.052), (0, -1.035, 0.875), dark, "head")
     ell("Jaw", (0.11, 0.16, 0.060), (0, -0.85, 0.755), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
         ell(f"EarBase_{side}", (0.095, 0.085, 0.12), (sx * 0.17, -0.58, 1.075), coat, "head", (sx * -12, 0, sx * -8))
-        P.append(part(f"EarTip_{side}", "cone", (0.13, 0.13, 0.23),
-                      (sx * 0.17, -0.56, 1.17), coat, "head",
+        P.append(part(f"EarTip_{side}", "cone", (0.105, 0.11, 0.19),
+                      (sx * 0.155, -0.57, 1.145), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
-        ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.17, -0.65, 1.105), inner, "head")
-        ell(f"EyeSocket_{side}", (0.060, 0.035, 0.050), (sx * 0.135, -0.785, 0.965), dark, "head")
-        ell(f"Eye_{side}", (0.034, 0.022, 0.030), (sx * 0.135, -0.812, 0.967), blue, "head")
-        ell(f"EyeGlint_{side}", (0.009, 0.007, 0.010), (sx * 0.125, -0.832, 0.979), white, "head")
+        ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
+        ell(f"EyeSocket_{side}", (0.047, 0.028, 0.040), (sx * 0.105, -0.905, 0.965), dark, "head")
+        ell(f"Eye_{side}", (0.026, 0.018, 0.024), (sx * 0.105, -0.929, 0.965), blue, "head")
+        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.098, -0.946, 0.976), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -124,13 +124,13 @@ def build(a, material, part):
         ell(f"BackFur_{i}", (0.045, 0.12, 0.025), (x, 0.02, 0.87), white, "spine")
 
     # Norse leather chest harness, gold edging and rune-like medallion.
-    link("Harness_Cross_L", (-0.29, -0.48, 0.86), (0.29, -0.48, 0.86), 0.026, dark, "neck")
-    link("Harness_Band_L", (-0.29, -0.50, 0.88), (-0.29, -0.18, 0.79), 0.025, gold, "spine")
-    link("Harness_Band_R", (0.29, -0.50, 0.88), (0.29, -0.18, 0.79), 0.025, gold, "spine")
-    ell("RuneMedallion", (0.075, 0.035, 0.09), (0, -0.515, 0.82), gold, "neck")
-    ell("RuneCore", (0.026, 0.018, 0.045), (0, -0.55, 0.82), dark, "neck")
+    link("Harness_Cross_L", (-0.25, -0.53, 0.80), (0.25, -0.53, 0.80), 0.026, dark, "neck")
+    link("Harness_Band_L", (-0.25, -0.52, 0.82), (-0.22, -0.20, 0.76), 0.025, gold, "spine")
+    link("Harness_Band_R", (0.25, -0.52, 0.82), (0.22, -0.20, 0.76), 0.025, gold, "spine")
+    ell("RuneMedallion", (0.065, 0.030, 0.075), (0, -0.565, 0.79), gold, "neck")
+    ell("RuneCore", (0.022, 0.014, 0.038), (0, -0.593, 0.79), dark, "neck")
     for side, sx in (("L", 1), ("R", -1)):
         ell(f"ShoulderClasp_{side}", (0.055, 0.045, 0.055),
-            (sx * 0.29, -0.39, 0.91), gold, "neck")
+            (sx * 0.245, -0.43, 0.85), gold, "neck")
 
     return P
