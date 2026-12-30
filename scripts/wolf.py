@@ -69,7 +69,7 @@ def build(a, material, part):
     ell("Cheek_R", (0.14, 0.19, 0.16), (-0.13, -0.66, 0.83), white, "head")
     link("Muzzle", (0, -0.73, 0.91), (0, -1.02, 0.82), 0.105, white, "head")
     ell("Nose", (0.105, 0.075, 0.075), (0, -1.035, 0.835), dark, "head")
-    ell("Jaw", (0, 0.19, 0.075), (0, -0.86, 0.735), shadow, "jaw")
+    ell("Jaw", (0.13, 0.19, 0.075), (0, -0.86, 0.735), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
