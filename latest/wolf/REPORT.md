@@ -13,7 +13,7 @@
 | Vertices / triangles (GLB) | 181523 / 362722 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights |
 | Rig | 19 bones, rigid per-part skinning |
-| GLB size | 8895 KB |
+| GLB size | 8771 KB |
 
 ## Checks
 
@@ -21,7 +21,7 @@
 - ✅ `glb_structure_valid` 81 meshes, 181523 verts, 362722 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 9108484 bytes
+- ✅ `size_reasonable` 8981972 bytes
 - ✅ `expected_parts_present` 28 parts
 - ✅ `geometry_finite` 
 - ✅ `bbox_nonzero` size (0.642, 1.955, 1.236) m
