@@ -67,7 +67,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.36, 0.34, 0.27), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
+    ell("Head", (0.355, 0.405, 0.235), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
     # Sculpted cheek planes are kept shallow and partially embedded in the skull.
     ell("Cheek_L", (0.085, 0.075, 0.065), (0.125, -0.705, 0.865), white, "head")
     ell("Cheek_R", (0.085, 0.075, 0.065), (-0.125, -0.705, 0.865), white, "head")
@@ -75,11 +75,10 @@ def build(a, material, part):
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
         rings = [
-            (-0.690, 0.000, 0.865, 0.118, 0.086),
-            (-0.755, 0.000, 0.862, 0.112, 0.080),
-            (-0.835, 0.000, 0.862, 0.090, 0.067),
-            (-0.910, 0.000, 0.870, 0.068, 0.052),
-            (-0.965, 0.000, 0.878, 0.052, 0.041),
+            (-0.735, 0.000, 0.855, 0.132, 0.082),
+            (-0.790, 0.000, 0.852, 0.119, 0.075),
+            (-0.850, 0.000, 0.852, 0.094, 0.063),
+            (-0.900, 0.000, 0.858, 0.064, 0.047),
         ]
         verts, faces, sides = [], [], 24
         for y, cx, cz, rx, rz in rings:
@@ -105,8 +104,8 @@ def build(a, material, part):
         return obj
     P.append(muzzle_mesh())
     # Nose overlaps the tapered tip instead of floating ahead of it.
-    ell("Nose", (0.068, 0.040, 0.045), (0, -0.970, 0.882), dark, "head")
-    ell("Jaw", (0.105, 0.125, 0.050), (0, -0.790, 0.795), shadow, "jaw")
+    ell("Nose", (0.068, 0.040, 0.045), (0, -0.908, 0.866), dark, "head")
+    ell("Jaw", (0.105, 0.125, 0.050), (0, -0.805, 0.790), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
@@ -195,17 +194,17 @@ def build(a, material, part):
         obj["bone"] = bone
         return obj
     P.append(strap("Harness_Chest_Band",
-          [(-0.255, -0.345, 0.805), (-0.205, -0.365, 0.835),
-           (-0.12, -0.385, 0.858), (0, -0.395, 0.865),
-           (0.12, -0.385, 0.858), (0.205, -0.365, 0.835),
-           (0.255, -0.345, 0.805)], 0.052, dark, "neck"))
+          [(-0.255, -0.575, 0.805), (-0.205, -0.625, 0.835),
+           (-0.12, -0.665, 0.858), (0, -0.680, 0.865),
+           (0.12, -0.665, 0.858), (0.205, -0.625, 0.835),
+           (0.255, -0.575, 0.805)], 0.052, dark, "neck"))
     P.append(strap("Harness_Gold_Edge",
-          [(-0.245, -0.352, 0.790), (-0.195, -0.372, 0.820),
-           (-0.11, -0.392, 0.843), (0, -0.402, 0.850),
-           (0.11, -0.392, 0.843), (0.195, -0.372, 0.820),
-           (0.245, -0.352, 0.790)], 0.012, gold, "neck"))
-    ell("RuneMedallion", (0.065, 0.030, 0.075), (0, -0.410, 0.79), gold, "neck")
-    ell("RuneCore", (0.022, 0.014, 0.038), (0, -0.438, 0.79), dark, "neck")
+          [(-0.245, -0.585, 0.790), (-0.195, -0.635, 0.820),
+           (-0.11, -0.675, 0.843), (0, -0.690, 0.850),
+           (0.11, -0.675, 0.843), (0.195, -0.635, 0.820),
+           (0.245, -0.585, 0.790)], 0.012, gold, "neck"))
+    ell("RuneMedallion", (0.065, 0.030, 0.075), (0, -0.690, 0.79), gold, "neck")
+    ell("RuneCore", (0.022, 0.014, 0.038), (0, -0.718, 0.79), dark, "neck")
     for side, sx in (("L", 1), ("R", -1)):
         ell(f"ShoulderClasp_{side}", (0.055, 0.045, 0.055),
             (sx * 0.245, -0.43, 0.85), gold, "neck")
