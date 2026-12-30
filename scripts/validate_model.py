@@ -27,7 +27,7 @@ EXPECTED_PARTS = {
     "lizard_warrior": ["Body", "Arms", "Dagger_L", "Dagger_R"],
     "lizard_refined": ["Body", "Armour", "Loincloth", "Dagger_L", "Dagger_R"],
     "snow_buddy": ["Body", "Head", "Eye_L", "Eye_R", "Mouth", "Tongue", "CoolRim_L", "CoolRim_R"],
-    "wolf": ["Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck", "Head", "Muzzle", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontLegLower_L", "FrontLegLower_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindLegLower_L", "HindLegLower_R", "HindPaw_L", "HindPaw_R", "Tail", "RuneMedallion"],
+    "wolf": ["Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck", "Head", "Muzzle", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontLegLower_L", "FrontLegLower_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindLegLower_L", "HindLegLower_R", "HindPaw_L", "HindPaw_R", "Tail", "TailMid", "TailTip", "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion", "BackFur_0", "CheekFur_L_0"],
 }
 # max arm thickness / height; gorilla arms measure ~0.15 H in the reference plus fur tufts
 LIMB_RATIO = {"chibi_humanoid": 0.15, "clay_chibi": 0.15, "gorilla": 0.22, "round_buddy": 0.15, "snow_buddy": 0.15, "lizard_refined": 0.15, "lizard_warrior": 0.15}
@@ -179,6 +179,19 @@ def main():
             unbound = [n for n, o in meshes.items()
                        if not any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers) or not o.vertex_groups]
             c.add("meshes_bound_to_armature", not unbound, f"unbound: {unbound}" if unbound else "all meshes skinned")
+            if a.model_type == "wolf":
+                weight_errors = []
+                for obj in meshes.values():
+                    for vertex in obj.data.vertices:
+                        total = sum(g.weight for g in vertex.groups)
+                        if not 0.98 <= total <= 1.02:
+                            weight_errors.append(f"{obj.name}:{vertex.index}={total:.3f}")
+                            if len(weight_errors) >= 8:
+                                break
+                    if len(weight_errors) >= 8:
+                        break
+                c.add("wolf_vertex_weights_normalized", not weight_errors,
+                      "; ".join(weight_errors) if weight_errors else "all imported vertices sum to 1.0")
             if not miss_b and a.model_type == "wolf":
                 c.add("quadruped_rig_structure", all(f"{leg}_paw.{side}" in names for leg in ("front", "hind") for side in ("L", "R")),
                       "four articulated paw chains present")
@@ -285,6 +298,18 @@ def wolf_geometry_checks(c, B, lo, hi, size, height):
           f"tail y {B['Tail'][2].y:.3f}, body y {B['Body'][2].y:.3f}")
     c.add("wolf_nose_faces_forward", B["Nose"][2].y < B["Head"][2].y,
           "Blender -Y is the forward direction")
+    c.add("wolf_adult_head_scale", B["Head"][3].x < size.y * 0.28 and B["Head"][3].z < height * 0.30,
+          f"head width {B['Head'][3].x:.3f} m; head height {B['Head'][3].z:.3f} m")
+    c.add("wolf_muzzle_projection", B["Nose"][2].y < B["Head"][2].y - 0.25,
+          f"nose-to-skull projection {B['Head'][2].y - B['Nose'][2].y:.3f} m")
+    harness_ok = ("Harness_Chest_Band" in B and "Harness_Gold_Edge" in B and
+                  B["Harness_Chest_Band"][2].y < B["Body"][2].y - 0.30)
+    c.add("wolf_harness_seated_on_chest", harness_ok,
+          "leather band and gold edging are present at the front of the chest")
+    paws_separated = all(B[f"{leg}Paw_L"][2].x > B[f"{leg}Paw_R"][2].x + 0.25
+                         for leg in ("Front", "Hind") if f"{leg}Paw_L" in B and f"{leg}Paw_R" in B)
+    c.add("wolf_left_right_paw_separation", paws_separated,
+          "left and right paws remain on their respective sides")
 
 
 def _mean(pts):
