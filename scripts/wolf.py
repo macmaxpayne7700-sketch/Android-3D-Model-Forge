@@ -67,12 +67,45 @@ def build(a, material, part):
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
     ell("Head", (0.36, 0.34, 0.27), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
-    ell("Cheek_L", (0.10, 0.12, 0.095), (0.13, -0.70, 0.87), white, "head")
-    ell("Cheek_R", (0.10, 0.12, 0.095), (-0.13, -0.70, 0.87), white, "head")
-    ell("Muzzle", (0.17, 0.205, 0.13), (0, -0.79, 0.87), white, "head", (5, 0, 0))
-    # Nose sits directly on the muzzle tip; the jaw overlaps the lower muzzle.
-    ell("Nose", (0.070, 0.050, 0.050), (0, -0.900, 0.89), dark, "head")
-    ell("Jaw", (0.12, 0.15, 0.055), (0, -0.785, 0.785), shadow, "jaw")
+    # Sculpted cheek planes are kept shallow and partially embedded in the skull.
+    ell("Cheek_L", (0.085, 0.075, 0.065), (0.125, -0.705, 0.865), white, "head")
+    ell("Cheek_R", (0.085, 0.075, 0.065), (-0.125, -0.705, 0.865), white, "head")
+
+    # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
+    def muzzle_mesh():
+        rings = [
+            (-0.690, 0.000, 0.865, 0.118, 0.086),
+            (-0.755, 0.000, 0.862, 0.112, 0.080),
+            (-0.835, 0.000, 0.862, 0.090, 0.067),
+            (-0.910, 0.000, 0.870, 0.068, 0.052),
+            (-0.965, 0.000, 0.878, 0.052, 0.041),
+        ]
+        verts, faces, sides = [], [], 24
+        for y, cx, cz, rx, rz in rings:
+            for j in range(sides):
+                a0 = 2.0 * math.pi * j / sides
+                verts.append((cx + rx * math.cos(a0), y, cz + rz * math.sin(a0)))
+        for r in range(len(rings) - 1):
+            for j in range(sides):
+                a1, a2 = r * sides + j, r * sides + (j + 1) % sides
+                b1, b2 = (r + 1) * sides + j, (r + 1) * sides + (j + 1) % sides
+                faces.append((a1, a2, b2, b1))
+        faces.append(tuple(range(sides - 1, -1, -1)))
+        faces.append(tuple((len(rings) - 1) * sides + j for j in range(sides)))
+        mesh = bpy.data.meshes.new("Tapered_Muzzle")
+        mesh.from_pydata(verts, [], faces)
+        mesh.update()
+        obj = bpy.data.objects.new("Tapered_Muzzle", mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        for poly in mesh.polygons:
+            poly.use_smooth = True
+        mesh.materials.append(white)
+        obj["bone"] = "head"
+        return obj
+    P.append(muzzle_mesh())
+    # Nose overlaps the tapered tip instead of floating ahead of it.
+    ell("Nose", (0.068, 0.040, 0.045), (0, -0.970, 0.882), dark, "head")
+    ell("Jaw", (0.105, 0.125, 0.050), (0, -0.790, 0.795), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
@@ -81,11 +114,10 @@ def build(a, material, part):
                       (sx * 0.155, -0.57, 1.145), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
         ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
-        # The skull is only 0.18 m wide (ellipsoid full dimensions), so eyes
-        # must sit within its front-side surface rather than outside the head.
-        ell(f"EyeSocket_{side}", (0.052, 0.032, 0.043), (sx * 0.125, -0.785, 0.985), dark, "head")
-        ell(f"Eye_{side}", (0.028, 0.020, 0.026), (sx * 0.125, -0.802, 0.985), blue, "head")
-        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.120, -0.815, 0.996), white, "head")
+        # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
+        ell(f"EyeSocket_{side}", (0.046, 0.014, 0.034), (sx * 0.125, -0.752, 0.985), dark, "head")
+        ell(f"Eye_{side}", (0.025, 0.012, 0.023), (sx * 0.125, -0.762, 0.985), blue, "head")
+        ell(f"EyeGlint_{side}", (0.006, 0.004, 0.007), (sx * 0.120, -0.771, 0.994), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -127,9 +159,35 @@ def build(a, material, part):
         ell(f"BackFur_{i}", (0.045, 0.12, 0.025), (x, 0.02, 0.87), white, "spine")
 
     # Norse leather chest harness, gold edging and rune-like medallion.
-    link("Harness_Cross_L", (-0.25, -0.53, 0.80), (0.25, -0.53, 0.80), 0.026, dark, "neck")
-    link("Harness_Band_L", (-0.25, -0.52, 0.82), (-0.22, -0.20, 0.76), 0.025, gold, "spine")
-    link("Harness_Band_R", (0.25, -0.52, 0.82), (0.22, -0.20, 0.76), 0.025, gold, "spine")
+    # Curved leather ribbons follow the chest surface; no straight rods through the torso.
+    def strap(name, path, width, mat, bone):
+        verts, faces = [], []
+        for x, y, z in path:
+            verts.extend([(x, y - 0.006, z - width * 0.5),
+                          (x, y - 0.006, z + width * 0.5)])
+        for i in range(len(path) - 1):
+            a0 = 2 * i
+            faces.append((a0, a0 + 1, a0 + 3, a0 + 2))
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(verts, [], faces)
+        mesh.update()
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        for poly in mesh.polygons:
+            poly.use_smooth = True
+        mesh.materials.append(mat)
+        obj["bone"] = bone
+        return obj
+    strap("Harness_Chest_Band",
+          [(-0.255, -0.495, 0.805), (-0.205, -0.535, 0.835),
+           (-0.12, -0.565, 0.858), (0, -0.575, 0.865),
+           (0.12, -0.565, 0.858), (0.205, -0.535, 0.835),
+           (0.255, -0.495, 0.805)], 0.052, dark, "neck")
+    strap("Harness_Gold_Edge",
+          [(-0.245, -0.502, 0.790), (-0.195, -0.542, 0.820),
+           (-0.11, -0.572, 0.843), (0, -0.582, 0.850),
+           (0.11, -0.572, 0.843), (0.195, -0.542, 0.820),
+           (0.245, -0.502, 0.790)], 0.012, gold, "neck")
     ell("RuneMedallion", (0.065, 0.030, 0.075), (0, -0.565, 0.79), gold, "neck")
     ell("RuneCore", (0.022, 0.014, 0.038), (0, -0.593, 0.79), dark, "neck")
     for side, sx in (("L", 1), ("R", -1)):
