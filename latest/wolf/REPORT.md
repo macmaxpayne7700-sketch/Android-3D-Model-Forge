@@ -7,38 +7,38 @@
 | Generator | `wolf` v0.2.0 |
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
-| Height | 1.3647 m |
-| Size (x, y, z) | [0.6384, 2.0567, 1.3647] m |
-| Mesh parts | 86 |
-| Vertices / triangles (GLB) | 27999 / 55654 |
+| Height | 1.2802 m |
+| Size (x, y, z) | [0.6424, 2.0211, 1.2802] m |
+| Mesh parts | 82 |
+| Vertices / triangles (GLB) | 191851 / 383374 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights |
 | Rig | 19 bones, rigid per-part skinning |
-| GLB size | 1411 KB |
+| GLB size | 9338 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/nordic-wolf.glb
-- ✅ `glb_structure_valid` 86 meshes, 27999 verts, 55654 tris
+- ✅ `glb_structure_valid` 82 meshes, 191851 verts, 383374 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 1445228 bytes
+- ✅ `size_reasonable` 9561828 bytes
 - ✅ `expected_parts_present` 28 parts
 - ✅ `geometry_finite` 
-- ✅ `bbox_nonzero` size (0.638, 2.057, 1.365) m
-- ✅ `scale_usable` height 1.365 m (expected 0.5-3.0)
+- ✅ `bbox_nonzero` size (0.642, 2.021, 1.28) m
+- ✅ `scale_usable` height 1.280 m (expected 0.5-3.0)
 - ✅ `grounded` min z 0.0030
-- ✅ `centered` center x 0.0000, y -0.0627
-- ✅ `upright_or_quadruped_profile` height 1.365, depth 2.057 m
+- ✅ `centered` center x 0.0000, y -0.0450
+- ✅ `upright_or_quadruped_profile` height 1.280, depth 2.021 m
 - ✅ `no_degenerate_parts` 
-- ✅ `wolf_body_long_low` length 2.057, width 0.638, height 1.365 m
-- ✅ `wolf_head_ahead_of_body` nose y -1.035, torso y 0.060
-- ✅ `wolf_muzzle_ahead_of_head` muzzle y -0.875, head y -0.640
+- ✅ `wolf_body_long_low` length 2.021, width 0.642, height 1.280 m
+- ✅ `wolf_head_ahead_of_body` nose y -1.015, torso y 0.060
+- ✅ `wolf_muzzle_ahead_of_head` muzzle y -0.880, head y -0.650
 - ✅ `wolf_four_paws_present` four paws
-- ✅ `wolf_paws_near_ground` FrontPaw_L zmin=0.027, FrontPaw_R zmin=0.027, HindPaw_L zmin=0.027, HindPaw_R zmin=0.027
+- ✅ `wolf_paws_near_ground` FrontPaw_L zmin=0.028, FrontPaw_R zmin=0.028, HindPaw_L zmin=0.028, HindPaw_R zmin=0.028
 - ✅ `wolf_front_hind_separation` front centre y -0.485, hind centre y 0.225
 - ✅ `wolf_tail_behind_body` tail y 0.550, body y 0.060
 - ✅ `wolf_nose_faces_forward` Blender -Y is the forward direction
-- ✅ `skin_in_glb` 1 skins, 86 skinned primitives
+- ✅ `skin_in_glb` 1 skins, 82 skinned primitives
 - ✅ `armature_present` 1 armatures
 - ✅ `expected_bones` 19 bones
 - ✅ `meshes_bound_to_armature` all meshes skinned

@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "86 meshes, 27999 verts, 55654 tris"
+      "detail": "82 meshes, 191851 verts, 383374 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "1445228 bytes"
+      "detail": "9561828 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,12 +40,12 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.638, 2.057, 1.365) m"
+      "detail": "size (0.642, 2.021, 1.28) m"
     },
     {
       "check": "scale_usable",
       "pass": true,
-      "detail": "height 1.365 m (expected 0.5-3.0)"
+      "detail": "height 1.280 m (expected 0.5-3.0)"
     },
     {
       "check": "grounded",
@@ -55,12 +55,12 @@
     {
       "check": "centered",
       "pass": true,
-      "detail": "center x 0.0000, y -0.0627"
+      "detail": "center x 0.0000, y -0.0450"
     },
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.365, depth 2.057 m"
+      "detail": "height 1.280, depth 2.021 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,17 +70,17 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.057, width 0.638, height 1.365 m"
+      "detail": "length 2.021, width 0.642, height 1.280 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
       "pass": true,
-      "detail": "nose y -1.035, torso y 0.060"
+      "detail": "nose y -1.015, torso y 0.060"
     },
     {
       "check": "wolf_muzzle_ahead_of_head",
       "pass": true,
-      "detail": "muzzle y -0.875, head y -0.640"
+      "detail": "muzzle y -0.880, head y -0.650"
     },
     {
       "check": "wolf_four_paws_present",
@@ -90,7 +90,7 @@
     {
       "check": "wolf_paws_near_ground",
       "pass": true,
-      "detail": "FrontPaw_L zmin=0.027, FrontPaw_R zmin=0.027, HindPaw_L zmin=0.027, HindPaw_R zmin=0.027"
+      "detail": "FrontPaw_L zmin=0.028, FrontPaw_R zmin=0.028, HindPaw_L zmin=0.028, HindPaw_R zmin=0.028"
     },
     {
       "check": "wolf_front_hind_separation",
@@ -110,7 +110,7 @@
     {
       "check": "skin_in_glb",
       "pass": true,
-      "detail": "1 skins, 86 skinned primitives"
+      "detail": "1 skins, 82 skinned primitives"
     },
     {
       "check": "armature_present",
@@ -135,14 +135,12 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 1445228,
-    "meshes": 86,
+    "bytes": 9561828,
+    "meshes": 82,
     "mesh_nodes": [
       "BackFur_0",
       "BackFur_1",
       "BackFur_2",
-      "BackFur_3",
-      "BackFur_4",
       "Belly",
       "Body",
       "Cheek_L",
@@ -221,12 +219,10 @@
       "TailFur_0",
       "TailFur_1",
       "TailFur_2",
-      "TailFur_3",
-      "TailFur_4",
       "TailTip"
     ],
-    "vertices": 27999,
-    "triangles": 55654,
+    "vertices": 191851,
+    "triangles": 383374,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
@@ -259,25 +255,25 @@
       "spine",
       "tail"
     ],
-    "skinned_primitives": 86,
+    "skinned_primitives": 82,
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
-    "height": 1.3647,
+    "height": 1.2802,
     "size_xyz": [
-      0.6384,
-      2.0567,
-      1.3647
+      0.6424,
+      2.0211,
+      1.2802
     ],
     "bbox_min": [
-      -0.3192,
-      -1.0911,
+      -0.3212,
+      -1.0556,
       0.003
     ],
     "bbox_max": [
-      0.3192,
-      0.9656,
-      1.3677
+      0.3212,
+      0.9655,
+      1.2833
     ]
   },
   "rig": {

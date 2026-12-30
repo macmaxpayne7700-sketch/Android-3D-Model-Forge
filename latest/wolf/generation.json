@@ -11,9 +11,9 @@
     "shorts": "#2F4A8A",
     "shoes": "#F4F1EA"
   },
-  "parts": 86,
-  "triangles": 55654,
-  "vertices": 27999,
+  "parts": 82,
+  "triangles": 383374,
+  "vertices": 191851,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -24,14 +24,14 @@
     "Snow highlights"
   ],
   "bbox_min_m": [
-    -0.3192,
-    -1.0911,
+    -0.3212,
+    -1.0556,
     0.003
   ],
   "bbox_max_m": [
-    0.3192,
-    0.9656,
-    1.3677
+    0.3212,
+    0.9655,
+    1.2833
   ],
   "rig": {
     "bones": 19,
@@ -51,30 +51,30 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.318,
-          0.682,
+          0.317,
+          0.683,
           0.102,
-          0.946
+          0.892
         ]
       },
       {
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.094,
+          0.117,
           0.733,
           0.155,
-          0.817
+          0.773
         ]
       },
       {
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.322,
-          0.678,
-          0.17,
-          0.805
+          0.32,
+          0.68,
+          0.171,
+          0.768
         ]
       }
     ]
