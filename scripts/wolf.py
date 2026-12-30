@@ -70,8 +70,9 @@ def build(a, material, part):
     ell("Cheek_L", (0.10, 0.12, 0.095), (0.13, -0.70, 0.87), white, "head")
     ell("Cheek_R", (0.10, 0.12, 0.095), (-0.13, -0.70, 0.87), white, "head")
     ell("Muzzle", (0.17, 0.205, 0.13), (0, -0.79, 0.87), white, "head", (5, 0, 0))
-    ell("Nose", (0.070, 0.050, 0.050), (0, -0.965, 0.89), dark, "head")
-    ell("Jaw", (0.12, 0.15, 0.055), (0, -0.80, 0.775), shadow, "jaw")
+    # Nose sits directly on the muzzle tip; the jaw overlaps the lower muzzle.
+    ell("Nose", (0.070, 0.050, 0.050), (0, -0.900, 0.89), dark, "head")
+    ell("Jaw", (0.12, 0.15, 0.055), (0, -0.785, 0.785), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
@@ -80,9 +81,11 @@ def build(a, material, part):
                       (sx * 0.155, -0.57, 1.145), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
         ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
-        ell(f"EyeSocket_{side}", (0.052, 0.032, 0.043), (sx * 0.225, -0.835, 0.985), dark, "head")
-        ell(f"Eye_{side}", (0.028, 0.020, 0.026), (sx * 0.225, -0.858, 0.985), blue, "head")
-        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.218, -0.875, 0.996), white, "head")
+        # The skull is only 0.18 m wide (ellipsoid full dimensions), so eyes
+        # must sit within its front-side surface rather than outside the head.
+        ell(f"EyeSocket_{side}", (0.052, 0.032, 0.043), (sx * 0.125, -0.785, 0.985), dark, "head")
+        ell(f"Eye_{side}", (0.028, 0.020, 0.026), (sx * 0.125, -0.802, 0.985), blue, "head")
+        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.120, -0.815, 0.996), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
