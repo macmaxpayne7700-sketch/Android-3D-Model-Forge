@@ -11,9 +11,9 @@
     "shorts": "#2F4A8A",
     "shoes": "#F4F1EA"
   },
-  "parts": 81,
-  "triangles": 362674,
-  "vertices": 181499,
+  "parts": 96,
+  "triangles": 477968,
+  "vertices": 239176,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -24,25 +24,131 @@
     "Snow highlights"
   ],
   "bbox_min_m": [
-    -0.3212,
-    -0.9278,
+    -0.3373,
+    -1.0678,
     0.003
   ],
   "bbox_max_m": [
-    0.3212,
-    0.9655,
+    0.3373,
+    1.0068,
     1.2386
   ],
   "rig": {
-    "bones": 19,
-    "skinning": "rigid per-part"
+    "bones": 21,
+    "skinning": "constrained blended per-vertex"
   },
   "tpose_selfcheck": {
-    "pass": true,
+    "pass": null,
     "type": "quadruped",
-    "note": "validated by wolf-specific GLB checks"
+    "note": "geometry and rest-pose checks run against the exported GLB"
   },
-  "deformation_selftest": null,
+  "deformation_selftest": {
+    "joints": {
+      "front_upper.L": {
+        "pass": true,
+        "weighted_vertices": 3787,
+        "moved_m": 0.07123,
+        "torso_drift_m": 0.0
+      },
+      "front_lower.L": {
+        "pass": true,
+        "weighted_vertices": 3403,
+        "moved_m": 0.06839,
+        "torso_drift_m": 0.0
+      },
+      "front_paw.L": {
+        "pass": true,
+        "weighted_vertices": 18382,
+        "moved_m": 0.05295,
+        "torso_drift_m": 0.0
+      },
+      "front_upper.R": {
+        "pass": true,
+        "weighted_vertices": 3787,
+        "moved_m": 0.07123,
+        "torso_drift_m": 0.0
+      },
+      "front_lower.R": {
+        "pass": true,
+        "weighted_vertices": 3403,
+        "moved_m": 0.06839,
+        "torso_drift_m": 0.0
+      },
+      "front_paw.R": {
+        "pass": true,
+        "weighted_vertices": 18382,
+        "moved_m": 0.05295,
+        "torso_drift_m": 0.0
+      },
+      "hind_upper.L": {
+        "pass": true,
+        "weighted_vertices": 3856,
+        "moved_m": 0.07496,
+        "torso_drift_m": 0.0
+      },
+      "hind_lower.L": {
+        "pass": true,
+        "weighted_vertices": 3708,
+        "moved_m": 0.06179,
+        "torso_drift_m": 0.0
+      },
+      "hind_paw.L": {
+        "pass": true,
+        "weighted_vertices": 18382,
+        "moved_m": 0.05072,
+        "torso_drift_m": 0.0
+      },
+      "hind_upper.R": {
+        "pass": true,
+        "weighted_vertices": 3856,
+        "moved_m": 0.07496,
+        "torso_drift_m": 0.0
+      },
+      "hind_lower.R": {
+        "pass": true,
+        "weighted_vertices": 3708,
+        "moved_m": 0.06179,
+        "torso_drift_m": 0.0
+      },
+      "hind_paw.R": {
+        "pass": true,
+        "weighted_vertices": 18382,
+        "moved_m": 0.05072,
+        "torso_drift_m": 0.0
+      },
+      "head": {
+        "pass": true,
+        "weighted_vertices": 54431,
+        "moved_m": 0.05118,
+        "torso_drift_m": 0.0
+      },
+      "jaw": {
+        "pass": true,
+        "weighted_vertices": 5331,
+        "moved_m": 0.05867,
+        "torso_drift_m": 0.0
+      },
+      "tail": {
+        "pass": true,
+        "weighted_vertices": 3823,
+        "moved_m": 0.04587,
+        "torso_drift_m": 0.0
+      },
+      "tail_mid": {
+        "pass": true,
+        "weighted_vertices": 16600,
+        "moved_m": 0.05121,
+        "torso_drift_m": 0.0
+      },
+      "tail_tip": {
+        "pass": true,
+        "weighted_vertices": 2076,
+        "moved_m": 0.04571,
+        "torso_drift_m": 0.0
+      }
+    },
+    "pass": true
+  },
   "files": {
     "glb": "nordic-wolf.glb",
     "blend": "nordic-wolf.blend",
@@ -51,31 +157,67 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.317,
-          0.683,
-          0.102,
-          0.864
-        ]
+          0.376,
+          0.624,
+          0.135,
+          0.624
+        ],
+        "focus_meshes": 96
+      },
+      {
+        "view": "side",
+        "file": "nordic-wolf-side.png",
+        "frame_extent": [
+          0.174,
+          0.81,
+          0.204,
+          0.6
+        ],
+        "focus_meshes": 96
       },
       {
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.087,
-          0.767,
-          0.078,
-          0.809
-        ]
+          0.195,
+          0.702,
+          0.13,
+          0.607
+        ],
+        "focus_meshes": 96
       },
       {
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.32,
-          0.68,
-          0.171,
-          0.748
-        ]
+          0.374,
+          0.626,
+          0.178,
+          0.599
+        ],
+        "focus_meshes": 96
+      },
+      {
+        "view": "rear-three-quarter",
+        "file": "nordic-wolf-rear-three-quarter.png",
+        "frame_extent": [
+          0.28,
+          0.78,
+          0.179,
+          0.632
+        ],
+        "focus_meshes": 96
+      },
+      {
+        "view": "head-harness-closeup",
+        "file": "nordic-wolf-head-harness-closeup.png",
+        "frame_extent": [
+          0.172,
+          0.95,
+          0.222,
+          0.841
+        ],
+        "focus_meshes": 31
       }
     ]
   }
