@@ -1,5 +1,5 @@
 {
-  "overall": "FAIL",
+  "overall": "PASS",
   "glb": "nordic-wolf.glb",
   "checks": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "1454104 bytes"
+      "detail": "1463056 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -64,8 +64,8 @@
     },
     {
       "check": "no_degenerate_parts",
-      "pass": false,
-      "detail": "['Jaw']"
+      "pass": true,
+      "detail": ""
     },
     {
       "check": "wolf_body_long_low",
@@ -135,7 +135,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 1454104,
+    "bytes": 1463056,
     "meshes": 86,
     "mesh_nodes": [
       "BackFur_0",
