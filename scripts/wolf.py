@@ -4,6 +4,7 @@ Blender Z-up; the wolf faces -Y. Dimensions are kept near a real wolf's proporti
 long low torso, deep chest, four articulated legs, tapered muzzle and bushy tail.
 """
 import math
+import bpy
 from mathutils import Vector
 
 
