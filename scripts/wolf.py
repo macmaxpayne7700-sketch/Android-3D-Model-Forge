@@ -67,11 +67,11 @@ def build(a, material, part):
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
     ell("Head", (0.36, 0.34, 0.27), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
-    ell("Cheek_L", (0.085, 0.105, 0.085), (0.105, -0.72, 0.85), white, "head")
-    ell("Cheek_R", (0.085, 0.105, 0.085), (-0.105, -0.72, 0.85), white, "head")
-    ell("Muzzle", (0.155, 0.245, 0.125), (0, -0.865, 0.865), white, "head", (8, 0, 0))
-    ell("Nose", (0.075, 0.055, 0.052), (0, -1.035, 0.875), dark, "head")
-    ell("Jaw", (0.11, 0.16, 0.060), (0, -0.85, 0.755), shadow, "jaw")
+    ell("Cheek_L", (0.10, 0.12, 0.095), (0.13, -0.70, 0.87), white, "head")
+    ell("Cheek_R", (0.10, 0.12, 0.095), (-0.13, -0.70, 0.87), white, "head")
+    ell("Muzzle", (0.17, 0.205, 0.13), (0, -0.79, 0.87), white, "head", (5, 0, 0))
+    ell("Nose", (0.070, 0.050, 0.050), (0, -0.965, 0.89), dark, "head")
+    ell("Jaw", (0.12, 0.15, 0.055), (0, -0.80, 0.775), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
@@ -80,9 +80,9 @@ def build(a, material, part):
                       (sx * 0.155, -0.57, 1.145), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
         ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
-        ell(f"EyeSocket_{side}", (0.047, 0.028, 0.040), (sx * 0.105, -0.905, 0.965), dark, "head")
-        ell(f"Eye_{side}", (0.026, 0.018, 0.024), (sx * 0.105, -0.929, 0.965), blue, "head")
-        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.098, -0.946, 0.976), white, "head")
+        ell(f"EyeSocket_{side}", (0.052, 0.032, 0.043), (sx * 0.225, -0.835, 0.985), dark, "head")
+        ell(f"Eye_{side}", (0.028, 0.020, 0.026), (sx * 0.225, -0.858, 0.985), blue, "head")
+        ell(f"EyeGlint_{side}", (0.007, 0.005, 0.008), (sx * 0.218, -0.875, 0.996), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
