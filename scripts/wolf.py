@@ -45,7 +45,7 @@ def build(a, material, part):
     P = []
 
     def ell(name, size, loc, mat=coat, bone="spine", rot=(0, 0, 0)):
-        P.append(part(name, "sphere", size, loc, mat, bone, rot=rot, segments=24))
+        P.append(part(name, "sphere", size, loc, mat, bone, rot=rot, segments=32, subsurf=1))
         return P[-1]
 
     def link(name, start, end, radius, mat, bone):
@@ -62,27 +62,27 @@ def build(a, material, part):
     ell("Ribcage", (0.32, 0.39, 0.37), (0, -0.22, 0.76), white, "spine")
     ell("Hindquarters", (0.33, 0.34, 0.32), (0, 0.37, 0.72), coat, "pelvis")
     ell("Belly", (0.235, 0.48, 0.18), (0, 0.04, 0.51), shadow, "spine")
-    ell("Shoulder_Mane", (0.37, 0.34, 0.39), (0, -0.39, 0.77), white, "neck")
+    ell("Shoulder_Mane", (0.36, 0.32, 0.35), (0, -0.37, 0.77), coat, "neck")
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.32, 0.30, 0.245), (0, -0.64, 0.94), coat, "head", (12, 0, 0))
-    ell("Cheek_L", (0.14, 0.19, 0.16), (0.13, -0.66, 0.83), white, "head")
-    ell("Cheek_R", (0.14, 0.19, 0.16), (-0.13, -0.66, 0.83), white, "head")
-    link("Muzzle", (0, -0.73, 0.91), (0, -1.02, 0.82), 0.105, white, "head")
-    ell("Nose", (0.105, 0.075, 0.075), (0, -1.035, 0.835), dark, "head")
-    ell("Jaw", (0.13, 0.19, 0.075), (0, -0.86, 0.735), shadow, "jaw")
+    ell("Head", (0.35, 0.32, 0.255), (0, -0.65, 0.94), coat, "head", (8, 0, 0))
+    ell("Cheek_L", (0.105, 0.14, 0.12), (0.12, -0.69, 0.84), white, "head")
+    ell("Cheek_R", (0.105, 0.14, 0.12), (-0.12, -0.69, 0.84), white, "head")
+    link("Muzzle", (0, -0.76, 0.91), (0, -1.00, 0.84), 0.082, white, "head")
+    ell("Nose", (0.085, 0.065, 0.060), (0, -1.015, 0.85), dark, "head")
+    ell("Jaw", (0.11, 0.16, 0.060), (0, -0.85, 0.755), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.105, 0.10, 0.15), (sx * 0.16, -0.57, 1.105), coat, "head", (sx * -12, 0, sx * -8))
-        P.append(part(f"EarTip_{side}", "cone", (0.16, 0.16, 0.30),
-                      (sx * 0.17, -0.55, 1.22), coat, "head",
+        ell(f"EarBase_{side}", (0.095, 0.085, 0.12), (sx * 0.17, -0.58, 1.075), coat, "head", (sx * -12, 0, sx * -8))
+        P.append(part(f"EarTip_{side}", "cone", (0.13, 0.13, 0.23),
+                      (sx * 0.17, -0.56, 1.17), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
-        ell(f"EarInner_{side}", (0.045, 0.035, 0.105), (sx * 0.17, -0.645, 1.12), inner, "head")
-        ell(f"EyeSocket_{side}", (0.075, 0.045, 0.065), (sx * 0.13, -0.72, 0.975), dark, "head")
-        ell(f"Eye_{side}", (0.045, 0.027, 0.038), (sx * 0.13, -0.75, 0.977), blue, "head")
-        ell(f"EyeGlint_{side}", (0.012, 0.009, 0.013), (sx * 0.12, -0.77, 0.992), white, "head")
+        ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.17, -0.65, 1.105), inner, "head")
+        ell(f"EyeSocket_{side}", (0.060, 0.035, 0.050), (sx * 0.135, -0.785, 0.965), dark, "head")
+        ell(f"Eye_{side}", (0.034, 0.022, 0.030), (sx * 0.135, -0.812, 0.967), blue, "head")
+        ell(f"EyeGlint_{side}", (0.009, 0.007, 0.010), (sx * 0.125, -0.832, 0.979), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -93,10 +93,10 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            link(f"{leg}LegUpper_{side}", (sx * 0.22, hip_y, 0.68),
-                 (sx * 0.22, knee_y, knee_z), 0.12, coat, upper_bone)
+            link(f"{leg}LegUpper_{side}", (sx * 0.20, hip_y, 0.68),
+                 (sx * 0.22, knee_y, knee_z), 0.135, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
-                 (sx * 0.22, ankle_y, 0.14), 0.085, white, lower_bone)
+                 (sx * 0.22, ankle_y, 0.14), 0.095, coat, lower_bone)
             ell(f"{leg}Paw_{side}", (0.105, 0.17, 0.085),
                 (sx * 0.22, ankle_y - 0.045, 0.070), shadow, paw_bone)
             for toe in (-1, 0, 1):
@@ -108,20 +108,20 @@ def build(a, material, part):
     # Bushy, tapered tail with layered fur tufts.
     link("Tail", (0, 0.38, 0.77), (0, 0.72, 0.54), 0.15, coat, "tail")
     link("TailTip", (0, 0.68, 0.56), (0, 0.90, 0.39), 0.105, white, "tail")
-    for i in range(5):
-        x = (i - 2) * 0.045
-        ell(f"TailFur_{i}", (0.075, 0.16, 0.085),
-            (x, 0.70 + abs(i - 2) * 0.018, 0.55), coat, "tail")
+    for i in range(3):
+        x = (i - 1) * 0.035
+        ell(f"TailFur_{i}", (0.055, 0.12, 0.065),
+            (x, 0.70 + abs(i - 1) * 0.012, 0.55), coat, "tail")
 
     # Layered ruff and spine fur gives a sculpted silhouette without particle systems.
     for i in range(7):
         x = (i - 3) * 0.085
         P.append(part(f"Ruff_{i}", "cone", (0.13, 0.13, 0.23),
-                      (x, -0.40, 0.56 + (i % 2) * 0.035), white, "neck",
-                      rot=(180, 0, x * 35), segments=12))
-    for i in range(5):
-        x = (i - 2) * 0.105
-        ell(f"BackFur_{i}", (0.065, 0.17, 0.045), (x, 0.02, 0.89), white, "spine")
+                      (x, -0.40, 0.59 + (i % 2) * 0.025), white, "neck",
+                      rot=(180, 0, x * 35), segments=16))
+    for i in range(3):
+        x = (i - 1) * 0.12
+        ell(f"BackFur_{i}", (0.045, 0.12, 0.025), (x, 0.02, 0.87), white, "spine")
 
     # Norse leather chest harness, gold edging and rune-like medallion.
     link("Harness_Cross_L", (-0.29, -0.48, 0.86), (0.29, -0.48, 0.86), 0.026, dark, "neck")
