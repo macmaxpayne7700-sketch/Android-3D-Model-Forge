@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "81 meshes, 181495 verts, 362642 tris"
+      "detail": "81 meshes, 181523 verts, 362722 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "9042568 bytes"
+      "detail": "9106748 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -135,7 +135,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 9042568,
+    "bytes": 9106748,
     "meshes": 81,
     "mesh_nodes": [
       "BackFur_0",
@@ -220,8 +220,8 @@
       "TailFur_2",
       "TailTip"
     ],
-    "vertices": 181495,
-    "triangles": 362642,
+    "vertices": 181523,
+    "triangles": 362722,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
