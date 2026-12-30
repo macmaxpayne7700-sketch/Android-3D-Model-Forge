@@ -93,10 +93,10 @@ def build(a, material, part):
                 faces.append((a1, a2, b2, b1))
         faces.append(tuple(range(sides - 1, -1, -1)))
         faces.append(tuple((len(rings) - 1) * sides + j for j in range(sides)))
-        mesh = bpy.data.meshes.new("Tapered_Muzzle")
+        mesh = bpy.data.meshes.new("Muzzle")
         mesh.from_pydata(verts, [], faces)
         mesh.update()
-        obj = bpy.data.objects.new("Tapered_Muzzle", mesh)
+        obj = bpy.data.objects.new("Muzzle", mesh)
         bpy.context.scene.collection.objects.link(obj)
         for poly in mesh.polygons:
             poly.use_smooth = True
