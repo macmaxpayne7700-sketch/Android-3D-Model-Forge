@@ -27,6 +27,7 @@ EXPECTED_PARTS = {
     "lizard_warrior": ["Body", "Arms", "Dagger_L", "Dagger_R"],
     "lizard_refined": ["Body", "Armour", "Loincloth", "Dagger_L", "Dagger_R"],
     "snow_buddy": ["Body", "Head", "Eye_L", "Eye_R", "Mouth", "Tongue", "CoolRim_L", "CoolRim_R"],
+    "wolf": ["Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck", "Head", "Muzzle", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontLegLower_L", "FrontLegLower_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindLegLower_L", "HindLegLower_R", "HindPaw_L", "HindPaw_R", "Tail", "RuneMedallion"],
 }
 # max arm thickness / height; gorilla arms measure ~0.15 H in the reference plus fur tufts
 LIMB_RATIO = {"chibi_humanoid": 0.15, "clay_chibi": 0.15, "gorilla": 0.22, "round_buddy": 0.15, "snow_buddy": 0.15, "lizard_refined": 0.15, "lizard_warrior": 0.15}
@@ -35,7 +36,7 @@ LONG_FEET = {"chibi_humanoid": True, "clay_chibi": True, "gorilla": False, "roun
 HEAD_RATIO = {"chibi_humanoid": 0.3, "clay_chibi": 0.3, "gorilla": 0.2, "round_buddy": 0.3, "snow_buddy": 0.3, "lizard_refined": 0.15, "lizard_warrior": 0.15}  # min head+neck above shoulders / height
 EXPECTED_BONES = ["root", "pelvis", "spine", "neck", "head"] + [
     f"{b}.{s}" for b in ("upper_arm", "forearm", "hand", "thigh", "shin", "foot") for s in ("L", "R")]
-MIN_MATERIALS = {"chibi_humanoid": 5, "clay_chibi": 1, "gorilla": 2, "round_buddy": 2, "snow_buddy": 3, "lizard_refined": 3, "lizard_warrior": 3}
+MIN_MATERIALS = {"chibi_humanoid": 5, "clay_chibi": 1, "gorilla": 2, "round_buddy": 2, "snow_buddy": 3, "lizard_refined": 3, "lizard_warrior": 3, "wolf": 5}
 MAX_ARM_ANGLE_DEG = 8.0   # T-pose: arms within 8 degrees of horizontal (an A-pose is ~30-45)
 
 
@@ -116,8 +117,10 @@ def main():
     c.add("scale_usable", 0.5 <= height <= 3.0, f"height {height:.3f} m (expected 0.5-3.0)")
     c.add("grounded", abs(lo.z) < 0.01, f"min z {lo.z:.4f}")
     cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
-    c.add("centered", abs(cx) < 0.02 and abs(cy) < 0.08, f"center x {cx:.4f}, y {cy:.4f}")
-    c.add("upright", height > size.y, f"height {height:.3f} > depth {size.y:.3f}")
+    center_y_limit = 0.20 if a.model_type == "wolf" else 0.08
+    c.add("centered", abs(cx) < 0.02 and abs(cy) < center_y_limit, f"center x {cx:.4f}, y {cy:.4f}")
+    upright_ok = size.y > height * 1.15 if a.model_type == "wolf" else height > size.y
+    c.add("upright_or_quadruped_profile", upright_ok, f"height {height:.3f}, depth {size.y:.3f} m")
     degenerate = [n for n, b in B.items() if min(b[3]) <= 1e-5]
     c.add("no_degenerate_parts", not degenerate, f"{degenerate}" if degenerate else "")
 
@@ -127,7 +130,10 @@ def main():
     for o in meshes.values():
         ev = o.evaluated_get(dg)
         pts += [ev.matrix_world @ v.co for v in ev.data.vertices]
-    geometry_tpose(c, pts, height, HEAD_RATIO[a.model_type], LIMB_RATIO[a.model_type], LONG_FEET[a.model_type])
+    if a.model_type == "wolf":
+        wolf_geometry_checks(c, B, lo, hi, size, height)
+    else:
+        geometry_tpose(c, pts, height, HEAD_RATIO[a.model_type], LIMB_RATIO[a.model_type], LONG_FEET[a.model_type])
 
     # 3b. Part-level T-pose checks (multi-part generators only).
     if a.model_type == "chibi_humanoid" and not missing:
@@ -165,12 +171,18 @@ def main():
         if arms:
             arm = arms[0]
             names = {b.name for b in arm.data.bones}
-            miss_b = [b for b in EXPECTED_BONES if b not in names]
+            expected_bones = (["root", "pelvis", "spine", "neck", "head", "jaw", "tail"] +
+                              [f"{leg}_{joint}.{side}" for leg in ("front", "hind")
+                               for joint in ("upper", "lower", "paw") for side in ("L", "R")]) if a.model_type == "wolf" else EXPECTED_BONES
+            miss_b = [b for b in expected_bones if b not in names]
             c.add("expected_bones", not miss_b, f"missing {miss_b}" if miss_b else f"{len(names)} bones")
             unbound = [n for n, o in meshes.items()
                        if not any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers) or not o.vertex_groups]
             c.add("meshes_bound_to_armature", not unbound, f"unbound: {unbound}" if unbound else "all meshes skinned")
-            if not miss_b:
+            if not miss_b and a.model_type == "wolf":
+                c.add("quadruped_rig_structure", all(f"{leg}_paw.{side}" in names for leg in ("front", "hind") for side in ("L", "R")),
+                      "four articulated paw chains present")
+            elif not miss_b:
                 W = arm.matrix_world
                 hp = {n: W @ arm.data.bones[n].head_local for n in EXPECTED_BONES}
                 for s, sign in (("L", 1), ("R", -1)):
@@ -182,6 +194,32 @@ def main():
                           f"thigh->foot dir {tuple(round(v, 3) for v in d)}")
             rig_info = {"bones": sorted(names), "skins": summary["skins"]}
     return finish(a, c, summary, rig_info, height=height, size=size, lo=lo, hi=hi)
+
+
+
+def wolf_geometry_checks(c, B, lo, hi, size, height):
+    """Quadruped checks: a long, low torso, forward head, four grounded paw groups."""
+    c.add("wolf_body_long_low", size.y > height * 1.15 and size.x < size.y,
+          f"length {size.y:.3f}, width {size.x:.3f}, height {height:.3f} m")
+    c.add("wolf_head_ahead_of_body", B["Nose"][2].y < B["Body"][2].y - 0.35,
+          f"nose y {B['Nose'][2].y:.3f}, torso y {B['Body'][2].y:.3f}")
+    c.add("wolf_muzzle_ahead_of_head", B["Muzzle"][2].y < B["Head"][2].y - 0.12,
+          f"muzzle y {B['Muzzle'][2].y:.3f}, head y {B['Head'][2].y:.3f}")
+    paw_names = ["FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R"]
+    missing = [n for n in paw_names if n not in B]
+    c.add("wolf_four_paws_present", not missing, f"missing {missing}" if missing else "four paws")
+    if not missing:
+        grounded = all(B[n][0].z < 0.06 for n in paw_names)
+        c.add("wolf_paws_near_ground", grounded,
+              ", ".join(f"{n} zmin={B[n][0].z:.3f}" for n in paw_names))
+        front_y = sum(B[n][2].y for n in paw_names[:2]) / 2
+        hind_y = sum(B[n][2].y for n in paw_names[2:]) / 2
+        c.add("wolf_front_hind_separation", front_y < hind_y - 0.35,
+              f"front centre y {front_y:.3f}, hind centre y {hind_y:.3f}")
+    c.add("wolf_tail_behind_body", B["Tail"][2].y > B["Body"][2].y + 0.25,
+          f"tail y {B['Tail'][2].y:.3f}, body y {B['Body'][2].y:.3f}")
+    c.add("wolf_nose_faces_forward", B["Nose"][2].y < B["Head"][2].y,
+          "Blender -Y is the forward direction")
 
 
 def _mean(pts):
