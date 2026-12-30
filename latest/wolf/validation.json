@@ -1,5 +1,5 @@
 {
-  "overall": "FAIL",
+  "overall": "PASS",
   "glb": "nordic-wolf.glb",
   "checks": [
     {
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "9170004 bytes"
+      "detail": "9108484 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -110,7 +110,7 @@
     {
       "check": "skin_in_glb",
       "pass": true,
-      "detail": "1 skins, 79 skinned primitives"
+      "detail": "1 skins, 81 skinned primitives"
     },
     {
       "check": "armature_present",
@@ -124,8 +124,8 @@
     },
     {
       "check": "meshes_bound_to_armature",
-      "pass": false,
-      "detail": "unbound: ['Harness_Chest_Band', 'Harness_Gold_Edge']"
+      "pass": true,
+      "detail": "all meshes skinned"
     },
     {
       "check": "quadruped_rig_structure",
@@ -135,7 +135,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 9170004,
+    "bytes": 9108484,
     "meshes": 81,
     "mesh_nodes": [
       "BackFur_0",
@@ -254,7 +254,7 @@
       "spine",
       "tail"
     ],
-    "skinned_primitives": 79,
+    "skinned_primitives": 81,
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
