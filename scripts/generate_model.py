@@ -249,21 +249,31 @@ def auto_weights(obj, bone_list):
 
 
 
-def _wolf_weight_candidates(obj):
-    """Keep wolf influences inside the anatomical chain; never use global nearest-bone weights."""
+def _wolf_weight_candidates(obj, vertex=None):
+    """Return only the anatomically adjacent bones for this mesh or fused surface region."""
+    region = obj.get("wolf_region", "")
+    if region == "torso":
+        if vertex is not None and vertex.co.y < -0.26 and vertex.co.z > 0.62:
+            return ["spine", "neck"]
+        return ["pelvis", "spine"]
+    if region == "head":
+        return ["neck", "head"]
+    if region.startswith("front_leg."):
+        side = region.rsplit(".", 1)[1]
+        return [f"front_upper.{side}", f"front_lower.{side}"]
+    if region.startswith("hind_leg."):
+        side = region.rsplit(".", 1)[1]
+        return [f"hind_upper.{side}", f"hind_lower.{side}"]
+
     n = obj.name
     side = "L" if "_L" in n else "R"
-    if n in {"Body", "Belly"}:
+    if n in {"Body", "Belly", "Hindquarters"}:
         return ["pelvis", "spine"]
-    if n == "Ribcage" or n == "Shoulder_Mane":
+    if n == "Ribcage" or n == "Shoulder_Mane" or n == "Neck":
         return ["spine", "neck"]
-    if n == "Hindquarters":
-        return ["pelvis", "spine"]
-    if n == "Neck":
-        return ["spine", "neck"]
-    if n == "Head" or n.startswith(("Cheek_", "Ear", "Eye", "Muzzle", "Nose")):
-        return ["neck", "head"] if not n.startswith(("Muzzle", "Nose")) else ["head", "jaw"]
-    if n == "Jaw":
+    if n.startswith(("Cheek_", "Ear", "Eye")):
+        return ["neck", "head"]
+    if n.startswith(("Muzzle", "Nose")) or n == "Jaw":
         return ["head", "jaw"]
     if n.startswith(("FrontLegUpper_",)):
         return ["spine", f"front_upper.{side}"]
@@ -294,20 +304,21 @@ def _wolf_weight_candidates(obj):
 def wolf_auto_weights(obj, bone_list):
     """Apply normalised, two-bone skinning constrained to the wolf's anatomical chain."""
     bones = {n: (Vector(h), Vector(t)) for n, h, t, _ in bone_list}
-    candidates = [n for n in _wolf_weight_candidates(obj) if n in bones]
-    if not candidates:
-        raise RuntimeError(f"No anatomical skin influences for wolf mesh {obj.name!r}")
-    groups = {n: obj.vertex_groups.new(name=n) for n in candidates}
-    for v in obj.data.vertices:
-        distances = [(max(_seg_dist(v.co, *bones[n]), 1e-4), n) for n in candidates]
+    groups = {}
+    for vertex in obj.data.vertices:
+        candidates = [n for n in _wolf_weight_candidates(obj, vertex) if n in bones]
+        if not candidates:
+            raise RuntimeError(f"No anatomical skin influences for {obj.name!r} vertex {vertex.index}")
+        for name in candidates:
+            if name not in groups:
+                groups[name] = obj.vertex_groups.new(name=name)
+        distances = [(max(_seg_dist(vertex.co, *bones[n]), 1e-4), n) for n in candidates]
         distances.sort(key=lambda item: item[0])
         nearest = distances[:2]
         raw = [(1.0 / (d ** 4), n) for d, n in nearest]
         total = sum(w for w, _ in raw)
-        weights = [(w / total, n) for w, n in raw]
-        remaining = sum(w for w, _ in weights)
-        for weight, name in weights:
-            groups[name].add([v.index], weight / remaining, "REPLACE")
+        for weight, name in raw:
+            groups[name].add([vertex.index], weight / total, "REPLACE")
 
 
 def _wolf_group_points(parts, group, min_weight=0.15):
@@ -326,7 +337,7 @@ def _wolf_group_points(parts, group, min_weight=0.15):
 
 def _wolf_body_points(parts):
     dg = bpy.context.evaluated_depsgraph_get()
-    body_names = {"Body", "Ribcage", "Hindquarters", "Belly"}
+    body_names = {"Body", "Belly"}
     out = []
     for obj in parts:
         if obj.name not in body_names:
@@ -495,6 +506,7 @@ def main():
         parts, bone_list = snow_buddy.build(a, material), snow_buddy.bones()
     elif a.model_type == "wolf":
         parts, bone_list = wolf.build(a, material, part), wolf.bones()
+        parts = wolf.fuse_anatomy(parts)
     else:
         parts, bone_list = build_character(a), BONES
     rig = None if a.no_rig else build_rig(parts, bone_list, a.model_type)
