@@ -53,7 +53,9 @@ def build(a, material, part):
         d = a1 - a0
         mid = (a0 + a1) * 0.5
         rot = [math.degrees(v) for v in d.to_track_quat("Z", "Y").to_euler()]
-        return ell(name, (radius, radius, d.length * 0.62), mid, mat, bone, rot)
+        # The primitive dimensions are full diameters; extend the capsule past both endpoints
+        # so adjacent body segments overlap instead of appearing as floating beads.
+        return ell(name, (radius * 1.65, radius * 1.65, d.length + radius * 1.4), mid, mat, bone, rot)
 
     # Long wolf torso and muscular chest/shoulder mass.
     ell("Body", (0.34, 0.67, 0.34), (0, 0.06, 0.73), coat, "spine")
@@ -64,7 +66,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.245, 0.30, 0.245), (0, -0.64, 0.94), coat, "head", (12, 0, 0))
+    ell("Head", (0.32, 0.30, 0.245), (0, -0.64, 0.94), coat, "head", (12, 0, 0))
     ell("Cheek_L", (0.14, 0.19, 0.16), (0.13, -0.66, 0.83), white, "head")
     ell("Cheek_R", (0.14, 0.19, 0.16), (-0.13, -0.66, 0.83), white, "head")
     link("Muzzle", (0, -0.73, 0.91), (0, -1.02, 0.82), 0.105, white, "head")
@@ -78,9 +80,9 @@ def build(a, material, part):
                       (sx * 0.17, -0.55, 1.22), coat, "head",
                       rot=(sx * -10, 0, sx * -12), segments=16))
         ell(f"EarInner_{side}", (0.045, 0.035, 0.105), (sx * 0.17, -0.645, 1.12), inner, "head")
-        ell(f"EyeSocket_{side}", (0.075, 0.045, 0.065), (sx * 0.145, -0.825, 0.975), dark, "head")
-        ell(f"Eye_{side}", (0.045, 0.027, 0.038), (sx * 0.145, -0.858, 0.977), blue, "head")
-        ell(f"EyeGlint_{side}", (0.012, 0.009, 0.013), (sx * 0.135, -0.881, 0.992), white, "head")
+        ell(f"EyeSocket_{side}", (0.075, 0.045, 0.065), (sx * 0.13, -0.72, 0.975), dark, "head")
+        ell(f"Eye_{side}", (0.045, 0.027, 0.038), (sx * 0.13, -0.75, 0.977), blue, "head")
+        ell(f"EyeGlint_{side}", (0.012, 0.009, 0.013), (sx * 0.12, -0.77, 0.992), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -91,8 +93,8 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            ell(f"{leg}LegUpper_{side}", (0.125, 0.19, 0.25),
-                (sx * 0.22, (hip_y + knee_y) / 2, 0.56), coat, upper_bone)
+            link(f"{leg}LegUpper_{side}", (sx * 0.22, hip_y, 0.68),
+                 (sx * 0.22, knee_y, knee_z), 0.12, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
                  (sx * 0.22, ankle_y, 0.14), 0.085, white, lower_bone)
             ell(f"{leg}Paw_{side}", (0.105, 0.17, 0.085),
@@ -119,7 +121,7 @@ def build(a, material, part):
                       rot=(180, 0, x * 35), segments=12))
     for i in range(5):
         x = (i - 2) * 0.105
-        ell(f"BackFur_{i}", (0.065, 0.17, 0.045), (x, 0.02, 1.035), white, "spine")
+        ell(f"BackFur_{i}", (0.065, 0.17, 0.045), (x, 0.02, 0.89), white, "spine")
 
     # Norse leather chest harness, gold edging and rune-like medallion.
     link("Harness_Cross_L", (-0.29, -0.48, 0.86), (0.29, -0.48, 0.86), 0.026, dark, "neck")
