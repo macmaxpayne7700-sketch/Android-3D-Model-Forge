@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 81,
-  "triangles": 362722,
-  "vertices": 181523,
+  "triangles": 362674,
+  "vertices": 181499,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -25,7 +25,7 @@
   ],
   "bbox_min_m": [
     -0.3212,
-    -0.9898,
+    -0.9278,
     0.003
   ],
   "bbox_max_m": [
@@ -61,7 +61,7 @@
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.056,
+          0.087,
           0.767,
           0.078,
           0.809

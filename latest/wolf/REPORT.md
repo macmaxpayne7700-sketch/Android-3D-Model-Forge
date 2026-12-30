@@ -8,31 +8,31 @@
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
 | Height | 1.2355 m |
-| Size (x, y, z) | [0.6424, 1.9553, 1.2355] m |
+| Size (x, y, z) | [0.6424, 1.8933, 1.2355] m |
 | Mesh parts | 81 |
-| Vertices / triangles (GLB) | 181523 / 362722 |
+| Vertices / triangles (GLB) | 181499 / 362674 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights |
 | Rig | 19 bones, rigid per-part skinning |
-| GLB size | 8771 KB |
+| GLB size | 8739 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/nordic-wolf.glb
-- ✅ `glb_structure_valid` 81 meshes, 181523 verts, 362722 tris
+- ✅ `glb_structure_valid` 81 meshes, 181499 verts, 362674 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 8981972 bytes
+- ✅ `size_reasonable` 8949000 bytes
 - ✅ `expected_parts_present` 28 parts
 - ✅ `geometry_finite` 
-- ✅ `bbox_nonzero` size (0.642, 1.955, 1.236) m
+- ✅ `bbox_nonzero` size (0.642, 1.893, 1.236) m
 - ✅ `scale_usable` height 1.236 m (expected 0.5-3.0)
 - ✅ `grounded` min z 0.0030
-- ✅ `centered` center x 0.0000, y -0.0121
-- ✅ `upright_or_quadruped_profile` height 1.236, depth 1.955 m
+- ✅ `centered` center x 0.0000, y 0.0189
+- ✅ `upright_or_quadruped_profile` height 1.236, depth 1.893 m
 - ✅ `no_degenerate_parts` 
-- ✅ `wolf_body_long_low` length 1.955, width 0.642, height 1.236 m
-- ✅ `wolf_head_ahead_of_body` nose y -0.970, torso y 0.060
-- ✅ `wolf_muzzle_ahead_of_head` muzzle y -0.827, head y -0.650
+- ✅ `wolf_body_long_low` length 1.893, width 0.642, height 1.236 m
+- ✅ `wolf_head_ahead_of_body` nose y -0.908, torso y 0.060
+- ✅ `wolf_muzzle_ahead_of_head` muzzle y -0.817, head y -0.655
 - ✅ `wolf_four_paws_present` four paws
 - ✅ `wolf_paws_near_ground` FrontPaw_L zmin=0.028, FrontPaw_R zmin=0.028, HindPaw_L zmin=0.028, HindPaw_R zmin=0.028
 - ✅ `wolf_front_hind_separation` front centre y -0.485, hind centre y 0.225
