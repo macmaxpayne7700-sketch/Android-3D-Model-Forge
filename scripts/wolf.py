@@ -96,12 +96,12 @@ def build(a, material, part):
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
                  (sx * 0.22, ankle_y, 0.14), 0.085, white, lower_bone)
             ell(f"{leg}Paw_{side}", (0.105, 0.17, 0.085),
-                (sx * 0.22, ankle_y - 0.045, 0.105), shadow, paw_bone)
+                (sx * 0.22, ankle_y - 0.045, 0.070), shadow, paw_bone)
             for toe in (-1, 0, 1):
                 ell(f"{leg}Toe_{side}_{toe}", (0.035, 0.075, 0.045),
-                    (sx * 0.22 + toe * 0.052, ankle_y - 0.14, 0.085), coat, paw_bone)
+                    (sx * 0.22 + toe * 0.052, ankle_y - 0.14, 0.035), coat, paw_bone)
                 ell(f"{leg}Claw_{side}_{toe}", (0.018, 0.045, 0.018),
-                    (sx * 0.22 + toe * 0.052, ankle_y - 0.19, 0.072), dark, paw_bone)
+                    (sx * 0.22 + toe * 0.052, ankle_y - 0.19, 0.012), dark, paw_bone)
 
     # Bushy, tapered tail with layered fur tufts.
     link("Tail", (0, 0.38, 0.77), (0, 0.72, 0.54), 0.15, coat, "tail")
