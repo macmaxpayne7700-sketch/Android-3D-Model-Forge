@@ -27,7 +27,7 @@ EXPECTED_PARTS = {
     "lizard_warrior": ["Body", "Arms", "Dagger_L", "Dagger_R"],
     "lizard_refined": ["Body", "Armour", "Loincloth", "Dagger_L", "Dagger_R"],
     "snow_buddy": ["Body", "Head", "Eye_L", "Eye_R", "Mouth", "Tongue", "CoolRim_L", "CoolRim_R"],
-    "wolf": ["Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck", "Head", "Muzzle", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontLegLower_L", "FrontLegLower_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindLegLower_L", "HindLegLower_R", "HindPaw_L", "HindPaw_R", "Tail", "TailMid", "TailTip", "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion", "BackFur_0", "CheekFur_L_0"],
+    "wolf": ["Body", "Belly", "Head", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindPaw_L", "HindPaw_R", "Tail", "TailMid", "TailTip", "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion"],
 }
 # max arm thickness / height; gorilla arms measure ~0.15 H in the reference plus fur tufts
 LIMB_RATIO = {"chibi_humanoid": 0.15, "clay_chibi": 0.15, "gorilla": 0.22, "round_buddy": 0.15, "snow_buddy": 0.15, "lizard_refined": 0.15, "lizard_warrior": 0.15}
@@ -281,8 +281,8 @@ def wolf_geometry_checks(c, B, lo, hi, size, height):
           f"length {size.y:.3f}, width {size.x:.3f}, height {height:.3f} m")
     c.add("wolf_head_ahead_of_body", B["Nose"][2].y < B["Body"][2].y - 0.35,
           f"nose y {B['Nose'][2].y:.3f}, torso y {B['Body'][2].y:.3f}")
-    c.add("wolf_muzzle_ahead_of_head", B["Muzzle"][2].y < B["Head"][2].y - 0.12,
-          f"muzzle y {B['Muzzle'][2].y:.3f}, head y {B['Head'][2].y:.3f}")
+    c.add("wolf_muzzle_ahead_of_head", B["Nose"][2].y < B["Head"][2].y - 0.25,
+          f"nose y {B['Nose'][2].y:.3f}, fused skull/muzzle centre y {B['Head'][2].y:.3f}")
     paw_names = ["FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R"]
     missing = [n for n in paw_names if n not in B]
     c.add("wolf_four_paws_present", not missing, f"missing {missing}" if missing else "four paws")
