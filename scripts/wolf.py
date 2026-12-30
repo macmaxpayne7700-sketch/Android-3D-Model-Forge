@@ -16,7 +16,9 @@ def bones():
         ("neck", (0, -0.22, 0.80), (0, -0.52, 0.88), "spine"),
         ("head", (0, -0.52, 0.88), (0, -0.78, 0.84), "neck"),
         ("jaw", (0, -0.70, 0.72), (0, -0.88, 0.70), "head"),
-        ("tail", (0, 0.38, 0.75), (0, 0.82, 0.48), "pelvis"),
+        ("tail", (0, 0.38, 0.75), (0, 0.57, 0.65), "pelvis"),
+        ("tail_mid", (0, 0.57, 0.65), (0, 0.75, 0.52), "tail"),
+        ("tail_tip", (0, 0.75, 0.52), (0, 0.94, 0.39), "tail_mid"),
     ]
     for side, sx in (("L", 1), ("R", -1)):
         for leg, y, parent, upper_z, knee_y, knee_z, paw_y in (
@@ -67,7 +69,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.355, 0.405, 0.235), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
+    ell("Head", (0.32, 0.36, 0.22), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
     # Sculpted cheek planes are kept shallow and partially embedded in the skull.
     ell("Cheek_L", (0.085, 0.075, 0.065), (0.125, -0.705, 0.865), white, "head")
     ell("Cheek_R", (0.085, 0.075, 0.065), (-0.125, -0.705, 0.865), white, "head")
@@ -75,10 +77,11 @@ def build(a, material, part):
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
         rings = [
-            (-0.735, 0.000, 0.855, 0.132, 0.082),
-            (-0.790, 0.000, 0.852, 0.119, 0.075),
-            (-0.850, 0.000, 0.852, 0.094, 0.063),
-            (-0.900, 0.000, 0.858, 0.064, 0.047),
+            (-0.755, 0.000, 0.855, 0.132, 0.078),
+            (-0.825, 0.000, 0.852, 0.123, 0.073),
+            (-0.900, 0.000, 0.854, 0.103, 0.064),
+            (-0.975, 0.000, 0.860, 0.075, 0.052),
+            (-1.035, 0.000, 0.866, 0.050, 0.038),
         ]
         verts, faces, sides = [], [], 24
         for y, cx, cz, rx, rz in rings:
@@ -104,8 +107,8 @@ def build(a, material, part):
         return obj
     P.append(muzzle_mesh())
     # Nose overlaps the tapered tip instead of floating ahead of it.
-    ell("Nose", (0.068, 0.040, 0.045), (0, -0.908, 0.866), dark, "head")
-    ell("Jaw", (0.105, 0.125, 0.050), (0, -0.805, 0.790), shadow, "jaw")
+    ell("Nose", (0.064, 0.046, 0.040), (0, -1.045, 0.872), dark, "head")
+    ell("Jaw", (0.112, 0.155, 0.052), (0, -0.895, 0.790), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
@@ -128,10 +131,12 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
+            upper_radius = 0.145 if leg == "Front" else 0.155
+            lower_radius = 0.092 if leg == "Front" else 0.098
             link(f"{leg}LegUpper_{side}", (sx * 0.20, hip_y, 0.68),
-                 (sx * 0.22, knee_y, knee_z), 0.135, coat, upper_bone)
+                 (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
-                 (sx * 0.22, ankle_y, 0.14), 0.095, coat, lower_bone)
+                 (sx * 0.22, ankle_y, 0.14), lower_radius, coat, lower_bone)
             ell(f"{leg}Paw_{side}", (0.105, 0.17, 0.085),
                 (sx * 0.22, ankle_y - 0.045, 0.070), shadow, paw_bone)
             for toe in (-1, 0, 1):
@@ -140,23 +145,34 @@ def build(a, material, part):
                 ell(f"{leg}Claw_{side}_{toe}", (0.018, 0.045, 0.018),
                     (sx * 0.22 + toe * 0.052, ankle_y - 0.19, 0.012), dark, paw_bone)
 
-    # Bushy, tapered tail with layered fur tufts.
-    link("Tail", (0, 0.38, 0.77), (0, 0.72, 0.54), 0.15, coat, "tail")
-    link("TailTip", (0, 0.68, 0.56), (0, 0.90, 0.39), 0.105, white, "tail")
-    for i in range(3):
-        x = (i - 1) * 0.035
-        ell(f"TailFur_{i}", (0.055, 0.12, 0.065),
-            (x, 0.70 + abs(i - 1) * 0.012, 0.55), coat, "tail")
+    # Bushy tail built as three overlapping anatomical segments, each independently rigged.
+    link("Tail", (0, 0.38, 0.77), (0, 0.57, 0.65), 0.155, coat, "tail")
+    link("TailMid", (0, 0.55, 0.66), (0, 0.75, 0.52), 0.135, coat, "tail_mid")
+    link("TailTip", (0, 0.72, 0.54), (0, 0.94, 0.39), 0.105, white, "tail_tip")
+    for i in range(5):
+        x = (i - 2) * 0.032
+        ell(f"TailFur_{i}", (0.045, 0.13, 0.055),
+            (x, 0.69 + abs(i - 2) * 0.010, 0.55), coat, "tail_mid")
 
-    # Layered ruff and spine fur gives a sculpted silhouette without particle systems.
+    # Layered, rounded guard hairs follow the ruff instead of forming toy-like spikes.
     for i in range(7):
         x = (i - 3) * 0.085
-        P.append(part(f"Ruff_{i}", "cone", (0.13, 0.13, 0.23),
-                      (x, -0.40, 0.59 + (i % 2) * 0.025), white, "neck",
-                      rot=(180, 0, x * 35), segments=16))
-    for i in range(3):
-        x = (i - 1) * 0.12
-        ell(f"BackFur_{i}", (0.045, 0.12, 0.025), (x, 0.02, 0.87), white, "spine")
+        ell(f"Ruff_{i}", (0.095, 0.17, 0.105),
+            (x, -0.39, 0.605 + (i % 2) * 0.025), white, "neck",
+            rot=(28, 0, x * 35))
+    # Fine overlapping guard-fur tufts break the smooth back and haunch silhouette.
+    for i in range(9):
+        y = 0.39 - i * 0.085
+        x = ((i % 3) - 1) * 0.085
+        ell(f"BackFur_{i}", (0.042, 0.105, 0.028),
+            (x, y, 0.885 - abs(x) * 0.10), white, "spine",
+            rot=(0, 0, (i % 3 - 1) * 8))
+    # Cheek ruff feathers overlap the jawline and remain attached to the head skin.
+    for side, sx in (("L", 1), ("R", -1)):
+        for i in range(3):
+            ell(f"CheekFur_{side}_{i}", (0.034, 0.095, 0.030),
+                (sx * (0.145 + i * 0.012), -0.69 + i * 0.055, 0.825 - i * 0.035),
+                white, "head", rot=(18, 0, sx * -12))
 
     # Norse leather chest harness, gold edging and rune-like medallion.
     # Curved leather ribbons follow the chest surface; no straight rods through the torso.
