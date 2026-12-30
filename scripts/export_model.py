@@ -42,21 +42,21 @@ def _setup_scene():
     scene.render.resolution_y = 800
     scene.render.image_settings.file_format = "PNG"
     try:
-        scene.view_settings.view_transform = "Standard"
+        scene.view_settings.view_transform = "AgX"
     except TypeError:
         pass
     world = bpy.data.worlds.new("World")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.62, 0.70, 0.80, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.8
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.42, 0.52, 0.66, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.55
     scene.world = world
 
     sun = bpy.data.objects.new("Key", bpy.data.lights.new("Key", "SUN"))
-    sun.data.energy = 3.0
+    sun.data.energy = 2.0
     sun.data.angle = math.radians(8)
     sun.rotation_euler = (math.radians(50), 0, math.radians(-30))
     fill = bpy.data.objects.new("Fill", bpy.data.lights.new("Fill", "AREA"))
-    fill.data.energy = 120
+    fill.data.energy = 90
     fill.data.size = 2.0
     fill.location = (-2.0, -2.0, 1.6)
     _look_at(fill, (0, 0, 0.7))
@@ -65,7 +65,7 @@ def _setup_scene():
     floor = bpy.data.objects.new("Floor", floor_me)
     fm = bpy.data.materials.new("FloorMat")
     fm.use_nodes = True
-    fm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.75, 0.76, 0.78, 1)
+    fm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.48, 0.54, 0.63, 1)
     floor_me.materials.append(fm)
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
     cam.data.lens = 50
