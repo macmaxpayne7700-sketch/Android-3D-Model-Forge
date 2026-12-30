@@ -101,14 +101,22 @@ def render_previews(parts, out_dir, slug):
     k = max(1.0, size / 1.45)
     results = []
     for view, (loc, target) in views.items():
-        cam.location = Vector(loc) * k
         target = Vector(target) * k
-        _look_at(cam, target)
-        bpy.context.view_layer.update()
-        x0, x1, y0, y1 = _framing(scene, cam, parts)
-        in_frame = x0 > 0.01 and x1 < 0.99 and y0 > 0.01 and y1 < 0.99
+        base_location = Vector(loc) * k
+        # Fit each view independently. Wider quadrupeds need more room than the
+        # original humanoid presets; move the camera back without changing its aim.
+        in_frame = False
+        for attempt in range(10):
+            distance_scale = 1.0 + attempt * 0.18
+            cam.location = target + (base_location - target) * distance_scale
+            _look_at(cam, target)
+            bpy.context.view_layer.update()
+            x0, x1, y0, y1 = _framing(scene, cam, parts)
+            in_frame = x0 > 0.025 and x1 < 0.975 and y0 > 0.025 and y1 < 0.975
+            if in_frame:
+                break
         if not in_frame:
-            raise SystemExit(f"Preview '{view}' would clip the model: x={x0:.3f}..{x1:.3f} y={y0:.3f}..{y1:.3f}")
+            raise SystemExit(f"Preview '{view}' still clips after adaptive framing: x={x0:.3f}..{x1:.3f} y={y0:.3f}..{y1:.3f}")
         path = os.path.abspath(os.path.join(out_dir, f"{slug}-{view}.png"))
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
