@@ -38,7 +38,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]   # the plan job decides what (if anything) to build; doc-only pushes build nothing
+    branches: [main, feature/nordic-wolf]   # feature branch runs validate previews without publishing
 
 permissions:
   contents: write   # needed only for publishing previews/release
@@ -172,7 +172,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish preview to repo and Release
-        if: github.event_name == 'push' || inputs.publish
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
