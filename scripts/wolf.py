@@ -134,15 +134,16 @@ def build(a, material, part):
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.070, 0.065, 0.078), (sx * 0.145, -0.57, 1.035), coat, "head", (sx * -18, 0, sx * -12))
-        P.append(part(f"EarTip_{side}", "cone", (0.066, 0.074, 0.112),
-                      (sx * 0.142, -0.555, 1.092), coat, "head",
-                      rot=(sx * -18, 0, sx * -16), segments=20, subsurf=1))
-        ell(f"EarInner_{side}", (0.032, 0.023, 0.064), (sx * 0.155, -0.635, 1.075), inner, "head")
+        ell(f"EarBase_{side}", (0.086, 0.078, 0.112), (sx * 0.145, -0.585, 1.010), coat, "head", (sx * -12, 0, sx * -10))
+        P.append(part(f"EarTip_{side}", "cone", (0.078, 0.086, 0.158),
+                      (sx * 0.155, -0.565, 1.105), coat, "head",
+                      rot=(sx * -12, 0, sx * -12), segments=24, subsurf=1))
+        ell(f"EarInner_{side}", (0.038, 0.028, 0.078), (sx * 0.158, -0.650, 1.075), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
-        ell(f"EyeSocket_{side}", (0.023, 0.008, 0.016), (sx * 0.096, -0.748, 0.958), dark, "head")
-        ell(f"Eye_{side}", (0.009, 0.006, 0.009), (sx * 0.096, -0.754, 0.958), blue, "head")
-        ell(f"EyeGlint_{side}", (0.002, 0.0018, 0.002), (sx * 0.094, -0.759, 0.961), white, "head")
+        ell(f"EyeSocket_{side}", (0.030, 0.012, 0.021), (sx * 0.102, -0.748, 0.958), dark, "head")
+        ell(f"Eye_{side}", (0.014, 0.008, 0.012), (sx * 0.102, -0.756, 0.959), blue, "head")
+        ell(f"EyeGlint_{side}", (0.003, 0.002, 0.003), (sx * 0.099, -0.762, 0.963), white, "head")
+        ell(f"Brow_{side}", (0.052, 0.092, 0.026), (sx * 0.105, -0.720, 0.982), coat, "head", (sx * -8, 0, sx * -12))
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -153,9 +154,9 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            upper_radius = 0.102 if leg == "Front" else 0.114
-            lower_radius = 0.068 if leg == "Front" else 0.074
-            link(f"{leg}LegUpper_{side}", (sx * 0.20, hip_y, 0.68),
+            upper_radius = 0.118 if leg == "Front" else 0.132
+            lower_radius = 0.074 if leg == "Front" else 0.080
+            link(f"{leg}LegUpper_{side}", (sx * 0.19, hip_y, 0.755),
                  (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
                  (sx * 0.22, ankle_y, 0.14), lower_radius, coat, lower_bone)
