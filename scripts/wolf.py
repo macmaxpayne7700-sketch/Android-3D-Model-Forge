@@ -187,8 +187,8 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            upper_radius = 0.103 if leg == "Front" else 0.116
-            lower_radius = 0.063 if leg == "Front" else 0.068
+            upper_radius = 0.080 if leg == "Front" else 0.090
+            lower_radius = 0.047 if leg == "Front" else 0.052
             link(f"{leg}LegUpper_{side}", (sx * 0.19, hip_y, 0.755),
                  (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
@@ -332,6 +332,6 @@ def fuse_anatomy(parts):
            "EarInner_L", "EarInner_R"],
           "Head", "head", 0.004)
     merge(["Tail", "TailMid", "TailTip"] + [f"TailFur_{i}" for i in range(5)],
-          "Tail", "tail_full", 0.009)
+          "Tail", "tail_full", 0.0055)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
