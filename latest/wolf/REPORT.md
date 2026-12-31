@@ -7,30 +7,30 @@
 | Generator | `wolf` v0.2.0 |
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
-| Height | 1.2355 m |
-| Size (x, y, z) | [0.6746, 2.0745, 1.2355] m |
+| Height | 1.1667 m |
+| Size (x, y, z) | [0.6746, 2.0745, 1.1667] m |
 | Mesh parts | 96 |
-| Vertices / triangles (GLB) | 239176 / 477968 |
+| Vertices / triangles (GLB) | 239306 / 478228 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights |
 | Rig | 21 bones, constrained blended per-vertex skinning |
-| GLB size | 11416 KB |
+| GLB size | 11454 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/nordic-wolf.glb
-- ✅ `glb_structure_valid` 96 meshes, 239176 verts, 477968 tris
+- ✅ `glb_structure_valid` 96 meshes, 239306 verts, 478228 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 11690448 bytes
+- ✅ `size_reasonable` 11728608 bytes
 - ✅ `expected_parts_present` 34 parts
 - ✅ `geometry_finite` 
-- ✅ `bbox_nonzero` size (0.675, 2.075, 1.236) m
-- ✅ `scale_usable` height 1.236 m (expected 0.5-3.0)
+- ✅ `bbox_nonzero` size (0.675, 2.075, 1.167) m
+- ✅ `scale_usable` height 1.167 m (expected 0.5-3.0)
 - ✅ `grounded` min z 0.0030
 - ✅ `centered` center x 0.0000, y -0.0305
-- ✅ `upright_or_quadruped_profile` height 1.236, depth 2.075 m
+- ✅ `upright_or_quadruped_profile` height 1.167, depth 2.075 m
 - ✅ `no_degenerate_parts` 
-- ✅ `wolf_body_long_low` length 2.075, width 0.675, height 1.236 m
+- ✅ `wolf_body_long_low` length 2.075, width 0.675, height 1.167 m
 - ✅ `wolf_head_ahead_of_body` nose y -1.045, torso y 0.060
 - ✅ `wolf_muzzle_ahead_of_head` muzzle y -0.895, head y -0.655
 - ✅ `wolf_four_paws_present` four paws
@@ -61,7 +61,7 @@
 - ✅ `wolf_deform_hind_upper_R` 3856 weighted vertices; movement 0.0750 m; torso drift 0.0000 m
 - ✅ `wolf_deform_hind_lower_R` 3708 weighted vertices; movement 0.0618 m; torso drift 0.0000 m
 - ✅ `wolf_deform_hind_paw_R` 18382 weighted vertices; movement 0.0507 m; torso drift 0.0000 m
-- ✅ `wolf_deform_head` 54431 weighted vertices; movement 0.0512 m; torso drift 0.0000 m
+- ✅ `wolf_deform_head` 54561 weighted vertices; movement 0.0511 m; torso drift 0.0000 m
 - ✅ `wolf_deform_jaw` 5331 weighted vertices; movement 0.0587 m; torso drift 0.0000 m
 - ✅ `wolf_deform_tail` 3823 weighted vertices; movement 0.0459 m; torso drift 0.0000 m
 - ✅ `wolf_deform_tail_mid` 16600 weighted vertices; movement 0.0512 m; torso drift 0.0000 m

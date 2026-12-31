@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 96,
-  "triangles": 477968,
-  "vertices": 239176,
+  "triangles": 478228,
+  "vertices": 239306,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -31,7 +31,7 @@
   "bbox_max_m": [
     0.3373,
     1.0068,
-    1.2386
+    1.1697
   ],
   "rig": {
     "bones": 21,
@@ -118,8 +118,8 @@
       },
       "head": {
         "pass": true,
-        "weighted_vertices": 54431,
-        "moved_m": 0.05118,
+        "weighted_vertices": 54561,
+        "moved_m": 0.05109,
         "torso_drift_m": 0.0
       },
       "jaw": {
@@ -131,7 +131,7 @@
       "tail": {
         "pass": true,
         "weighted_vertices": 3823,
-        "moved_m": 0.04587,
+        "moved_m": 0.04586,
         "torso_drift_m": 0.0
       },
       "tail_mid": {
@@ -160,7 +160,7 @@
           0.376,
           0.624,
           0.135,
-          0.624
+          0.596
         ],
         "focus_meshes": 96
       },
@@ -171,7 +171,7 @@
           0.174,
           0.81,
           0.204,
-          0.6
+          0.578
         ],
         "focus_meshes": 96
       },
@@ -182,7 +182,7 @@
           0.195,
           0.702,
           0.13,
-          0.607
+          0.581
         ],
         "focus_meshes": 96
       },
@@ -193,7 +193,7 @@
           0.374,
           0.626,
           0.178,
-          0.599
+          0.578
         ],
         "focus_meshes": 96
       },
@@ -204,7 +204,7 @@
           0.28,
           0.78,
           0.179,
-          0.632
+          0.611
         ],
         "focus_meshes": 96
       },
@@ -215,7 +215,7 @@
           0.172,
           0.95,
           0.222,
-          0.841
+          0.777
         ],
         "focus_meshes": 31
       }

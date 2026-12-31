@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "96 meshes, 239176 verts, 477968 tris"
+      "detail": "96 meshes, 239306 verts, 478228 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "11690448 bytes"
+      "detail": "11728608 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,12 +40,12 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.675, 2.075, 1.236) m"
+      "detail": "size (0.675, 2.075, 1.167) m"
     },
     {
       "check": "scale_usable",
       "pass": true,
-      "detail": "height 1.236 m (expected 0.5-3.0)"
+      "detail": "height 1.167 m (expected 0.5-3.0)"
     },
     {
       "check": "grounded",
@@ -60,7 +60,7 @@
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.236, depth 2.075 m"
+      "detail": "height 1.167, depth 2.075 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,7 +70,7 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.075, width 0.675, height 1.236 m"
+      "detail": "length 2.075, width 0.675, height 1.167 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
@@ -225,7 +225,7 @@
     {
       "check": "wolf_deform_head",
       "pass": true,
-      "detail": "54431 weighted vertices; movement 0.0512 m; torso drift 0.0000 m"
+      "detail": "54561 weighted vertices; movement 0.0511 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_jaw",
@@ -250,7 +250,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 11690448,
+    "bytes": 11728608,
     "meshes": 96,
     "mesh_nodes": [
       "BackFur_0",
@@ -350,8 +350,8 @@
       "TailMid",
       "TailTip"
     ],
-    "vertices": 239176,
-    "triangles": 477968,
+    "vertices": 239306,
+    "triangles": 478228,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
@@ -390,11 +390,11 @@
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
-    "height": 1.2355,
+    "height": 1.1667,
     "size_xyz": [
       0.6746,
       2.0745,
-      1.2355
+      1.1667
     ],
     "bbox_min": [
       -0.3373,
@@ -404,7 +404,7 @@
     "bbox_max": [
       0.3373,
       1.0068,
-      1.2386
+      1.1697
     ]
   },
   "rig": {
