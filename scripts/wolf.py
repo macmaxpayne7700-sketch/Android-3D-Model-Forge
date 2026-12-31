@@ -187,8 +187,8 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            upper_radius = 0.118 if leg == "Front" else 0.132
-            lower_radius = 0.074 if leg == "Front" else 0.080
+            upper_radius = 0.103 if leg == "Front" else 0.116
+            lower_radius = 0.063 if leg == "Front" else 0.068
             link(f"{leg}LegUpper_{side}", (sx * 0.19, hip_y, 0.755),
                  (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
@@ -299,8 +299,8 @@ def fuse_anatomy(parts):
             poly.material_index = 0
             poly.use_smooth = True
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.38
-        relax.iterations = 3
+        relax.factor = 0.48
+        relax.iterations = 4
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
@@ -326,11 +326,11 @@ def fuse_anatomy(parts):
         for side in ("L", "R")
         for toe in (-1, 0, 1)
     ]
-    merge(body_parts, "Body", "body_full", 0.006)
+    merge(body_parts, "Body", "body_full", 0.0045)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
-          "Head", "head", 0.005)
+          "Head", "head", 0.004)
     merge(["Tail", "TailMid", "TailTip"] + [f"TailFur_{i}" for i in range(5)],
           "Tail", "tail_full", 0.009)
     bpy.ops.object.select_all(action="DESELECT")
