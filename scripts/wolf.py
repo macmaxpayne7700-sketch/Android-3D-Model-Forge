@@ -39,25 +39,28 @@ def bones():
 
 
 def build(a, material, part):
-    coat = material("Silver frost coat", a.skin or "#AEBECC", 0.82)
-    # Fine procedural grain catches the light like short guard fur without cartoon spikes.
+    coat = material("Silver frost coat", a.skin or "#B5C2CE", 0.84)
+    # Directional wave grain gives a restrained short-coat texture instead of pebbled noise.
     coat_nodes = coat.node_tree.nodes
     coat_links = coat.node_tree.links
     coat_bsdf = coat_nodes.get("Principled BSDF")
-    fur_noise = coat_nodes.new("ShaderNodeTexNoise")
-    fur_noise.inputs["Scale"].default_value = 145.0
-    fur_noise.inputs["Detail"].default_value = 2.4
-    fur_noise.inputs["Roughness"].default_value = 0.72
+    fur_wave = coat_nodes.new("ShaderNodeTexWave")
+    fur_wave.wave_type = "BANDS"
+    fur_wave.bands_direction = "Y"
+    fur_wave.inputs["Scale"].default_value = 78.0
+    fur_wave.inputs["Distortion"].default_value = 2.2
+    fur_wave.inputs["Detail"].default_value = 2.0
     fur_bump = coat_nodes.new("ShaderNodeBump")
-    fur_bump.inputs["Strength"].default_value = 0.19
-    fur_bump.inputs["Distance"].default_value = 0.012
+    fur_bump.inputs["Strength"].default_value = 0.13
+    fur_bump.inputs["Distance"].default_value = 0.007
     fur_coord = coat_nodes.new("ShaderNodeTexCoord")
-    coat_links.new(fur_coord.outputs["Generated"], fur_noise.inputs["Vector"])
-    coat_links.new(fur_noise.outputs["Fac"], fur_bump.inputs["Height"])
+    coat_links.new(fur_coord.outputs["Generated"], fur_wave.inputs["Vector"])
+    coat_links.new(fur_wave.outputs["Color"], fur_bump.inputs["Height"])
     coat_links.new(fur_bump.outputs["Normal"], coat_bsdf.inputs["Normal"])
     shadow = material("Slate underfur", "#536A7D", 0.88)
     white = material("Snow highlights", "#DCE6EF", 0.76)
     dark = material("Charcoal details", "#202B37", 0.48)
+    leather = material("Weathered Norse leather", "#563B2C", 0.58)
     gold = material("Aged Norse gold", "#B88A42", 0.34)
     blue = material("Glacial blue eyes", "#36C9F4", 0.18)
     inner = material("Ear inner", "#596A7C", 0.78)
@@ -86,7 +89,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.235, coat, "neck")
-    ell("Head", (0.32, 0.36, 0.22), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
+    ell("Head", (0.30, 0.33, 0.205), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
     # Sculpted cheek planes are kept shallow and partially embedded in the skull.
     ell("Cheek_L", (0.085, 0.075, 0.065), (0.125, -0.705, 0.865), white, "head")
     ell("Cheek_R", (0.085, 0.075, 0.065), (-0.125, -0.705, 0.865), white, "head")
@@ -171,25 +174,7 @@ def build(a, material, part):
         ell(f"TailFur_{i}", (0.045, 0.13, 0.055),
             (x, 0.69 + abs(i - 2) * 0.010, 0.55), coat, "tail_mid")
 
-    # Layered, rounded guard hairs follow the ruff instead of forming toy-like spikes.
-    for i in range(7):
-        x = (i - 3) * 0.085
-        ell(f"Ruff_{i}", (0.095, 0.17, 0.105),
-            (x, -0.39, 0.605 + (i % 2) * 0.025), white, "neck",
-            rot=(28, 0, x * 35))
-    # Fine overlapping guard-fur tufts break the smooth back and haunch silhouette.
-    for i in range(9):
-        y = 0.39 - i * 0.085
-        x = ((i % 3) - 1) * 0.085
-        ell(f"BackFur_{i}", (0.042, 0.105, 0.028),
-            (x, y, 0.885 - abs(x) * 0.10), white, "spine",
-            rot=(0, 0, (i % 3 - 1) * 8))
-    # Cheek ruff feathers overlap the jawline and remain attached to the head skin.
-    for side, sx in (("L", 1), ("R", -1)):
-        for i in range(3):
-            ell(f"CheekFur_{side}_{i}", (0.034, 0.095, 0.030),
-                (sx * (0.145 + i * 0.012), -0.69 + i * 0.055, 0.825 - i * 0.035),
-                white, "head", rot=(18, 0, sx * -12))
+    # Surface fur is carried by the directional coat shader; avoid detached decorative tufts.
 
     # Norse leather chest harness, gold edging and rune-like medallion.
     # Curved leather ribbons follow the chest surface; no straight rods through the torso.
@@ -227,15 +212,15 @@ def build(a, material, part):
         obj["bone"] = bone
         return obj
     P.append(strap("Harness_Chest_Band",
-          [(-0.255, -0.575, 0.805), (-0.205, -0.625, 0.835),
-           (-0.12, -0.665, 0.858), (0, -0.680, 0.865),
-           (0.12, -0.665, 0.858), (0.205, -0.625, 0.835),
-           (0.255, -0.575, 0.805)], 0.052, dark, "neck"))
+          [(-0.255, -0.555, 0.805), (-0.205, -0.605, 0.835),
+           (-0.12, -0.635, 0.858), (0, -0.645, 0.865),
+           (0.12, -0.635, 0.858), (0.205, -0.605, 0.835),
+           (0.255, -0.555, 0.805)], 0.034, leather, "neck"))
     P.append(strap("Harness_Gold_Edge",
-          [(-0.245, -0.585, 0.790), (-0.195, -0.635, 0.820),
-           (-0.11, -0.675, 0.843), (0, -0.690, 0.850),
-           (0.11, -0.675, 0.843), (0.195, -0.635, 0.820),
-           (0.245, -0.585, 0.790)], 0.012, gold, "neck"))
+          [(-0.245, -0.565, 0.790), (-0.195, -0.615, 0.820),
+           (-0.11, -0.645, 0.843), (0, -0.655, 0.850),
+           (0.11, -0.645, 0.843), (0.195, -0.615, 0.820),
+           (0.245, -0.565, 0.790)], 0.008, gold, "neck"))
     ell("RuneMedallion", (0.065, 0.030, 0.075), (0, -0.690, 0.79), gold, "neck")
     ell("RuneCore", (0.022, 0.014, 0.038), (0, -0.718, 0.79), dark, "neck")
     for side, sx in (("L", 1), ("R", -1)):
@@ -247,14 +232,15 @@ def build(a, material, part):
 
 
 def fuse_anatomy(parts):
-    """Voxel-union overlapping anatomical volumes so the wolf reads as one animal, not capsules."""
+    """Voxel-union the torso and four leg segments into one continuous animal shell."""
     coat = next((mat for obj in parts for mat in obj.data.materials
                  if mat and mat.name == "Silver frost coat"), None)
     if coat is None:
         raise RuntimeError("Silver frost coat material is missing")
 
     def merge(names, merged_name, region, voxel_size):
-        selected = [obj for obj in parts if obj.name in set(names)]
+        selected_names = set(names)
+        selected = [obj for obj in parts if obj.name in selected_names]
         if len(selected) < 2:
             raise RuntimeError(f"Cannot fuse {merged_name}: missing source meshes")
         bpy.ops.object.select_all(action="DESELECT")
@@ -277,7 +263,7 @@ def fuse_anatomy(parts):
             poly.material_index = 0
             poly.use_smooth = True
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.42
+        relax.factor = 0.38
         relax.iterations = 3
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
@@ -286,25 +272,12 @@ def fuse_anatomy(parts):
         parts[:] = [obj for obj in parts if obj not in selected]
         parts.append(active)
 
-    merge(
-        ["Body", "Ribcage", "Hindquarters", "Shoulder_Mane", "Neck"]
-        + [f"Ruff_{i}" for i in range(7)]
-        + [f"BackFur_{i}" for i in range(9)],
-        "Body", "torso", 0.014,
-    )
-    merge(
-        ["Head", "Cheek_L", "Cheek_R", "Muzzle"]
-        + [f"CheekFur_{side}_{i}" for side in ("L", "R") for i in range(3)],
-        "Head", "head", 0.010,
-    )
-    for side in ("L", "R"):
-        merge(
-            [f"FrontLegUpper_{side}", f"FrontLegLower_{side}"],
-            f"FrontLegUpper_{side}", f"front_leg.{side}", 0.010,
-        )
-        merge(
-            [f"HindLegUpper_{side}", f"HindLegLower_{side}"],
-            f"HindLegUpper_{side}", f"hind_leg.{side}", 0.010,
-        )
+    body_parts = [
+        "Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck",
+        "FrontLegUpper_L", "FrontLegLower_L", "FrontLegUpper_R", "FrontLegLower_R",
+        "HindLegUpper_L", "HindLegLower_L", "HindLegUpper_R", "HindLegLower_R",
+    ]
+    merge(body_parts, "Body", "body_full", 0.012)
+    merge(["Head", "Cheek_L", "Cheek_R", "Muzzle"], "Head", "head", 0.010)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
