@@ -116,11 +116,11 @@ def build(a, material, part):
         return obj
 
     # Long wolf torso and muscular chest/shoulder mass.
-    ell("Body", (0.295, 0.79, 0.265), (0, 0.055, 0.705), coat, "spine")
-    ell("Ribcage", (0.275, 0.43, 0.285), (0, -0.235, 0.715), coat, "spine")
-    ell("Hindquarters", (0.285, 0.35, 0.255), (0, 0.385, 0.695), coat, "pelvis")
-    ell("Belly", (0.195, 0.50, 0.125), (0, 0.035, 0.515), shadow, "spine")
-    ell("Shoulder_Mane", (0.285, 0.25, 0.275), (0, -0.385, 0.725), coat, "neck")
+    # One continuous torso volume replaces three overlapping barrel-like masses.
+    # This removes the visible transverse bands while preserving a deep chest
+    # and long adult-wolf back silhouette.
+    ell("Body", (0.300, 0.825, 0.285), (0, 0.045, 0.705), coat, "spine")
+    ell("Belly", (0.205, 0.515, 0.125), (0, 0.035, 0.515), shadow, "spine")
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
@@ -312,7 +312,7 @@ def fuse_anatomy(parts):
         parts.append(active)
 
     body_parts = [
-        "Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck",
+        "Body", "Belly", "Neck",
         "FrontLegUpper_L", "FrontLegLower_L", "FrontLegUpper_R", "FrontLegLower_R",
         "HindLegUpper_L", "HindLegLower_L", "HindLegUpper_R", "HindLegLower_R",
         "FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R",
