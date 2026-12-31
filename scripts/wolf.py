@@ -295,9 +295,15 @@ def fuse_anatomy(parts):
         for poly in active.data.polygons:
             poly.material_index = 0
             poly.use_smooth = True
+        # Recalculate voxel-shell normals before relaxation and export.
+        bpy.context.view_layer.objects.active = active
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.normals_make_consistent(inside=False)
+        bpy.ops.object.mode_set(mode="OBJECT")
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.56
-        relax.iterations = 6
+        relax.factor = 0.68
+        relax.iterations = 10
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
