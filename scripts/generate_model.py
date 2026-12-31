@@ -266,6 +266,15 @@ def _wolf_weight_candidates(obj, vertex=None):
         return ["pelvis", "spine"]
     if region == "head":
         return ["neck", "head"]
+    if region == "tail_full":
+        if vertex is None:
+            return ["tail", "tail_mid", "tail_tip"]
+        y = vertex.co.y
+        if y < 0.60:
+            return ["pelvis", "tail"]
+        if y < 0.78:
+            return ["tail", "tail_mid"]
+        return ["tail_mid", "tail_tip"]
 
     n = obj.name
     side = "L" if "_L" in n else "R"
