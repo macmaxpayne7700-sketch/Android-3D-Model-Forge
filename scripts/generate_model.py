@@ -362,8 +362,11 @@ def _wolf_body_points(parts):
     for obj in parts:
         if obj.name != "Body":
             continue
+        # Exclude every articulated limb group, including paw groups. Otherwise
+        # paw vertices are incorrectly counted as torso and create false drift.
         leg_groups = {vg.index for vg in obj.vertex_groups
-                      if vg.name.startswith(("front_upper.", "front_lower.", "hind_upper.", "hind_lower."))}
+                      if vg.name.startswith(("front_upper.", "front_lower.", "front_paw.",
+                                             "hind_upper.", "hind_lower.", "hind_paw."))}
         ev = obj.evaluated_get(dg)
         for vertex in obj.data.vertices:
             if any(g.group in leg_groups and g.weight > 0.05 for g in vertex.groups):
