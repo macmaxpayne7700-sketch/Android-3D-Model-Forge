@@ -1,4 +1,6 @@
-"""Nordic Wolf: procedural quadruped with a silver coat, ice-blue eyes and restrained Norse tack.
+"""Nordic Wolf generator v0.3: fused anatomy, short-fur surface and articulated quadruped rig.
+
+Nordic Wolf: procedural quadruped with a silver coat, ice-blue eyes and restrained Norse tack.
 
 Blender Z-up; the wolf faces -Y. Dimensions are kept near a real wolf's proportions:
 long low torso, deep chest, four articulated legs, tapered muzzle and bushy tail.
