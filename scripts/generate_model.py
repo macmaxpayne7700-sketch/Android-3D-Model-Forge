@@ -403,11 +403,18 @@ def wolf_deformation_selftest(rig, parts):
         pb.rotation_euler = (0, 0, 0)
         bpy.context.view_layer.update()
         moved = (_wolf_centroid(after) - _wolf_centroid(before)).length if after else 0.0
-        drift = max(((b - a).length for a, b in zip(body_before, body_after)), default=0.0)
-        ok = len(before) == len(after) and moved > 0.002 and drift < 0.002
+        drift_pairs = [((b - a).length, i, a, b)
+                       for i, (a, b) in enumerate(zip(body_before, body_after))]
+        drift, drift_index, drift_from, drift_to = max(
+            drift_pairs, default=(0.0, -1, Vector(), Vector()), key=lambda item: item[0])
+        ok = len(before) == len(after) and len(body_before) == len(body_after) and moved > 0.002 and drift < 0.002
         results[name] = {
             "pass": ok, "weighted_vertices": len(before),
+            "torso_sample_vertices": len(body_before),
             "moved_m": round(moved, 5), "torso_drift_m": round(drift, 5),
+            "drift_sample_index": drift_index,
+            "drift_from": [round(v, 5) for v in drift_from],
+            "drift_to": [round(v, 5) for v in drift_to],
         }
     return {"joints": results, "pass": all(v.get("pass", False) for v in results.values())}
 
