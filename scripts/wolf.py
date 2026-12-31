@@ -199,7 +199,7 @@ def build(a, material, part):
                 ell(f"{leg}Toe_{side}_{toe}", (0.030, 0.062, 0.038),
                     (sx * 0.22 + toe * 0.046, ankle_y - 0.13, 0.035), coat, paw_bone)
                 ell(f"{leg}Claw_{side}_{toe}", (0.014, 0.036, 0.014),
-                    (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.012), dark, paw_bone)
+                    (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.001), dark, paw_bone)
 
     # Bushy tail built as three overlapping anatomical segments, each independently rigged.
     link("Tail", (0, 0.38, 0.73), (0, 0.64, 0.56), 0.125, coat, "tail")
