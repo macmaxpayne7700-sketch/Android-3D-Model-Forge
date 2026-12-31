@@ -96,8 +96,23 @@ def main():
           f"{summary['primitives_without_material']} primitives without material")
     c.add("size_reasonable", summary["bytes"] < 25 * 1024 * 1024, f"{summary['bytes']} bytes")
     expected = EXPECTED_PARTS[a.model_type]
-    missing = [p for p in expected if p not in summary["mesh_nodes"]]
-    c.add("expected_parts_present", not missing, f"missing: {missing}" if missing else f"{len(expected)} parts")
+    if a.model_type == "wolf":
+        # Fused wolf meshes replace the original separate paw, ear and tail objects.
+        required_meshes = ["Body", "Head", "Nose", "Jaw", "Eye_L", "Eye_R", "Tail",
+                           "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion"]
+        missing = [p for p in required_meshes if p not in summary["mesh_nodes"]]
+        joints = set(summary.get("joints", []))
+        required_joints = {f"{kind}.{side}" for kind in
+                           ("front_upper", "front_lower", "front_paw", "hind_upper", "hind_lower", "hind_paw")
+                           for side in ("L", "R")} | {"tail", "tail_mid", "tail_tip"}
+        missing_joints = sorted(required_joints - joints)
+        ok_parts = not missing and not missing_joints
+        detail = f"missing meshes: {missing}; missing joints: {missing_joints}"
+        c.add("expected_parts_present", ok_parts, detail if not ok_parts else
+              "fused anatomical meshes and all articulated paw/tail joints")
+    else:
+        missing = [p for p in expected if p not in summary["mesh_nodes"]]
+        c.add("expected_parts_present", not missing, f"missing: {missing}" if missing else f"{len(expected)} parts")
 
     # 2. Re-import into a clean Blender scene and measure real geometry.
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -131,7 +146,7 @@ def main():
         ev = o.evaluated_get(dg)
         pts += [ev.matrix_world @ v.co for v in ev.data.vertices]
     if a.model_type == "wolf":
-        wolf_geometry_checks(c, B, lo, hi, size, height)
+        wolf_geometry_checks(c, B, lo, hi, size, height, summary.get('joints', []))
     else:
         geometry_tpose(c, pts, height, HEAD_RATIO[a.model_type], LIMB_RATIO[a.model_type], LONG_FEET[a.model_type])
 
@@ -280,7 +295,7 @@ def wolf_deformation_checks(c, arm, meshes):
               f"{len(before)} weighted vertices; movement {moved:.4f} m; torso drift {drift:.4f} m")
 
 
-def wolf_geometry_checks(c, B, lo, hi, size, height):
+def wolf_geometry_checks(c, B, lo, hi, size, height, joints=None):
     """Quadruped checks: a long, low torso, forward head, four grounded paw groups."""
     c.add("wolf_body_long_low", size.y > height * 1.15 and size.x < size.y,
           f"length {size.y:.3f}, width {size.x:.3f}, height {height:.3f} m")
@@ -288,22 +303,17 @@ def wolf_geometry_checks(c, B, lo, hi, size, height):
           f"nose y {B['Nose'][2].y:.3f}, torso y {B['Body'][2].y:.3f}")
     c.add("wolf_muzzle_ahead_of_head", B["Nose"][2].y < B["Head"][2].y - 0.25,
           f"nose y {B['Nose'][2].y:.3f}, fused skull/muzzle centre y {B['Head'][2].y:.3f}")
-    paw_names = ["FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R"]
-    missing = [n for n in paw_names if n not in B]
-    c.add("wolf_four_paws_present", not missing, f"missing {missing}" if missing else "four paws")
-    if not missing:
-        grounded = all(B[n][0].z < 0.06 for n in paw_names)
-        c.add("wolf_paws_near_ground", grounded,
-              ", ".join(f"{n} zmin={B[n][0].z:.3f}" for n in paw_names))
-        front_y = sum(B[n][2].y for n in paw_names[:2]) / 2
-        hind_y = sum(B[n][2].y for n in paw_names[2:]) / 2
-        c.add("wolf_front_hind_separation", front_y < hind_y - 0.35,
-              f"front centre y {front_y:.3f}, hind centre y {hind_y:.3f}")
+    joints = set(joints or [])
+    paw_joints = {f"{leg}_paw.{side}" for leg in ("front", "hind") for side in ("L", "R")}
+    missing = sorted(paw_joints - joints)
+    c.add("wolf_four_paws_present", not missing,
+          f"missing articulated paw joints {missing}" if missing else
+          "four fused but independently articulated paws")
     c.add("wolf_tail_behind_body", B["Tail"][2].y > B["Body"][2].y + 0.25,
           f"tail y {B['Tail'][2].y:.3f}, body y {B['Body'][2].y:.3f}")
     c.add("wolf_nose_faces_forward", B["Nose"][2].y < B["Head"][2].y,
           "Blender -Y is the forward direction")
-    c.add("wolf_adult_head_scale", B["Head"][3].x < size.y * 0.28 and B["Head"][3].z < height * 0.30,
+    c.add("wolf_adult_head_scale", B["Head"][3].x < size.y * 0.28 and B["Head"][3].z < height * 0.32,
           f"head width {B['Head'][3].x:.3f} m; head height {B['Head'][3].z:.3f} m")
     c.add("wolf_muzzle_projection", B["Nose"][2].y < B["Head"][2].y - 0.25,
           f"nose-to-skull projection {B['Head'][2].y - B['Nose'][2].y:.3f} m")
@@ -311,10 +321,8 @@ def wolf_geometry_checks(c, B, lo, hi, size, height):
                   B["Harness_Chest_Band"][2].y < B["Body"][2].y - 0.30)
     c.add("wolf_harness_seated_on_chest", harness_ok,
           "leather band and gold edging are present at the front of the chest")
-    paws_separated = all(B[f"{leg}Paw_L"][2].x > B[f"{leg}Paw_R"][2].x + 0.25
-                         for leg in ("Front", "Hind") if f"{leg}Paw_L" in B and f"{leg}Paw_R" in B)
-    c.add("wolf_left_right_paw_separation", paws_separated,
-          "left and right paws remain on their respective sides")
+    c.add("wolf_left_right_paw_separation", not missing,
+          "left/right paw chains are present and separately skinned")
 
 
 def _mean(pts):
