@@ -45,12 +45,12 @@ def build(a, material, part):
     coat_links = coat.node_tree.links
     coat_bsdf = coat_nodes.get("Principled BSDF")
     fur_noise = coat_nodes.new("ShaderNodeTexNoise")
-    fur_noise.inputs["Scale"].default_value = 92.0
-    fur_noise.inputs["Detail"].default_value = 2.0
+    fur_noise.inputs["Scale"].default_value = 145.0
+    fur_noise.inputs["Detail"].default_value = 3.0
     fur_noise.inputs["Roughness"].default_value = 0.68
     fur_bump = coat_nodes.new("ShaderNodeBump")
-    fur_bump.inputs["Strength"].default_value = 0.045
-    fur_bump.inputs["Distance"].default_value = 0.0018
+    fur_bump.inputs["Strength"].default_value = 0.10
+    fur_bump.inputs["Distance"].default_value = 0.0030
     fur_coord = coat_nodes.new("ShaderNodeTexCoord")
     coat_links.new(fur_coord.outputs["Generated"], fur_noise.inputs["Vector"])
     coat_links.new(fur_noise.outputs["Fac"], fur_bump.inputs["Height"])
@@ -119,15 +119,15 @@ def build(a, material, part):
     # One continuous torso volume replaces three overlapping barrel-like masses.
     # This removes the visible transverse bands while preserving a deep chest
     # and long adult-wolf back silhouette.
-    ell("Body", (0.265, 0.865, 0.235), (0, 0.045, 0.705), coat, "spine")
-    ell("Belly", (0.185, 0.515, 0.105), (0, 0.035, 0.535), shadow, "spine")
+    ell("Body", (0.285, 0.835, 0.265), (0, 0.045, 0.715), coat, "spine")
+    ell("Belly", (0.190, 0.500, 0.120), (0, 0.035, 0.550), shadow, "spine")
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.170, coat, "neck")
-    ell("Head", (0.185, 0.335, 0.132), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
+    ell("Head", (0.165, 0.305, 0.122), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
-    ell("Cheek_L", (0.045, 0.060, 0.032), (0.105, -0.710, 0.855), coat, "head")
-    ell("Cheek_R", (0.045, 0.060, 0.032), (-0.105, -0.710, 0.855), coat, "head")
+    ell("Cheek_L", (0.035, 0.052, 0.026), (0.095, -0.710, 0.855), coat, "head")
+    ell("Cheek_R", (0.035, 0.052, 0.026), (-0.095, -0.710, 0.855), coat, "head")
 
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
@@ -169,14 +169,14 @@ def build(a, material, part):
     for side, sx in (("L", 1), ("R", -1)):
         # One deeply embedded tapered ear per side: avoid a separate oval root
         # that reads as a second, detached ear in the rendered silhouette.
-        P.append(part(f"EarTip_{side}", "cone", (0.090, 0.095, 0.205),
-                      (sx * 0.150, -0.585, 1.045), coat, "head",
+        P.append(part(f"EarTip_{side}", "cone", (0.078, 0.085, 0.180),
+                      (sx * 0.137, -0.585, 1.035), coat, "head",
                       rot=(sx * -10, 0, sx * -10), segments=32, subsurf=2))
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
-        ell(f"EyeSocket_{side}", (0.025, 0.010, 0.017), (sx * 0.102, -0.748, 0.958), dark, "head")
-        ell(f"Eye_{side}", (0.010, 0.006, 0.009), (sx * 0.102, -0.756, 0.959), blue, "head")
-        ell(f"EyeGlint_{side}", (0.0025, 0.0015, 0.0025), (sx * 0.099, -0.762, 0.963), white, "head")
-        ell(f"Brow_{side}", (0.052, 0.092, 0.026), (sx * 0.105, -0.720, 0.982), coat, "head", (sx * -8, 0, sx * -12))
+        ell(f"EyeSocket_{side}", (0.021, 0.009, 0.014), (sx * 0.093, -0.748, 0.950), dark, "head")
+        ell(f"Eye_{side}", (0.008, 0.005, 0.007), (sx * 0.093, -0.756, 0.951), blue, "head")
+        ell(f"EyeGlint_{side}", (0.002, 0.0012, 0.002), (sx * 0.091, -0.762, 0.954), white, "head")
+        ell(f"Brow_{side}", (0.044, 0.075, 0.020), (sx * 0.098, -0.720, 0.970), coat, "head", (sx * -8, 0, sx * -12))
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -202,9 +202,9 @@ def build(a, material, part):
                     (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.001), dark, paw_bone)
 
     # Bushy tail built as three overlapping anatomical segments, each independently rigged.
-    link("Tail", (0, 0.38, 0.73), (0, 0.64, 0.56), 0.125, coat, "tail")
-    link("TailMid", (0, 0.50, 0.65), (0, 0.79, 0.45), 0.105, coat, "tail_mid")
-    link("TailTip", (0, 0.70, 0.51), (0, 0.98, 0.32), 0.078, white, "tail_tip")
+    link("Tail", (0, 0.38, 0.73), (0, 0.62, 0.58), 0.102, coat, "tail")
+    link("TailMid", (0, 0.50, 0.65), (0, 0.76, 0.48), 0.084, coat, "tail_mid")
+    link("TailTip", (0, 0.68, 0.53), (0, 0.90, 0.39), 0.058, white, "tail_tip")
     # Avoid overlapping oval tufts: they create visible transverse tail rings.
 
     # Surface fur is carried by the directional coat shader; avoid detached decorative tufts.
@@ -245,17 +245,17 @@ def build(a, material, part):
         obj["bone"] = bone
         return obj
     P.append(strap("Harness_Chest_Band",
-          [(-0.24, -0.520, 0.880), (-0.18, -0.600, 0.830),
-           (-0.10, -0.660, 0.770), (0, -0.680, 0.745),
-           (0.10, -0.660, 0.770), (0.18, -0.600, 0.830),
-           (0.24, -0.520, 0.880)], 0.028, leather, "neck"))
+          [(-0.24, -0.600, 0.900), (-0.18, -0.680, 0.850),
+           (-0.10, -0.740, 0.790), (0, -0.760, 0.765),
+           (0.10, -0.740, 0.790), (0.18, -0.680, 0.850),
+           (0.24, -0.600, 0.900)], 0.028, leather, "neck"))
     P.append(strap("Harness_Gold_Edge",
-          [(-0.235, -0.530, 0.865), (-0.175, -0.610, 0.815),
-           (-0.095, -0.670, 0.755), (0, -0.690, 0.730),
-           (0.095, -0.670, 0.755), (0.175, -0.610, 0.815),
-           (0.235, -0.530, 0.865)], 0.008, gold, "neck"))
-    ell("RuneMedallion", (0.055, 0.024, 0.060), (0, -0.695, 0.745), gold, "neck")
-    ell("RuneCore", (0.018, 0.012, 0.030), (0, -0.720, 0.745), dark, "neck")
+          [(-0.235, -0.610, 0.885), (-0.175, -0.690, 0.835),
+           (-0.095, -0.750, 0.775), (0, -0.770, 0.750),
+           (0.095, -0.750, 0.775), (0.175, -0.690, 0.835),
+           (0.235, -0.610, 0.885)], 0.008, gold, "neck"))
+    ell("RuneMedallion", (0.055, 0.024, 0.060), (0, -0.775, 0.750), gold, "neck")
+    ell("RuneCore", (0.018, 0.012, 0.030), (0, -0.800, 0.750), dark, "neck")
     for side, sx in (("L", 1), ("R", -1)):
         ell(f"ShoulderClasp_{side}", (0.055, 0.045, 0.055),
             (sx * 0.245, -0.43, 0.85), gold, "neck")
