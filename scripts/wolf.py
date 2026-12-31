@@ -119,15 +119,15 @@ def build(a, material, part):
     # One continuous torso volume replaces three overlapping barrel-like masses.
     # This removes the visible transverse bands while preserving a deep chest
     # and long adult-wolf back silhouette.
-    ell("Body", (0.300, 0.825, 0.285), (0, 0.045, 0.705), coat, "spine")
-    ell("Belly", (0.205, 0.515, 0.125), (0, 0.035, 0.515), shadow, "spine")
+    ell("Body", (0.275, 0.825, 0.255), (0, 0.045, 0.705), coat, "spine")
+    ell("Belly", (0.185, 0.515, 0.105), (0, 0.035, 0.535), shadow, "spine")
 
     # Neck slopes forward into a broad, angular wolf head.
-    link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
-    ell("Head", (0.205, 0.345, 0.145), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
+    link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.170, coat, "neck")
+    ell("Head", (0.185, 0.335, 0.132), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
-    ell("Cheek_L", (0.058, 0.072, 0.040), (0.112, -0.710, 0.855), coat, "head")
-    ell("Cheek_R", (0.058, 0.072, 0.040), (-0.112, -0.710, 0.855), coat, "head")
+    ell("Cheek_L", (0.045, 0.060, 0.032), (0.105, -0.710, 0.855), coat, "head")
+    ell("Cheek_R", (0.045, 0.060, 0.032), (-0.105, -0.710, 0.855), coat, "head")
 
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
@@ -187,13 +187,13 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            upper_radius = 0.080 if leg == "Front" else 0.090
-            lower_radius = 0.047 if leg == "Front" else 0.052
+            upper_radius = 0.072 if leg == "Front" else 0.080
+            lower_radius = 0.043 if leg == "Front" else 0.047
             link(f"{leg}LegUpper_{side}", (sx * 0.19, hip_y, 0.755),
                  (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
                  (sx * 0.22, ankle_y, 0.14), lower_radius, coat, lower_bone)
-            ell(f"{leg}Paw_{side}", (0.092, 0.15, 0.070),
+            ell(f"{leg}Paw_{side}", (0.084, 0.14, 0.060),
                 (sx * 0.22, ankle_y - 0.045, 0.070), shadow, paw_bone)
             for toe in (-1, 0, 1):
                 ell(f"{leg}Toe_{side}_{toe}", (0.030, 0.062, 0.038),
@@ -202,9 +202,9 @@ def build(a, material, part):
                     (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.012), dark, paw_bone)
 
     # Bushy tail built as three overlapping anatomical segments, each independently rigged.
-    link("Tail", (0, 0.38, 0.73), (0, 0.57, 0.61), 0.165, coat, "tail")
-    link("TailMid", (0, 0.55, 0.62), (0, 0.75, 0.48), 0.145, coat, "tail_mid")
-    link("TailTip", (0, 0.72, 0.50), (0, 0.94, 0.36), 0.115, white, "tail_tip")
+    link("Tail", (0, 0.38, 0.73), (0, 0.64, 0.56), 0.158, coat, "tail")
+    link("TailMid", (0, 0.50, 0.65), (0, 0.79, 0.45), 0.140, coat, "tail_mid")
+    link("TailTip", (0, 0.70, 0.51), (0, 0.98, 0.32), 0.108, white, "tail_tip")
     # Avoid overlapping oval tufts: they create visible transverse tail rings.
 
     # Surface fur is carried by the directional coat shader; avoid detached decorative tufts.
