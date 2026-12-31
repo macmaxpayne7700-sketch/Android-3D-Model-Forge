@@ -280,10 +280,23 @@ def fuse_anatomy(parts):
         "HindLegUpper_L", "HindLegLower_L", "HindLegUpper_R", "HindLegLower_R",
         "FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R",
     ]
-    merge(body_parts, "Body", "body_full", 0.010)
+    body_parts += [
+        f"{leg}Toe_{side}_{toe}"
+        for leg in ("Front", "Hind")
+        for side in ("L", "R")
+        for toe in (-1, 0, 1)
+    ]
+    body_parts += [
+        f"{leg}Claw_{side}_{toe}"
+        for leg in ("Front", "Hind")
+        for side in ("L", "R")
+        for toe in (-1, 0, 1)
+    ]
+    merge(body_parts, "Body", "body_full", 0.006)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
-           "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R"],
-          "Head", "head", 0.008)
+           "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
+           "EarInner_L", "EarInner_R"],
+          "Head", "head", 0.005)
     merge(["Tail", "TailMid", "TailTip"] + [f"TailFur_{i}" for i in range(5)],
           "Tail", "tail_full", 0.009)
     bpy.ops.object.select_all(action="DESELECT")
