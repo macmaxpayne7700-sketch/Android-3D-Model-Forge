@@ -299,8 +299,8 @@ def fuse_anatomy(parts):
             poly.material_index = 0
             poly.use_smooth = True
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.66
-        relax.iterations = 8
+        relax.factor = 0.48
+        relax.iterations = 4
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
@@ -326,7 +326,7 @@ def fuse_anatomy(parts):
         for side in ("L", "R")
         for toe in (-1, 0, 1)
     ]
-    merge(body_parts, "Body", "body_full", 0.0038)
+    merge(body_parts, "Body", "body_full", 0.0045)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
