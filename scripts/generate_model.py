@@ -252,18 +252,20 @@ def auto_weights(obj, bone_list):
 def _wolf_weight_candidates(obj, vertex=None):
     """Return only the anatomically adjacent bones for this mesh or fused surface region."""
     region = obj.get("wolf_region", "")
-    if region == "torso":
-        if vertex is not None and vertex.co.y < -0.26 and vertex.co.z > 0.62:
+    if region == "body_full":
+        if vertex is None:
+            return ["pelvis", "spine"]
+        x, y, z = abs(vertex.co.x), vertex.co.y, vertex.co.z
+        side = "L" if vertex.co.x > 0 else "R"
+        if x > 0.18 and z < 0.72 and y < -0.12:
+            return ["spine", f"front_upper.{side}"] if z > 0.42 else [f"front_upper.{side}", f"front_lower.{side}"]
+        if x > 0.18 and z < 0.72 and y > 0.12:
+            return ["pelvis", f"hind_upper.{side}"] if z > 0.40 else [f"hind_upper.{side}", f"hind_lower.{side}"]
+        if y < -0.26 and z > 0.62:
             return ["spine", "neck"]
         return ["pelvis", "spine"]
     if region == "head":
         return ["neck", "head"]
-    if region.startswith("front_leg."):
-        side = region.rsplit(".", 1)[1]
-        return [f"front_upper.{side}", f"front_lower.{side}"]
-    if region.startswith("hind_leg."):
-        side = region.rsplit(".", 1)[1]
-        return [f"hind_upper.{side}", f"hind_lower.{side}"]
 
     n = obj.name
     side = "L" if "_L" in n else "R"
@@ -336,14 +338,19 @@ def _wolf_group_points(parts, group, min_weight=0.15):
 
 
 def _wolf_body_points(parts):
+    """Sample torso vertices only; exclude leg-influenced vertices in the fused body shell."""
     dg = bpy.context.evaluated_depsgraph_get()
-    body_names = {"Body", "Belly"}
     out = []
     for obj in parts:
-        if obj.name not in body_names:
+        if obj.name != "Body":
             continue
+        leg_groups = {vg.index for vg in obj.vertex_groups
+                      if vg.name.startswith(("front_upper.", "front_lower.", "hind_upper.", "hind_lower."))}
         ev = obj.evaluated_get(dg)
-        out.extend(ev.matrix_world @ ev.data.vertices[v.index].co for v in obj.data.vertices)
+        for vertex in obj.data.vertices:
+            if any(g.group in leg_groups and g.weight > 0.05 for g in vertex.groups):
+                continue
+            out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
     return out
 
 
