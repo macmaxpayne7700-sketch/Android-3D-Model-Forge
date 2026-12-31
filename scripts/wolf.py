@@ -119,7 +119,7 @@ def build(a, material, part):
     # One continuous torso volume replaces three overlapping barrel-like masses.
     # This removes the visible transverse bands while preserving a deep chest
     # and long adult-wolf back silhouette.
-    ell("Body", (0.275, 0.825, 0.255), (0, 0.045, 0.705), coat, "spine")
+    ell("Body", (0.265, 0.865, 0.235), (0, 0.045, 0.705), coat, "spine")
     ell("Belly", (0.185, 0.515, 0.105), (0, 0.035, 0.535), shadow, "spine")
 
     # Neck slopes forward into a broad, angular wolf head.
@@ -202,9 +202,9 @@ def build(a, material, part):
                     (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.012), dark, paw_bone)
 
     # Bushy tail built as three overlapping anatomical segments, each independently rigged.
-    link("Tail", (0, 0.38, 0.73), (0, 0.64, 0.56), 0.158, coat, "tail")
-    link("TailMid", (0, 0.50, 0.65), (0, 0.79, 0.45), 0.140, coat, "tail_mid")
-    link("TailTip", (0, 0.70, 0.51), (0, 0.98, 0.32), 0.108, white, "tail_tip")
+    link("Tail", (0, 0.38, 0.73), (0, 0.64, 0.56), 0.125, coat, "tail")
+    link("TailMid", (0, 0.50, 0.65), (0, 0.79, 0.45), 0.105, coat, "tail_mid")
+    link("TailTip", (0, 0.70, 0.51), (0, 0.98, 0.32), 0.078, white, "tail_tip")
     # Avoid overlapping oval tufts: they create visible transverse tail rings.
 
     # Surface fur is carried by the directional coat shader; avoid detached decorative tufts.
@@ -305,7 +305,7 @@ def fuse_anatomy(parts):
         relax.factor = 0.68
         # The continuous torso still shows broad remesh transitions in the six-view render.
         # Apply a longer low-strength relax only to the body shell; preserve skull and tail.
-        relax.iterations = 40 if merged_name == "Body" else (30 if merged_name == "Tail" else 12)
+        relax.iterations = 80 if merged_name == "Body" else (55 if merged_name == "Tail" else 16)
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
