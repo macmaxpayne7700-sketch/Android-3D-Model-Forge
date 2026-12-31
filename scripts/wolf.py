@@ -303,7 +303,9 @@ def fuse_anatomy(parts):
         bpy.ops.object.mode_set(mode="OBJECT")
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
         relax.factor = 0.68
-        relax.iterations = 10
+        # The continuous torso still shows broad remesh transitions in the six-view render.
+        # Apply a longer low-strength relax only to the body shell; preserve skull and tail.
+        relax.iterations = 20 if merged_name == "Body" else 10
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
