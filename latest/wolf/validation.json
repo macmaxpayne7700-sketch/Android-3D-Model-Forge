@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "23218176 bytes"
+      "detail": "23281432 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,27 +40,27 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.683, 2.131, 1.114) m"
+      "detail": "size (0.682, 2.13, 1.112) m"
     },
     {
       "check": "scale_usable",
       "pass": true,
-      "detail": "height 1.114 m (expected 0.5-3.0)"
+      "detail": "height 1.112 m (expected 0.5-3.0)"
     },
     {
       "check": "grounded",
       "pass": true,
-      "detail": "min z 0.0055"
+      "detail": "min z 0.0060"
     },
     {
       "check": "centered",
       "pass": true,
-      "detail": "center x 0.0000, y -0.0213"
+      "detail": "center x 0.0000, y -0.0216"
     },
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.114, depth 2.131 m"
+      "detail": "height 1.112, depth 2.130 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,7 +70,7 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.131, width 0.683, height 1.114 m"
+      "detail": "length 2.130, width 0.682, height 1.112 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
@@ -100,7 +100,7 @@
     {
       "check": "wolf_adult_head_scale",
       "pass": true,
-      "detail": "head width 0.357 m; head height 0.342 m"
+      "detail": "head width 0.356 m; head height 0.341 m"
     },
     {
       "check": "wolf_muzzle_projection",
@@ -155,62 +155,62 @@
     {
       "check": "wolf_deform_front_upper_L",
       "pass": true,
-      "detail": "15957 weighted vertices; movement 0.0577 m; torso drift 0.0000 m"
+      "detail": "15958 weighted vertices; movement 0.0577 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_lower_L",
       "pass": true,
-      "detail": "10521 weighted vertices; movement 0.0410 m; torso drift 0.0000 m"
+      "detail": "10520 weighted vertices; movement 0.0410 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_paw_L",
       "pass": true,
-      "detail": "6425 weighted vertices; movement 0.0229 m; torso drift 0.0000 m"
+      "detail": "6424 weighted vertices; movement 0.0229 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_upper_R",
       "pass": true,
-      "detail": "15957 weighted vertices; movement 0.0577 m; torso drift 0.0000 m"
+      "detail": "15958 weighted vertices; movement 0.0577 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_lower_R",
       "pass": true,
-      "detail": "10521 weighted vertices; movement 0.0410 m; torso drift 0.0000 m"
+      "detail": "10520 weighted vertices; movement 0.0410 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_paw_R",
       "pass": true,
-      "detail": "6425 weighted vertices; movement 0.0229 m; torso drift 0.0000 m"
+      "detail": "6424 weighted vertices; movement 0.0229 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_upper_L",
       "pass": true,
-      "detail": "13746 weighted vertices; movement 0.0414 m; torso drift 0.0000 m"
+      "detail": "13760 weighted vertices; movement 0.0413 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_lower_L",
       "pass": true,
-      "detail": "6411 weighted vertices; movement 0.0468 m; torso drift 0.0000 m"
+      "detail": "6412 weighted vertices; movement 0.0468 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_paw_L",
       "pass": true,
-      "detail": "2870 weighted vertices; movement 0.0031 m; torso drift 0.0000 m"
+      "detail": "2875 weighted vertices; movement 0.0031 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_upper_R",
       "pass": true,
-      "detail": "13746 weighted vertices; movement 0.0414 m; torso drift 0.0000 m"
+      "detail": "13760 weighted vertices; movement 0.0413 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_lower_R",
       "pass": true,
-      "detail": "6411 weighted vertices; movement 0.0468 m; torso drift 0.0000 m"
+      "detail": "6412 weighted vertices; movement 0.0468 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_paw_R",
       "pass": true,
-      "detail": "2870 weighted vertices; movement 0.0031 m; torso drift 0.0000 m"
+      "detail": "2875 weighted vertices; movement 0.0031 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_head",
@@ -225,22 +225,22 @@
     {
       "check": "wolf_deform_tail",
       "pass": true,
-      "detail": "34068 weighted vertices; movement 0.0356 m; torso drift 0.0000 m"
+      "detail": "34064 weighted vertices; movement 0.0356 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_tail_mid",
       "pass": true,
-      "detail": "19920 weighted vertices; movement 0.0600 m; torso drift 0.0000 m"
+      "detail": "19928 weighted vertices; movement 0.0600 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_tail_tip",
       "pass": true,
-      "detail": "19756 weighted vertices; movement 0.0363 m; torso drift 0.0000 m"
+      "detail": "19766 weighted vertices; movement 0.0363 m; torso drift 0.0000 m"
     }
   ],
   "summary": {
     "valid": true,
-    "bytes": 23218176,
+    "bytes": 23281432,
     "meshes": 19,
     "mesh_nodes": [
       "Body",
@@ -303,21 +303,21 @@
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
-    "height": 1.1135,
+    "height": 1.112,
     "size_xyz": [
-      0.6827,
-      2.1309,
-      1.1135
+      0.6823,
+      2.1304,
+      1.112
     ],
     "bbox_min": [
-      -0.3414,
+      -0.3412,
       -1.0868,
-      0.0055
+      0.006
     ],
     "bbox_max": [
-      0.3414,
-      1.0442,
-      1.119
+      0.3412,
+      1.0436,
+      1.118
     ]
   },
   "rig": {
