@@ -323,7 +323,7 @@ def wolf_auto_weights(obj, bone_list):
             groups[name].add([vertex.index], weight / total, "REPLACE")
 
 
-def _wolf_group_points(parts, group, min_weight=0.15):
+def _wolf_group_points(parts, group, min_weight=0.01):
     dg = bpy.context.evaluated_depsgraph_get()
     out = []
     for obj in parts:
