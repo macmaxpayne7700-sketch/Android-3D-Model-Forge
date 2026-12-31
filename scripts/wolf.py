@@ -112,6 +112,7 @@ def build(a, material, part):
             poly.use_smooth = True
         mesh.materials.append(mat)
         obj["bone"] = bone
+        P.append(obj)
         return obj
 
     # Long wolf torso and muscular chest/shoulder mass.
