@@ -248,12 +248,16 @@ def _wolf_torso_points(meshes):
     obj = meshes.get("Body")
     if obj is None:
         return []
+    # Exclude every articulated limb influence, including paws. The body is a
+    # fused voxel mesh, so paw vertices remain inside the Body object and must
+    # be removed by their skin groups rather than by object name.
     leg_groups = {vg.index for vg in obj.vertex_groups
-                  if vg.name.startswith(("front_upper.", "front_lower.", "hind_upper.", "hind_lower."))}
+                  if vg.name.startswith(("front_upper.", "front_lower.", "front_paw.",
+                                          "hind_upper.", "hind_lower.", "hind_paw."))}
     ev = obj.evaluated_get(dg)
     out = []
     for vertex in obj.data.vertices:
-        if any(g.group in leg_groups and g.weight > 0.05 for g in vertex.groups):
+        if any(g.group in leg_groups and g.weight > 1e-6 for g in vertex.groups):
             continue
         out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
     return out
