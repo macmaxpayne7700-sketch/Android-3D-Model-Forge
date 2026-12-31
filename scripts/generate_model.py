@@ -281,7 +281,10 @@ def _wolf_weight_candidates(obj, vertex=None):
         y, z = vertex.co.y, vertex.co.z
         # The tapered tube follows a descending arc; identify its tip by
         # the lower tail profile as well as its rearward Y position.
-        if z < 0.47 or y > 0.82:
+        # The voxel-unioned tail loses the original part boundaries. Start the
+        # final segment's influence where the TailTip mesh begins, with overlap
+        # onto tail_mid so the joint remains smoothly blended after remeshing.
+        if y > 0.68 and z < 0.68:
             return ["tail_mid", "tail_tip"]
         if y < 0.60:
             return ["pelvis", "tail"]
