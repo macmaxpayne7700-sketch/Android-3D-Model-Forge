@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 19,
-  "triangles": 376560,
-  "vertices": 188362,
+  "triangles": 375808,
+  "vertices": 187982,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -262,9 +262,9 @@
       },
       "head": {
         "pass": true,
-        "weighted_vertices": 49008,
+        "weighted_vertices": 48628,
         "torso_sample_vertices": 91960,
-        "moved_m": 0.07388,
+        "moved_m": 0.07421,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [

@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "19 meshes, 188362 verts, 376560 tris"
+      "detail": "19 meshes, 187982 verts, 375808 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "11888564 bytes"
+      "detail": "11867328 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -215,7 +215,7 @@
     {
       "check": "wolf_deform_head",
       "pass": true,
-      "detail": "48131 weighted vertices; movement 0.0732 m; torso drift 0.0000 m"
+      "detail": "47751 weighted vertices; movement 0.0735 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_jaw",
@@ -240,7 +240,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 11888564,
+    "bytes": 11867328,
     "meshes": 19,
     "mesh_nodes": [
       "Body",
@@ -263,8 +263,8 @@
       "ShoulderClasp_R",
       "Tail"
     ],
-    "vertices": 188362,
-    "triangles": 376560,
+    "vertices": 187982,
+    "triangles": 375808,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",

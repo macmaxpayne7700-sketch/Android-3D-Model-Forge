@@ -10,18 +10,18 @@
 | Height | 1.1098 m |
 | Size (x, y, z) | [0.6289, 2.1003, 1.1098] m |
 | Mesh parts | 19 |
-| Vertices / triangles (GLB) | 188362 / 376560 |
+| Vertices / triangles (GLB) | 187982 / 375808 |
 | Materials | Aged Norse gold, Charcoal details, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights, Weathered Norse leather |
 | Rig | 21 bones, constrained blended per-vertex skinning |
-| GLB size | 11610 KB |
+| GLB size | 11589 KB |
 
 ## Checks
 
 - ✅ `glb_exists_nonempty` out/nordic-wolf.glb
-- ✅ `glb_structure_valid` 19 meshes, 188362 verts, 376560 tris
+- ✅ `glb_structure_valid` 19 meshes, 187982 verts, 375808 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights, Weathered Norse leather
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 11888564 bytes
+- ✅ `size_reasonable` 11867328 bytes
 - ✅ `expected_parts_present` fused anatomical meshes and all articulated paw/tail joints
 - ✅ `geometry_finite` 
 - ✅ `bbox_nonzero` size (0.629, 2.1, 1.11) m
@@ -59,7 +59,7 @@
 - ✅ `wolf_deform_hind_upper_R` 3199 weighted vertices; movement 0.0525 m; torso drift 0.0000 m
 - ✅ `wolf_deform_hind_lower_R` 2268 weighted vertices; movement 0.0549 m; torso drift 0.0000 m
 - ✅ `wolf_deform_hind_paw_R` 1285 weighted vertices; movement 0.0043 m; torso drift 0.0000 m
-- ✅ `wolf_deform_head` 48131 weighted vertices; movement 0.0732 m; torso drift 0.0000 m
+- ✅ `wolf_deform_head` 47751 weighted vertices; movement 0.0735 m; torso drift 0.0000 m
 - ✅ `wolf_deform_jaw` 5233 weighted vertices; movement 0.0616 m; torso drift 0.0000 m
 - ✅ `wolf_deform_tail` 6286 weighted vertices; movement 0.0395 m; torso drift 0.0000 m
 - ✅ `wolf_deform_tail_mid` 3576 weighted vertices; movement 0.0537 m; torso drift 0.0000 m
