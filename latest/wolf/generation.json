@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 19,
-  "triangles": 621000,
-  "vertices": 310582,
+  "triangles": 622476,
+  "vertices": 311320,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -25,7 +25,7 @@
   ],
   "bbox_min_m": [
     -0.3241,
-    -1.0868,
+    -1.1558,
     -0.0
   ],
   "bbox_max_m": [
@@ -262,9 +262,9 @@
       },
       "head": {
         "pass": true,
-        "weighted_vertices": 54088,
+        "weighted_vertices": 54826,
         "torso_sample_vertices": 130898,
-        "moved_m": 0.07852,
+        "moved_m": 0.08284,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -282,7 +282,7 @@
         "pass": true,
         "weighted_vertices": 5252,
         "torso_sample_vertices": 130898,
-        "moved_m": 0.06141,
+        "moved_m": 0.06922,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -361,10 +361,10 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.365,
-          0.635,
-          0.122,
-          0.585
+          0.37,
+          0.63,
+          0.125,
+          0.569
         ],
         "focus_meshes": 19
       },
@@ -372,10 +372,10 @@
         "view": "side",
         "file": "nordic-wolf-side.png",
         "frame_extent": [
-          0.161,
-          0.803,
-          0.199,
-          0.562
+          0.151,
+          0.793,
+          0.2,
+          0.551
         ],
         "focus_meshes": 19
       },
@@ -383,10 +383,10 @@
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.17,
-          0.715,
-          0.11,
-          0.589
+          0.161,
+          0.708,
+          0.114,
+          0.578
         ],
         "focus_meshes": 19
       },
@@ -394,10 +394,10 @@
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.375,
-          0.625,
-          0.154,
-          0.564
+          0.38,
+          0.62,
+          0.155,
+          0.552
         ],
         "focus_meshes": 19
       },
@@ -405,10 +405,10 @@
         "view": "rear-three-quarter",
         "file": "nordic-wolf-rear-three-quarter.png",
         "frame_extent": [
-          0.265,
-          0.788,
-          0.147,
-          0.607
+          0.261,
+          0.777,
+          0.149,
+          0.598
         ],
         "focus_meshes": 19
       },
@@ -416,10 +416,10 @@
         "view": "head-harness-closeup",
         "file": "nordic-wolf-head-harness-closeup.png",
         "frame_extent": [
-          0.057,
-          0.939,
-          0.241,
-          0.746
+          0.033,
+          0.904,
+          0.251,
+          0.728
         ],
         "focus_meshes": 15
       }
