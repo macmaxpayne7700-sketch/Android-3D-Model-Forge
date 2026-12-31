@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "96 meshes, 239306 verts, 478228 tris"
+      "detail": "63 meshes, 185120 verts, 369972 tris"
     },
     {
       "check": "materials_present",
@@ -25,12 +25,12 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "11728608 bytes"
+      "detail": "9642444 bytes"
     },
     {
       "check": "expected_parts_present",
       "pass": true,
-      "detail": "34 parts"
+      "detail": "23 parts"
     },
     {
       "check": "geometry_finite",
@@ -40,7 +40,7 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.675, 2.075, 1.167) m"
+      "detail": "size (0.674, 2.075, 1.167) m"
     },
     {
       "check": "scale_usable",
@@ -70,17 +70,17 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.075, width 0.675, height 1.167 m"
+      "detail": "length 2.075, width 0.674, height 1.167 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
       "pass": true,
-      "detail": "nose y -1.045, torso y 0.060"
+      "detail": "nose y -1.045, torso y -0.100"
     },
     {
       "check": "wolf_muzzle_ahead_of_head",
       "pass": true,
-      "detail": "muzzle y -0.895, head y -0.655"
+      "detail": "nose y -1.045, fused skull/muzzle centre y -0.756"
     },
     {
       "check": "wolf_four_paws_present",
@@ -100,7 +100,7 @@
     {
       "check": "wolf_tail_behind_body",
       "pass": true,
-      "detail": "tail y 0.475, body y 0.060"
+      "detail": "tail y 0.475, body y -0.100"
     },
     {
       "check": "wolf_nose_faces_forward",
@@ -110,12 +110,12 @@
     {
       "check": "wolf_adult_head_scale",
       "pass": true,
-      "detail": "head width 0.317 m; head height 0.221 m"
+      "detail": "head width 0.375 m; head height 0.309 m"
     },
     {
       "check": "wolf_muzzle_projection",
       "pass": true,
-      "detail": "nose-to-skull projection 0.390 m"
+      "detail": "nose-to-skull projection 0.289 m"
     },
     {
       "check": "wolf_harness_seated_on_chest",
@@ -130,7 +130,7 @@
     {
       "check": "skin_in_glb",
       "pass": true,
-      "detail": "1 skins, 96 skinned primitives"
+      "detail": "1 skins, 63 skinned primitives"
     },
     {
       "check": "armature_present",
@@ -165,12 +165,12 @@
     {
       "check": "wolf_deform_front_upper_L",
       "pass": true,
-      "detail": "3787 weighted vertices; movement 0.0712 m; torso drift 0.0000 m"
+      "detail": "4676 weighted vertices; movement 0.0568 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_lower_L",
       "pass": true,
-      "detail": "3403 weighted vertices; movement 0.0684 m; torso drift 0.0000 m"
+      "detail": "4751 weighted vertices; movement 0.0436 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_paw_L",
@@ -180,12 +180,12 @@
     {
       "check": "wolf_deform_front_upper_R",
       "pass": true,
-      "detail": "3787 weighted vertices; movement 0.0712 m; torso drift 0.0000 m"
+      "detail": "4676 weighted vertices; movement 0.0568 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_lower_R",
       "pass": true,
-      "detail": "3403 weighted vertices; movement 0.0684 m; torso drift 0.0000 m"
+      "detail": "4751 weighted vertices; movement 0.0436 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_paw_R",
@@ -195,12 +195,12 @@
     {
       "check": "wolf_deform_hind_upper_L",
       "pass": true,
-      "detail": "3856 weighted vertices; movement 0.0750 m; torso drift 0.0000 m"
+      "detail": "5702 weighted vertices; movement 0.0581 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_lower_L",
       "pass": true,
-      "detail": "3708 weighted vertices; movement 0.0618 m; torso drift 0.0000 m"
+      "detail": "5184 weighted vertices; movement 0.0402 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_paw_L",
@@ -210,12 +210,12 @@
     {
       "check": "wolf_deform_hind_upper_R",
       "pass": true,
-      "detail": "3856 weighted vertices; movement 0.0750 m; torso drift 0.0000 m"
+      "detail": "5702 weighted vertices; movement 0.0581 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_lower_R",
       "pass": true,
-      "detail": "3708 weighted vertices; movement 0.0618 m; torso drift 0.0000 m"
+      "detail": "5184 weighted vertices; movement 0.0402 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_paw_R",
@@ -225,12 +225,12 @@
     {
       "check": "wolf_deform_head",
       "pass": true,
-      "detail": "54561 weighted vertices; movement 0.0511 m; torso drift 0.0000 m"
+      "detail": "37781 weighted vertices; movement 0.0619 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_jaw",
       "pass": true,
-      "detail": "5331 weighted vertices; movement 0.0587 m; torso drift 0.0000 m"
+      "detail": "5233 weighted vertices; movement 0.0590 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_tail",
@@ -250,28 +250,11 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 11728608,
-    "meshes": 96,
+    "bytes": 9642444,
+    "meshes": 63,
     "mesh_nodes": [
-      "BackFur_0",
-      "BackFur_1",
-      "BackFur_2",
-      "BackFur_3",
-      "BackFur_4",
-      "BackFur_5",
-      "BackFur_6",
-      "BackFur_7",
-      "BackFur_8",
       "Belly",
       "Body",
-      "CheekFur_L_0",
-      "CheekFur_L_1",
-      "CheekFur_L_2",
-      "CheekFur_R_0",
-      "CheekFur_R_1",
-      "CheekFur_R_2",
-      "Cheek_L",
-      "Cheek_R",
       "EarBase_L",
       "EarBase_R",
       "EarInner_L",
@@ -290,8 +273,6 @@
       "FrontClaw_R_-1",
       "FrontClaw_R_0",
       "FrontClaw_R_1",
-      "FrontLegLower_L",
-      "FrontLegLower_R",
       "FrontLegUpper_L",
       "FrontLegUpper_R",
       "FrontPaw_L",
@@ -311,8 +292,6 @@
       "HindClaw_R_-1",
       "HindClaw_R_0",
       "HindClaw_R_1",
-      "HindLegLower_L",
-      "HindLegLower_R",
       "HindLegUpper_L",
       "HindLegUpper_R",
       "HindPaw_L",
@@ -323,24 +302,12 @@
       "HindToe_R_-1",
       "HindToe_R_0",
       "HindToe_R_1",
-      "Hindquarters",
       "Jaw",
-      "Muzzle",
-      "Neck",
       "Nose",
-      "Ribcage",
-      "Ruff_0",
-      "Ruff_1",
-      "Ruff_2",
-      "Ruff_3",
-      "Ruff_4",
-      "Ruff_5",
-      "Ruff_6",
       "RuneCore",
       "RuneMedallion",
       "ShoulderClasp_L",
       "ShoulderClasp_R",
-      "Shoulder_Mane",
       "Tail",
       "TailFur_0",
       "TailFur_1",
@@ -350,8 +317,8 @@
       "TailMid",
       "TailTip"
     ],
-    "vertices": 239306,
-    "triangles": 478228,
+    "vertices": 185120,
+    "triangles": 369972,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
@@ -386,23 +353,23 @@
       "tail_mid",
       "tail_tip"
     ],
-    "skinned_primitives": 96,
+    "skinned_primitives": 63,
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
     "height": 1.1667,
     "size_xyz": [
-      0.6746,
+      0.6744,
       2.0745,
       1.1667
     ],
     "bbox_min": [
-      -0.3373,
+      -0.3372,
       -1.0678,
       0.003
     ],
     "bbox_max": [
-      0.3373,
+      0.3372,
       1.0068,
       1.1697
     ]
