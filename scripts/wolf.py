@@ -39,7 +39,7 @@ def bones():
 
 
 def build(a, material, part):
-    coat = material("Silver frost coat", a.skin or "#B5C2CE", 0.84)
+    coat = material("Silver frost coat", a.skin or "#9EAFBF", 0.92)
     # Subtle micro-grain and sheen suggest short winter guard fur without visible rings.
     coat_nodes = coat.node_tree.nodes
     coat_links = coat.node_tree.links
@@ -49,8 +49,8 @@ def build(a, material, part):
     fur_noise.inputs["Detail"].default_value = 3.0
     fur_noise.inputs["Roughness"].default_value = 0.68
     fur_bump = coat_nodes.new("ShaderNodeBump")
-    fur_bump.inputs["Strength"].default_value = 0.10
-    fur_bump.inputs["Distance"].default_value = 0.0030
+    fur_bump.inputs["Strength"].default_value = 0.15
+    fur_bump.inputs["Distance"].default_value = 0.0022
     fur_coord = coat_nodes.new("ShaderNodeTexCoord")
     coat_links.new(fur_coord.outputs["Generated"], fur_noise.inputs["Vector"])
     coat_links.new(fur_noise.outputs["Fac"], fur_bump.inputs["Height"])
@@ -124,7 +124,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.170, coat, "neck")
-    ell("Head", (0.165, 0.305, 0.122), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
+    ell("Head", (0.150, 0.325, 0.108), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
     ell("Cheek_L", (0.035, 0.052, 0.026), (0.095, -0.710, 0.855), coat, "head")
     ell("Cheek_R", (0.035, 0.052, 0.026), (-0.095, -0.710, 0.855), coat, "head")
@@ -132,11 +132,11 @@ def build(a, material, part):
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
         rings = [
-            (-0.785, 0.000, 0.850, 0.132, 0.074),
-            (-0.855, 0.000, 0.847, 0.118, 0.067),
-            (-0.925, 0.000, 0.850, 0.096, 0.057),
-            (-0.995, 0.000, 0.858, 0.070, 0.046),
-            (-1.055, 0.000, 0.865, 0.046, 0.034),
+            (-0.785, 0.000, 0.850, 0.128, 0.071),
+            (-0.875, 0.000, 0.847, 0.113, 0.064),
+            (-0.965, 0.000, 0.850, 0.087, 0.052),
+            (-1.055, 0.000, 0.858, 0.060, 0.041),
+            (-1.125, 0.000, 0.865, 0.038, 0.030),
         ]
         verts, faces, sides = [], [], 24
         for y, cx, cz, rx, rz in rings:
@@ -162,7 +162,7 @@ def build(a, material, part):
         return obj
     P.append(muzzle_mesh())
     # Nose overlaps the tapered tip instead of floating ahead of it.
-    ell("Nose", (0.060, 0.044, 0.036), (0, -1.065, 0.872), dark, "head")
+    ell("Nose", (0.052, 0.042, 0.032), (0, -1.135, 0.872), dark, "head")
     ell("Jaw", (0.112, 0.155, 0.052), (0, -0.895, 0.790), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
