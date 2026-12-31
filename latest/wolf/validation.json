@@ -1,5 +1,5 @@
 {
-  "overall": "FAIL",
+  "overall": "PASS",
   "glb": "nordic-wolf.glb",
   "checks": [
     {
@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "19 meshes, 330466 verts, 660768 tris"
+      "detail": "19 meshes, 330414 verts, 660664 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "21016760 bytes"
+      "detail": "20981600 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,17 +40,17 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.648, 2.133, 1.107) m"
+      "detail": "size (0.648, 2.133, 1.117) m"
     },
     {
       "check": "scale_usable",
       "pass": true,
-      "detail": "height 1.107 m (expected 0.5-3.0)"
+      "detail": "height 1.117 m (expected 0.5-3.0)"
     },
     {
       "check": "grounded",
-      "pass": false,
-      "detail": "min z 0.0104"
+      "pass": true,
+      "detail": "min z -0.0000"
     },
     {
       "check": "centered",
@@ -60,7 +60,7 @@
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.107, depth 2.133 m"
+      "detail": "height 1.117, depth 2.133 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,7 +70,7 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.133, width 0.648, height 1.107 m"
+      "detail": "length 2.133, width 0.648, height 1.117 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
@@ -165,7 +165,7 @@
     {
       "check": "wolf_deform_front_paw_L",
       "pass": true,
-      "detail": "5646 weighted vertices; movement 0.0247 m; torso drift 0.0000 m"
+      "detail": "5632 weighted vertices; movement 0.0247 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_front_upper_R",
@@ -180,7 +180,7 @@
     {
       "check": "wolf_deform_front_paw_R",
       "pass": true,
-      "detail": "5646 weighted vertices; movement 0.0247 m; torso drift 0.0000 m"
+      "detail": "5632 weighted vertices; movement 0.0247 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_hind_upper_L",
@@ -240,7 +240,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 21016760,
+    "bytes": 20981600,
     "meshes": 19,
     "mesh_nodes": [
       "Body",
@@ -263,8 +263,8 @@
       "ShoulderClasp_R",
       "Tail"
     ],
-    "vertices": 330466,
-    "triangles": 660768,
+    "vertices": 330414,
+    "triangles": 660664,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
@@ -303,16 +303,16 @@
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
-    "height": 1.1066,
+    "height": 1.117,
     "size_xyz": [
       0.6482,
       2.1332,
-      1.1066
+      1.117
     ],
     "bbox_min": [
       -0.3241,
       -1.0868,
-      0.0104
+      -0.0
     ],
     "bbox_max": [
       0.3241,

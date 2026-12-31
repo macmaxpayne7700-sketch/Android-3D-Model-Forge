@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 19,
-  "triangles": 660768,
-  "vertices": 330466,
+  "triangles": 660664,
+  "vertices": 330414,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -26,7 +26,7 @@
   "bbox_min_m": [
     -0.3241,
     -1.0868,
-    0.0104
+    -0.0
   ],
   "bbox_max_m": [
     0.3241,
@@ -47,7 +47,7 @@
       "front_upper.L": {
         "pass": true,
         "weighted_vertices": 17634,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.0677,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -64,8 +64,8 @@
       },
       "front_lower.L": {
         "pass": true,
-        "weighted_vertices": 12190,
-        "torso_sample_vertices": 132500,
+        "weighted_vertices": 12176,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.05703,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -82,9 +82,9 @@
       },
       "front_paw.L": {
         "pass": true,
-        "weighted_vertices": 6038,
-        "torso_sample_vertices": 132500,
-        "moved_m": 0.02301,
+        "weighted_vertices": 6024,
+        "torso_sample_vertices": 132476,
+        "moved_m": 0.02297,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -101,7 +101,7 @@
       "front_upper.R": {
         "pass": true,
         "weighted_vertices": 17634,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.0677,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -118,8 +118,8 @@
       },
       "front_lower.R": {
         "pass": true,
-        "weighted_vertices": 12190,
-        "torso_sample_vertices": 132500,
+        "weighted_vertices": 12176,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.05703,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -136,9 +136,9 @@
       },
       "front_paw.R": {
         "pass": true,
-        "weighted_vertices": 6038,
-        "torso_sample_vertices": 132500,
-        "moved_m": 0.02301,
+        "weighted_vertices": 6024,
+        "torso_sample_vertices": 132476,
+        "moved_m": 0.02297,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -155,7 +155,7 @@
       "hind_upper.L": {
         "pass": true,
         "weighted_vertices": 14216,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.04961,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -173,7 +173,7 @@
       "hind_lower.L": {
         "pass": true,
         "weighted_vertices": 5756,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.0476,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -191,7 +191,7 @@
       "hind_paw.L": {
         "pass": true,
         "weighted_vertices": 2680,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.00294,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -209,7 +209,7 @@
       "hind_upper.R": {
         "pass": true,
         "weighted_vertices": 14216,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.04961,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -227,7 +227,7 @@
       "hind_lower.R": {
         "pass": true,
         "weighted_vertices": 5756,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.0476,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -245,7 +245,7 @@
       "hind_paw.R": {
         "pass": true,
         "weighted_vertices": 2680,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.00294,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -263,7 +263,7 @@
       "head": {
         "pass": true,
         "weighted_vertices": 57020,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.07549,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -281,7 +281,7 @@
       "jaw": {
         "pass": true,
         "weighted_vertices": 5252,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.06141,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -299,7 +299,7 @@
       "tail": {
         "pass": true,
         "weighted_vertices": 29192,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.03892,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -317,7 +317,7 @@
       "tail_mid": {
         "pass": true,
         "weighted_vertices": 22990,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.08352,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -335,7 +335,7 @@
       "tail_tip": {
         "pass": true,
         "weighted_vertices": 18384,
-        "torso_sample_vertices": 132500,
+        "torso_sample_vertices": 132476,
         "moved_m": 0.03886,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -363,7 +363,7 @@
         "frame_extent": [
           0.372,
           0.628,
-          0.13,
+          0.126,
           0.57
         ],
         "focus_meshes": 19
@@ -374,7 +374,7 @@
         "frame_extent": [
           0.176,
           0.821,
-          0.204,
+          0.201,
           0.552
         ],
         "focus_meshes": 19
@@ -385,7 +385,7 @@
         "frame_extent": [
           0.185,
           0.729,
-          0.12,
+          0.116,
           0.573
         ],
         "focus_meshes": 19
@@ -396,7 +396,7 @@
         "frame_extent": [
           0.381,
           0.619,
-          0.158,
+          0.155,
           0.553
         ],
         "focus_meshes": 19
@@ -407,7 +407,7 @@
         "frame_extent": [
           0.271,
           0.81,
-          0.152,
+          0.149,
           0.597
         ],
         "focus_meshes": 19
