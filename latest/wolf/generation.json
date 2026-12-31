@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 19,
-  "triangles": 696988,
-  "vertices": 348576,
+  "triangles": 660768,
+  "vertices": 330466,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -24,14 +24,14 @@
     "Weathered Norse leather"
   ],
   "bbox_min_m": [
-    -0.3251,
+    -0.3241,
     -1.0868,
-    0.0086
+    0.0104
   ],
   "bbox_max_m": [
-    0.3251,
-    1.0769,
-    1.1177
+    0.3241,
+    1.0464,
+    1.117
   ],
   "rig": {
     "bones": 21,
@@ -46,308 +46,308 @@
     "joints": {
       "front_upper.L": {
         "pass": true,
-        "weighted_vertices": 17673,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.06792,
+        "weighted_vertices": 17634,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.0677,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "front_lower.L": {
         "pass": true,
-        "weighted_vertices": 12181,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.05715,
+        "weighted_vertices": 12190,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.05703,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "front_paw.L": {
         "pass": true,
-        "weighted_vertices": 6032,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.02302,
+        "weighted_vertices": 6038,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.02301,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "front_upper.R": {
         "pass": true,
-        "weighted_vertices": 17673,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.06793,
+        "weighted_vertices": 17634,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.0677,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "front_lower.R": {
         "pass": true,
-        "weighted_vertices": 12181,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.05715,
+        "weighted_vertices": 12190,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.05703,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "front_paw.R": {
         "pass": true,
-        "weighted_vertices": 6032,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.02302,
+        "weighted_vertices": 6038,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.02301,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_upper.L": {
         "pass": true,
-        "weighted_vertices": 14150,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.04994,
+        "weighted_vertices": 14216,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.04961,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_lower.L": {
         "pass": true,
-        "weighted_vertices": 5760,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.04766,
+        "weighted_vertices": 5756,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.0476,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_paw.L": {
         "pass": true,
-        "weighted_vertices": 2670,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.00301,
+        "weighted_vertices": 2680,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.00294,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_upper.R": {
         "pass": true,
-        "weighted_vertices": 14149,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.04994,
+        "weighted_vertices": 14216,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.04961,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_lower.R": {
         "pass": true,
-        "weighted_vertices": 5760,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.04766,
+        "weighted_vertices": 5756,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.0476,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "hind_paw.R": {
         "pass": true,
-        "weighted_vertices": 2670,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.00301,
+        "weighted_vertices": 2680,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.00294,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "head": {
         "pass": true,
         "weighted_vertices": 57020,
-        "torso_sample_vertices": 131909,
+        "torso_sample_vertices": 132500,
         "moved_m": 0.07549,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "jaw": {
         "pass": true,
         "weighted_vertices": 5252,
-        "torso_sample_vertices": 131909,
+        "torso_sample_vertices": 132500,
         "moved_m": 0.06141,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "tail": {
         "pass": true,
-        "weighted_vertices": 40784,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.03703,
+        "weighted_vertices": 29192,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.03892,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "tail_mid": {
         "pass": true,
-        "weighted_vertices": 34500,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.09021,
+        "weighted_vertices": 22990,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.08352,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       },
       "tail_tip": {
         "pass": true,
-        "weighted_vertices": 25578,
-        "torso_sample_vertices": 131909,
-        "moved_m": 0.04255,
+        "weighted_vertices": 18384,
+        "torso_sample_vertices": 132500,
+        "moved_m": 0.03886,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ],
         "drift_to": [
-          -0.2151,
-          -0.57603,
-          0.82775
+          -0.21492,
+          -0.57588,
+          0.82784
         ]
       }
     },
@@ -361,10 +361,10 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.374,
-          0.626,
-          0.131,
-          0.563
+          0.372,
+          0.628,
+          0.13,
+          0.57
         ],
         "focus_meshes": 19
       },
@@ -372,10 +372,10 @@
         "view": "side",
         "file": "nordic-wolf-side.png",
         "frame_extent": [
-          0.181,
-          0.829,
+          0.176,
+          0.821,
           0.204,
-          0.547
+          0.552
         ],
         "focus_meshes": 19
       },
@@ -383,10 +383,10 @@
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.191,
-          0.743,
-          0.121,
-          0.569
+          0.185,
+          0.729,
+          0.12,
+          0.573
         ],
         "focus_meshes": 19
       },
@@ -394,10 +394,10 @@
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.383,
-          0.617,
-          0.16,
-          0.549
+          0.381,
+          0.619,
+          0.158,
+          0.553
         ],
         "focus_meshes": 19
       },
@@ -405,10 +405,10 @@
         "view": "rear-three-quarter",
         "file": "nordic-wolf-rear-three-quarter.png",
         "frame_extent": [
-          0.273,
-          0.826,
-          0.155,
-          0.593
+          0.271,
+          0.81,
+          0.152,
+          0.597
         ],
         "focus_meshes": 19
       },
@@ -419,7 +419,7 @@
           0.042,
           0.939,
           0.237,
-          0.77
+          0.769
         ],
         "focus_meshes": 15
       }
