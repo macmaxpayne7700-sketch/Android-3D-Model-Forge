@@ -257,16 +257,18 @@ def _wolf_weight_candidates(obj, vertex=None):
             return ["pelvis", "spine"]
         x, y, z = abs(vertex.co.x), vertex.co.y, vertex.co.z
         side = "L" if vertex.co.x > 0 else "R"
-        # Keep the fused paw/toe shell connected to the articulated paw bones.
-        # Paw vertices sit close to the floor (z <= 0.20); distinguish front/hind by Y.
-        if x > 0.15 and z < 0.20:
-            if y < -0.12:
+        # Restrict leg influences to the lateral limb corridors. Broad Y thresholds
+        # also catch the underside/ribcage of the fused torso and cause body drift.
+        front_corridor = x > 0.205 and y < -0.285
+        hind_corridor = x > 0.205 and y > 0.235
+        if x > 0.18 and z < 0.20:
+            if y < -0.285:
                 return [f"front_lower.{side}", f"front_paw.{side}"]
-            if y > 0.12:
+            if y > 0.235:
                 return [f"hind_lower.{side}", f"hind_paw.{side}"]
-        if x > 0.18 and z < 0.72 and y < -0.12:
+        if front_corridor and z < 0.72:
             return ["spine", f"front_upper.{side}"] if z > 0.42 else [f"front_upper.{side}", f"front_lower.{side}"]
-        if x > 0.18 and z < 0.72 and y > 0.12:
+        if hind_corridor and z < 0.72:
             return ["pelvis", f"hind_upper.{side}"] if z > 0.40 else [f"hind_upper.{side}", f"hind_lower.{side}"]
         if y < -0.26 and z > 0.62:
             return ["spine", "neck"]
