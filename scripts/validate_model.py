@@ -27,7 +27,7 @@ EXPECTED_PARTS = {
     "lizard_warrior": ["Body", "Arms", "Dagger_L", "Dagger_R"],
     "lizard_refined": ["Body", "Armour", "Loincloth", "Dagger_L", "Dagger_R"],
     "snow_buddy": ["Body", "Head", "Eye_L", "Eye_R", "Mouth", "Tongue", "CoolRim_L", "CoolRim_R"],
-    "wolf": ["Body", "Belly", "Head", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontLegUpper_L", "FrontLegUpper_R", "FrontPaw_L", "FrontPaw_R", "HindLegUpper_L", "HindLegUpper_R", "HindPaw_L", "HindPaw_R", "Tail", "TailMid", "TailTip", "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion"],
+    "wolf": ["Body", "Head", "Nose", "Jaw", "EarTip_L", "EarTip_R", "Eye_L", "Eye_R", "FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R", "Tail", "TailMid", "TailTip", "Harness_Chest_Band", "Harness_Gold_Edge", "RuneMedallion"],
 }
 # max arm thickness / height; gorilla arms measure ~0.15 H in the reference plus fur tufts
 LIMB_RATIO = {"chibi_humanoid": 0.15, "clay_chibi": 0.15, "gorilla": 0.22, "round_buddy": 0.15, "snow_buddy": 0.15, "lizard_refined": 0.15, "lizard_warrior": 0.15}
@@ -228,14 +228,19 @@ def _wolf_mesh_group_points(meshes, group, min_weight=0.15):
 
 
 def _wolf_torso_points(meshes):
+    """Measure only torso vertices; ignore leg-weighted vertices on the unified body mesh."""
     dg = bpy.context.evaluated_depsgraph_get()
+    obj = meshes.get("Body")
+    if obj is None:
+        return []
+    leg_groups = {vg.index for vg in obj.vertex_groups
+                  if vg.name.startswith(("front_upper.", "front_lower.", "hind_upper.", "hind_lower."))}
+    ev = obj.evaluated_get(dg)
     out = []
-    for name in ("Body", "Ribcage", "Hindquarters", "Belly"):
-        obj = meshes.get(name)
-        if obj is None:
+    for vertex in obj.data.vertices:
+        if any(g.group in leg_groups and g.weight > 0.05 for g in vertex.groups):
             continue
-        ev = obj.evaluated_get(dg)
-        out.extend(ev.matrix_world @ ev.data.vertices[v.index].co for v in obj.data.vertices)
+        out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
     return out
 
 
