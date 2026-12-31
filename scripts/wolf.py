@@ -139,8 +139,6 @@ def build(a, material, part):
         P.append(part(f"EarTip_{side}", "cone", (0.090, 0.095, 0.205),
                       (sx * 0.150, -0.585, 1.045), coat, "head",
                       rot=(sx * -10, 0, sx * -10), segments=32, subsurf=2))
-        # Narrow inner-ear inset sits on the forward-facing surface of the same ear.
-        ell(f"EarInner_{side}", (0.024, 0.014, 0.054), (sx * 0.151, -0.671, 1.075), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
         ell(f"EyeSocket_{side}", (0.030, 0.012, 0.021), (sx * 0.102, -0.748, 0.958), dark, "head")
         ell(f"Eye_{side}", (0.014, 0.008, 0.012), (sx * 0.102, -0.756, 0.959), blue, "head")
