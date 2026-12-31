@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "11134628 bytes"
+      "detail": "11071376 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -240,7 +240,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 11134628,
+    "bytes": 11071376,
     "meshes": 17,
     "mesh_nodes": [
       "Body",
