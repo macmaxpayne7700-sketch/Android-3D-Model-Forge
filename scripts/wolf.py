@@ -83,27 +83,27 @@ def build(a, material, part):
         return ell(name, (radius * 1.65, radius * 1.65, d.length + radius * 1.4), mid, mat, bone, rot)
 
     # Long wolf torso and muscular chest/shoulder mass.
-    ell("Body", (0.31, 0.70, 0.30), (0, 0.06, 0.73), coat, "spine")
-    ell("Ribcage", (0.29, 0.40, 0.32), (0, -0.22, 0.75), coat, "spine")
-    ell("Hindquarters", (0.30, 0.34, 0.29), (0, 0.37, 0.71), coat, "pelvis")
-    ell("Belly", (0.21, 0.45, 0.15), (0, 0.04, 0.52), shadow, "spine")
-    ell("Shoulder_Mane", (0.31, 0.28, 0.31), (0, -0.37, 0.76), coat, "neck")
+    ell("Body", (0.295, 0.79, 0.265), (0, 0.055, 0.705), coat, "spine")
+    ell("Ribcage", (0.275, 0.43, 0.285), (0, -0.235, 0.715), coat, "spine")
+    ell("Hindquarters", (0.285, 0.35, 0.255), (0, 0.385, 0.695), coat, "pelvis")
+    ell("Belly", (0.195, 0.50, 0.125), (0, 0.035, 0.515), shadow, "spine")
+    ell("Shoulder_Mane", (0.285, 0.25, 0.275), (0, -0.385, 0.725), coat, "neck")
 
     # Neck slopes forward into a broad, angular wolf head.
-    link("Neck", (0, -0.28, 0.80), (0, -0.58, 0.94), 0.205, coat, "neck")
-    ell("Head", (0.27, 0.33, 0.19), (0, -0.655, 0.935), coat, "head", (5, 0, 0))
-    # Sculpted cheek planes are kept shallow and partially embedded in the skull.
-    ell("Cheek_L", (0.085, 0.075, 0.065), (0.125, -0.705, 0.865), white, "head")
-    ell("Cheek_R", (0.085, 0.075, 0.065), (-0.125, -0.705, 0.865), white, "head")
+    link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
+    ell("Head", (0.245, 0.365, 0.17), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
+    # Low cheek planes blend into the longer skull instead of reading as separate balls.
+    ell("Cheek_L", (0.068, 0.080, 0.048), (0.112, -0.710, 0.855), coat, "head")
+    ell("Cheek_R", (0.068, 0.080, 0.048), (-0.112, -0.710, 0.855), coat, "head")
 
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
         rings = [
-            (-0.755, 0.000, 0.855, 0.118, 0.072),
-            (-0.825, 0.000, 0.852, 0.110, 0.067),
-            (-0.900, 0.000, 0.854, 0.092, 0.058),
-            (-0.975, 0.000, 0.860, 0.066, 0.046),
-            (-1.035, 0.000, 0.866, 0.044, 0.034),
+            (-0.785, 0.000, 0.850, 0.132, 0.074),
+            (-0.855, 0.000, 0.847, 0.118, 0.067),
+            (-0.925, 0.000, 0.850, 0.096, 0.057),
+            (-0.995, 0.000, 0.858, 0.070, 0.046),
+            (-1.055, 0.000, 0.865, 0.046, 0.034),
         ]
         verts, faces, sides = [], [], 24
         for y, cx, cz, rx, rz in rings:
@@ -129,20 +129,20 @@ def build(a, material, part):
         return obj
     P.append(muzzle_mesh())
     # Nose overlaps the tapered tip instead of floating ahead of it.
-    ell("Nose", (0.064, 0.046, 0.040), (0, -1.045, 0.872), dark, "head")
+    ell("Nose", (0.060, 0.044, 0.036), (0, -1.065, 0.872), dark, "head")
     ell("Jaw", (0.112, 0.155, 0.052), (0, -0.895, 0.790), shadow, "jaw")
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.068, 0.062, 0.080), (sx * 0.145, -0.58, 1.055), coat, "head", (sx * -12, 0, sx * -8))
-        P.append(part(f"EarTip_{side}", "cone", (0.072, 0.078, 0.128),
-                      (sx * 0.142, -0.57, 1.112), coat, "head",
-                      rot=(sx * -10, 0, sx * -12), segments=20, subsurf=1))
-        ell(f"EarInner_{side}", (0.038, 0.026, 0.075), (sx * 0.155, -0.65, 1.095), inner, "head")
+        ell(f"EarBase_{side}", (0.070, 0.065, 0.078), (sx * 0.145, -0.57, 1.035), coat, "head", (sx * -18, 0, sx * -12))
+        P.append(part(f"EarTip_{side}", "cone", (0.066, 0.074, 0.112),
+                      (sx * 0.142, -0.555, 1.092), coat, "head",
+                      rot=(sx * -18, 0, sx * -16), segments=20, subsurf=1))
+        ell(f"EarInner_{side}", (0.032, 0.023, 0.064), (sx * 0.155, -0.635, 1.075), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
-        ell(f"EyeSocket_{side}", (0.029, 0.010, 0.021), (sx * 0.103, -0.752, 0.985), dark, "head")
-        ell(f"Eye_{side}", (0.012, 0.008, 0.012), (sx * 0.103, -0.761, 0.985), blue, "head")
-        ell(f"EyeGlint_{side}", (0.003, 0.0025, 0.003), (sx * 0.100, -0.768, 0.989), white, "head")
+        ell(f"EyeSocket_{side}", (0.023, 0.008, 0.016), (sx * 0.096, -0.748, 0.958), dark, "head")
+        ell(f"Eye_{side}", (0.009, 0.006, 0.009), (sx * 0.096, -0.754, 0.958), blue, "head")
+        ell(f"EyeGlint_{side}", (0.002, 0.0018, 0.002), (sx * 0.094, -0.759, 0.961), white, "head")
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
     for side, sx in (("L", 1), ("R", -1)):
@@ -153,8 +153,8 @@ def build(a, material, part):
             upper_bone = f"{leg.lower()}_upper.{side}"
             lower_bone = f"{leg.lower()}_lower.{side}"
             paw_bone = f"{leg.lower()}_paw.{side}"
-            upper_radius = 0.112 if leg == "Front" else 0.124
-            lower_radius = 0.076 if leg == "Front" else 0.082
+            upper_radius = 0.102 if leg == "Front" else 0.114
+            lower_radius = 0.068 if leg == "Front" else 0.074
             link(f"{leg}LegUpper_{side}", (sx * 0.20, hip_y, 0.68),
                  (sx * 0.22, knee_y, knee_z), upper_radius, coat, upper_bone)
             link(f"{leg}LegLower_{side}", (sx * 0.22, knee_y, knee_z),
@@ -168,9 +168,9 @@ def build(a, material, part):
                     (sx * 0.22 + toe * 0.046, ankle_y - 0.174, 0.012), dark, paw_bone)
 
     # Bushy tail built as three overlapping anatomical segments, each independently rigged.
-    link("Tail", (0, 0.38, 0.77), (0, 0.57, 0.65), 0.155, coat, "tail")
-    link("TailMid", (0, 0.55, 0.66), (0, 0.75, 0.52), 0.135, coat, "tail_mid")
-    link("TailTip", (0, 0.72, 0.54), (0, 0.94, 0.39), 0.105, white, "tail_tip")
+    link("Tail", (0, 0.38, 0.73), (0, 0.57, 0.61), 0.165, coat, "tail")
+    link("TailMid", (0, 0.55, 0.62), (0, 0.75, 0.48), 0.145, coat, "tail_mid")
+    link("TailTip", (0, 0.72, 0.50), (0, 0.94, 0.36), 0.115, white, "tail_tip")
     for i in range(5):
         x = (i - 2) * 0.032
         ell(f"TailFur_{i}", (0.045, 0.13, 0.055),
