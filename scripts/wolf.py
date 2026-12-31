@@ -205,10 +205,7 @@ def build(a, material, part):
     link("Tail", (0, 0.38, 0.73), (0, 0.57, 0.61), 0.165, coat, "tail")
     link("TailMid", (0, 0.55, 0.62), (0, 0.75, 0.48), 0.145, coat, "tail_mid")
     link("TailTip", (0, 0.72, 0.50), (0, 0.94, 0.36), 0.115, white, "tail_tip")
-    for i in range(5):
-        x = (i - 2) * 0.032
-        ell(f"TailFur_{i}", (0.045, 0.13, 0.055),
-            (x, 0.69 + abs(i - 2) * 0.010, 0.55), coat, "tail_mid")
+    # Avoid overlapping oval tufts: they create visible transverse tail rings.
 
     # Surface fur is carried by the directional coat shader; avoid detached decorative tufts.
 
@@ -299,8 +296,8 @@ def fuse_anatomy(parts):
             poly.material_index = 0
             poly.use_smooth = True
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.48
-        relax.iterations = 4
+        relax.factor = 0.56
+        relax.iterations = 6
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
@@ -331,7 +328,7 @@ def fuse_anatomy(parts):
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
           "Head", "head", 0.004)
-    merge(["Tail", "TailMid", "TailTip"] + [f"TailFur_{i}" for i in range(5)],
+    merge(["Tail", "TailMid", "TailTip"],
           "Tail", "tail_full", 0.0055)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
