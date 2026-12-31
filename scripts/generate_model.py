@@ -259,16 +259,16 @@ def _wolf_weight_candidates(obj, vertex=None):
         side = "L" if vertex.co.x > 0 else "R"
         # Restrict leg influences to the lateral limb corridors. Broad Y thresholds
         # also catch the underside/ribcage of the fused torso and cause body drift.
-        front_corridor = x > 0.205 and y < -0.285
-        hind_corridor = x > 0.205 and y > 0.235
-        if x > 0.18 and z < 0.20:
+        front_corridor = x > 0.10 and y < -0.285
+        hind_corridor = x > 0.10 and y > 0.235
+        if x > 0.10 and z < 0.20:
             if y < -0.285:
                 return [f"front_lower.{side}", f"front_paw.{side}"]
             if y > 0.235:
                 return [f"hind_lower.{side}", f"hind_paw.{side}"]
-        if front_corridor and z < 0.72:
+        if front_corridor and z < 0.78:
             return ["spine", f"front_upper.{side}"] if z > 0.42 else [f"front_upper.{side}", f"front_lower.{side}"]
-        if hind_corridor and z < 0.72:
+        if hind_corridor and z < 0.78:
             return ["pelvis", f"hind_upper.{side}"] if z > 0.40 else [f"hind_upper.{side}", f"hind_lower.{side}"]
         if y < -0.26 and z > 0.62:
             return ["spine", "neck"]
@@ -278,12 +278,14 @@ def _wolf_weight_candidates(obj, vertex=None):
     if region == "tail_full":
         if vertex is None:
             return ["tail", "tail_mid", "tail_tip"]
-        y = vertex.co.y
+        y, z = vertex.co.y, vertex.co.z
+        # The tapered tube follows a descending arc; identify its tip by
+        # the lower tail profile as well as its rearward Y position.
+        if z < 0.47 or y > 0.82:
+            return ["tail_mid", "tail_tip"]
         if y < 0.60:
             return ["pelvis", "tail"]
-        if y < 0.78:
-            return ["tail", "tail_mid"]
-        return ["tail_mid", "tail_tip"]
+        return ["tail", "tail_mid"]
 
     n = obj.name
     side = "L" if "_L" in n else "R"
