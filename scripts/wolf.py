@@ -1,4 +1,4 @@
-"""Nordic Wolf generator v0.3: fused anatomy, short-fur surface and articulated quadruped rig.
+"""Nordic Wolf generator v0.5: fused anatomy, integrated paws/ears/tail and articulated quadruped rig.
 
 Nordic Wolf: procedural quadruped with a silver coat, ice-blue eyes and restrained Norse tack.
 
@@ -278,8 +278,13 @@ def fuse_anatomy(parts):
         "Body", "Ribcage", "Hindquarters", "Belly", "Shoulder_Mane", "Neck",
         "FrontLegUpper_L", "FrontLegLower_L", "FrontLegUpper_R", "FrontLegLower_R",
         "HindLegUpper_L", "HindLegLower_L", "HindLegUpper_R", "HindLegLower_R",
+        "FrontPaw_L", "FrontPaw_R", "HindPaw_L", "HindPaw_R",
     ]
-    merge(body_parts, "Body", "body_full", 0.012)
-    merge(["Head", "Cheek_L", "Cheek_R", "Muzzle"], "Head", "head", 0.010)
+    merge(body_parts, "Body", "body_full_with_paws", 0.010)
+    merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
+           "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R"],
+          "Head", "head_with_integrated_ears", 0.008)
+    merge(["Tail", "TailMid", "TailTip"] + [f"TailFur_{i}" for i in range(5)],
+          "Tail", "continuous_bushy_tail", 0.009)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
