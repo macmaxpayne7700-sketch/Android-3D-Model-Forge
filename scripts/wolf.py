@@ -331,12 +331,12 @@ def fuse_anatomy(parts):
         for side in ("L", "R")
         for toe in (-1, 0, 1)
     ]
-    merge(body_parts, "Body", "body_full", 0.0038)
+    merge(body_parts, "Body", "body_full", 0.0045)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
           "Head", "head", 0.004)
     merge(["Tail", "TailMid", "TailTip"],
-          "Tail", "tail_full", 0.0045)
+          "Tail", "tail_full", 0.0050)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
