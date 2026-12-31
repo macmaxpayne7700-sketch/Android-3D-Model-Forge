@@ -1,5 +1,5 @@
 {
-  "overall": "FAIL",
+  "overall": "PASS",
   "glb": "nordic-wolf.glb",
   "checks": [
     {
@@ -10,7 +10,7 @@
     {
       "check": "glb_structure_valid",
       "pass": true,
-      "detail": "19 meshes, 190638 verts, 381112 tris"
+      "detail": "19 meshes, 190240 verts, 380316 tris"
     },
     {
       "check": "materials_present",
@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "12016020 bytes"
+      "detail": "12056980 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -40,12 +40,12 @@
     {
       "check": "bbox_nonzero",
       "pass": true,
-      "detail": "size (0.629, 2.1, 1.149) m"
+      "detail": "size (0.629, 2.1, 1.124) m"
     },
     {
       "check": "scale_usable",
       "pass": true,
-      "detail": "height 1.149 m (expected 0.5-3.0)"
+      "detail": "height 1.124 m (expected 0.5-3.0)"
     },
     {
       "check": "grounded",
@@ -60,7 +60,7 @@
     {
       "check": "upright_or_quadruped_profile",
       "pass": true,
-      "detail": "height 1.149, depth 2.100 m"
+      "detail": "height 1.124, depth 2.100 m"
     },
     {
       "check": "no_degenerate_parts",
@@ -70,7 +70,7 @@
     {
       "check": "wolf_body_long_low",
       "pass": true,
-      "detail": "length 2.100, width 0.629, height 1.149 m"
+      "detail": "length 2.100, width 0.629, height 1.124 m"
     },
     {
       "check": "wolf_head_ahead_of_body",
@@ -99,8 +99,8 @@
     },
     {
       "check": "wolf_adult_head_scale",
-      "pass": false,
-      "detail": "head width 0.374 m; head height 0.378 m"
+      "pass": true,
+      "detail": "head width 0.374 m; head height 0.353 m"
     },
     {
       "check": "wolf_muzzle_projection",
@@ -215,7 +215,7 @@
     {
       "check": "wolf_deform_head",
       "pass": true,
-      "detail": "50407 weighted vertices; movement 0.0705 m; torso drift 0.0000 m"
+      "detail": "50009 weighted vertices; movement 0.0710 m; torso drift 0.0000 m"
     },
     {
       "check": "wolf_deform_jaw",
@@ -240,7 +240,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 12016020,
+    "bytes": 12056980,
     "meshes": 19,
     "mesh_nodes": [
       "Body",
@@ -263,8 +263,8 @@
       "ShoulderClasp_R",
       "Tail"
     ],
-    "vertices": 190638,
-    "triangles": 381112,
+    "vertices": 190240,
+    "triangles": 380316,
     "materials": [
       "Aged Norse gold",
       "Charcoal details",
@@ -303,11 +303,11 @@
     "generator": "Khronos glTF Blender I/O v4.2.70"
   },
   "dimensions_m": {
-    "height": 1.1489,
+    "height": 1.1238,
     "size_xyz": [
       0.6289,
       2.1003,
-      1.1489
+      1.1238
     ],
     "bbox_min": [
       -0.3145,
@@ -317,7 +317,7 @@
     "bbox_max": [
       0.3145,
       1.0136,
-      1.1544
+      1.1293
     ]
   },
   "rig": {
