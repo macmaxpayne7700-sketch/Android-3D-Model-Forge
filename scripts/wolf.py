@@ -134,11 +134,13 @@ def build(a, material, part):
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.086, 0.078, 0.098), (sx * 0.145, -0.585, 1.002), coat, "head", (sx * -12, 0, sx * -10))
-        P.append(part(f"EarTip_{side}", "cone", (0.078, 0.086, 0.132),
-                      (sx * 0.155, -0.565, 1.090), coat, "head",
-                      rot=(sx * -12, 0, sx * -12), segments=24, subsurf=1))
-        ell(f"EarInner_{side}", (0.038, 0.028, 0.078), (sx * 0.158, -0.650, 1.075), inner, "head")
+        # One deeply embedded tapered ear per side: avoid a separate oval root
+        # that reads as a second, detached ear in the rendered silhouette.
+        P.append(part(f"EarTip_{side}", "cone", (0.090, 0.095, 0.205),
+                      (sx * 0.150, -0.585, 1.045), coat, "head",
+                      rot=(sx * -10, 0, sx * -10), segments=32, subsurf=2))
+        # Narrow inner-ear inset sits on the forward-facing surface of the same ear.
+        ell(f"EarInner_{side}", (0.024, 0.014, 0.054), (sx * 0.151, -0.671, 1.075), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
         ell(f"EyeSocket_{side}", (0.030, 0.012, 0.021), (sx * 0.102, -0.748, 0.958), dark, "head")
         ell(f"Eye_{side}", (0.014, 0.008, 0.012), (sx * 0.102, -0.756, 0.959), blue, "head")
