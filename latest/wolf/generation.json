@@ -131,7 +131,7 @@
       "tail": {
         "pass": true,
         "weighted_vertices": 3823,
-        "moved_m": 0.04587,
+        "moved_m": 0.04586,
         "torso_drift_m": 0.0
       },
       "tail_mid": {

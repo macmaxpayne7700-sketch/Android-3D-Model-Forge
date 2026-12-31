@@ -25,7 +25,7 @@
     {
       "check": "size_reasonable",
       "pass": true,
-      "detail": "9642444 bytes"
+      "detail": "9610816 bytes"
     },
     {
       "check": "expected_parts_present",
@@ -250,7 +250,7 @@
   ],
   "summary": {
     "valid": true,
-    "bytes": 9642444,
+    "bytes": 9610816,
     "meshes": 63,
     "mesh_nodes": [
       "Belly",
