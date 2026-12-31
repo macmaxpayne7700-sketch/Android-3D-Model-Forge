@@ -28,7 +28,7 @@ import snow_buddy  # noqa: E402
 import wolf  # noqa: E402
 import export_model  # noqa: E402
 
-GENERATOR_VERSION = "0.2.0"
+GENERATOR_VERSION = "0.3.0"
 DEFAULT_NAMES = {"chibi_humanoid": "Forge Kid", "clay_chibi": "Clay Chibi", "gorilla": "Gorilla", "round_buddy": "Round Buddy", "snow_buddy": "Snow Buddy", "lizard_warrior": "Lizard Warrior", "lizard_refined": "Lizard Warrior Refined", "wolf": "Nordic Wolf"}
 
 # --- T-pose construction parameters (the validator re-checks these on the exported GLB) ---
