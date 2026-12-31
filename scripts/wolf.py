@@ -134,9 +134,9 @@ def build(a, material, part):
 
     # Ears are pointed cones, set wide and swept slightly backward.
     for side, sx in (("L", 1), ("R", -1)):
-        ell(f"EarBase_{side}", (0.086, 0.078, 0.112), (sx * 0.145, -0.585, 1.010), coat, "head", (sx * -12, 0, sx * -10))
-        P.append(part(f"EarTip_{side}", "cone", (0.078, 0.086, 0.158),
-                      (sx * 0.155, -0.565, 1.105), coat, "head",
+        ell(f"EarBase_{side}", (0.086, 0.078, 0.098), (sx * 0.145, -0.585, 1.002), coat, "head", (sx * -12, 0, sx * -10))
+        P.append(part(f"EarTip_{side}", "cone", (0.078, 0.086, 0.132),
+                      (sx * 0.155, -0.565, 1.090), coat, "head",
                       rot=(sx * -12, 0, sx * -12), segments=24, subsurf=1))
         ell(f"EarInner_{side}", (0.038, 0.028, 0.078), (sx * 0.158, -0.650, 1.075), inner, "head")
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
