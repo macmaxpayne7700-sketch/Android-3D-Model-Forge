@@ -91,7 +91,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
-    ell("Head", (0.245, 0.365, 0.17), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
+    ell("Head", (0.238, 0.365, 0.164), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
     ell("Cheek_L", (0.068, 0.080, 0.048), (0.112, -0.710, 0.855), coat, "head")
     ell("Cheek_R", (0.068, 0.080, 0.048), (-0.112, -0.710, 0.855), coat, "head")
