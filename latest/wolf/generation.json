@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 19,
-  "triangles": 717320,
-  "vertices": 358738,
+  "triangles": 733136,
+  "vertices": 366654,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -24,13 +24,13 @@
     "Weathered Norse leather"
   ],
   "bbox_min_m": [
-    -0.3808,
+    -0.3415,
     -1.0868,
     0.0053
   ],
   "bbox_max_m": [
-    0.3808,
-    1.044,
+    0.3415,
+    1.0445,
     1.1195
   ],
   "rig": {
@@ -46,9 +46,9 @@
     "joints": {
       "front_upper.L": {
         "pass": true,
-        "weighted_vertices": 20752,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.0791,
+        "weighted_vertices": 19036,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.07125,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -64,9 +64,9 @@
       },
       "front_lower.L": {
         "pass": true,
-        "weighted_vertices": 16131,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.05481,
+        "weighted_vertices": 13364,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.05744,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -82,9 +82,9 @@
       },
       "front_paw.L": {
         "pass": true,
-        "weighted_vertices": 7724,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.01882,
+        "weighted_vertices": 6719,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.0218,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -100,9 +100,9 @@
       },
       "front_upper.R": {
         "pass": true,
-        "weighted_vertices": 20752,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.0791,
+        "weighted_vertices": 19036,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.07125,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -118,9 +118,9 @@
       },
       "front_lower.R": {
         "pass": true,
-        "weighted_vertices": 16131,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.05481,
+        "weighted_vertices": 13364,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.05744,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -136,9 +136,9 @@
       },
       "front_paw.R": {
         "pass": true,
-        "weighted_vertices": 7724,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.01882,
+        "weighted_vertices": 6719,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.0218,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -154,9 +154,9 @@
       },
       "hind_upper.L": {
         "pass": true,
-        "weighted_vertices": 16891,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.05819,
+        "weighted_vertices": 15292,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.05173,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -172,9 +172,9 @@
       },
       "hind_lower.L": {
         "pass": true,
-        "weighted_vertices": 8244,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.04527,
+        "weighted_vertices": 6457,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.047,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -190,9 +190,9 @@
       },
       "hind_paw.L": {
         "pass": true,
-        "weighted_vertices": 3370,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.003,
+        "weighted_vertices": 2867,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.00312,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -208,9 +208,9 @@
       },
       "hind_upper.R": {
         "pass": true,
-        "weighted_vertices": 16891,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.05819,
+        "weighted_vertices": 15292,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.05173,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -226,9 +226,9 @@
       },
       "hind_lower.R": {
         "pass": true,
-        "weighted_vertices": 8244,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.04527,
+        "weighted_vertices": 6457,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.047,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -244,9 +244,9 @@
       },
       "hind_paw.R": {
         "pass": true,
-        "weighted_vertices": 3370,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.00301,
+        "weighted_vertices": 2867,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.00312,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -263,7 +263,7 @@
       "head": {
         "pass": true,
         "weighted_vertices": 61044,
-        "torso_sample_vertices": 168654,
+        "torso_sample_vertices": 150748,
         "moved_m": 0.07222,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -281,7 +281,7 @@
       "jaw": {
         "pass": true,
         "weighted_vertices": 5252,
-        "torso_sample_vertices": 168654,
+        "torso_sample_vertices": 150748,
         "moved_m": 0.06141,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
@@ -298,9 +298,9 @@
       },
       "tail": {
         "pass": true,
-        "weighted_vertices": 13474,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.03524,
+        "weighted_vertices": 35816,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.0354,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -316,9 +316,9 @@
       },
       "tail_mid": {
         "pass": true,
-        "weighted_vertices": 10142,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.08341,
+        "weighted_vertices": 27016,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.08312,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -334,9 +334,9 @@
       },
       "tail_tip": {
         "pass": true,
-        "weighted_vertices": 7440,
-        "torso_sample_vertices": 168654,
-        "moved_m": 0.03648,
+        "weighted_vertices": 19754,
+        "torso_sample_vertices": 150748,
+        "moved_m": 0.03633,
         "torso_drift_m": 0.0,
         "drift_sample_index": 0,
         "drift_from": [
@@ -361,8 +361,8 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.349,
-          0.651,
+          0.365,
+          0.635,
           0.126,
           0.571
         ],
@@ -373,8 +373,8 @@
         "file": "nordic-wolf-side.png",
         "frame_extent": [
           0.176,
-          0.825,
-          0.198,
+          0.826,
+          0.201,
           0.553
         ],
         "focus_meshes": 19
@@ -383,10 +383,10 @@
         "view": "three-quarter",
         "file": "nordic-wolf-three-quarter.png",
         "frame_extent": [
-          0.184,
-          0.744,
-          0.109,
-          0.582
+          0.185,
+          0.745,
+          0.114,
+          0.581
         ],
         "focus_meshes": 19
       },
@@ -394,8 +394,8 @@
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.357,
-          0.643,
+          0.372,
+          0.628,
           0.148,
           0.554
         ],
@@ -405,10 +405,10 @@
         "view": "rear-three-quarter",
         "file": "nordic-wolf-rear-three-quarter.png",
         "frame_extent": [
-          0.265,
+          0.27,
           0.825,
-          0.135,
-          0.599
+          0.139,
+          0.598
         ],
         "focus_meshes": 19
       },
