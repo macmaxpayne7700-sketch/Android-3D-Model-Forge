@@ -49,8 +49,8 @@ def build(a, material, part):
     fur_noise.inputs["Detail"].default_value = 2.0
     fur_noise.inputs["Roughness"].default_value = 0.68
     fur_bump = coat_nodes.new("ShaderNodeBump")
-    fur_bump.inputs["Strength"].default_value = 0.075
-    fur_bump.inputs["Distance"].default_value = 0.003
+    fur_bump.inputs["Strength"].default_value = 0.045
+    fur_bump.inputs["Distance"].default_value = 0.0018
     fur_coord = coat_nodes.new("ShaderNodeTexCoord")
     coat_links.new(fur_coord.outputs["Generated"], fur_noise.inputs["Vector"])
     coat_links.new(fur_noise.outputs["Fac"], fur_bump.inputs["Height"])
@@ -305,7 +305,7 @@ def fuse_anatomy(parts):
         relax.factor = 0.68
         # The continuous torso still shows broad remesh transitions in the six-view render.
         # Apply a longer low-strength relax only to the body shell; preserve skull and tail.
-        relax.iterations = 20 if merged_name == "Body" else 10
+        relax.iterations = 40 if merged_name == "Body" else (30 if merged_name == "Tail" else 12)
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
@@ -331,12 +331,12 @@ def fuse_anatomy(parts):
         for side in ("L", "R")
         for toe in (-1, 0, 1)
     ]
-    merge(body_parts, "Body", "body_full", 0.0045)
+    merge(body_parts, "Body", "body_full", 0.0038)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
           "Head", "head", 0.004)
     merge(["Tail", "TailMid", "TailTip"],
-          "Tail", "tail_full", 0.0055)
+          "Tail", "tail_full", 0.0045)
     bpy.ops.object.select_all(action="DESELECT")
     return parts
