@@ -284,6 +284,7 @@ def _wolf_weight_candidates(obj, vertex=None):
         # The voxel-unioned tail loses the original part boundaries. Start the
         # final segment's influence where the TailTip mesh begins, with overlap
         # onto tail_mid so the joint remains smoothly blended after remeshing.
+        # This region is explicitly checked by the wolf deformation test.
         if y > 0.68 and z < 0.68:
             return ["tail_mid", "tail_tip"]
         if y < 0.60:
