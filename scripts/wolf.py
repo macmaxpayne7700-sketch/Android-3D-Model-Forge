@@ -74,13 +74,45 @@ def build(a, material, part):
         return P[-1]
 
     def link(name, start, end, radius, mat, bone):
+        # Build a tapered anatomical tube instead of a stretched sphere. The changing
+        # cross-section gives shoulders, forearms, neck and tail a continuous muscle line.
         a0, a1 = Vector(start), Vector(end)
         d = a1 - a0
+        length = d.length + radius * 1.25
         mid = (a0 + a1) * 0.5
-        rot = [math.degrees(v) for v in d.to_track_quat("Z", "Y").to_euler()]
-        # The primitive dimensions are full diameters; extend the capsule past both endpoints
-        # so adjacent body segments overlap instead of appearing as floating beads.
-        return ell(name, (radius * 1.65, radius * 1.65, d.length + radius * 1.4), mid, mat, bone, rot)
+        quat = d.to_track_quat("Z", "Y")
+        profile = [
+            (-0.50, 0.70), (-0.39, 0.88), (-0.20, 1.02),
+            (0.02, 1.08), (0.24, 0.94), (0.40, 0.78), (0.50, 0.62),
+        ]
+        sides = 24
+        verts, faces = [], []
+        for t, scale in profile:
+            z = t * length
+            rx, ry = radius * 1.42 * scale, radius * 1.18 * scale
+            for j in range(sides):
+                angle = 2.0 * math.pi * j / sides
+                local = Vector((rx * math.cos(angle), ry * math.sin(angle), z))
+                verts.append(tuple(mid + quat @ local))
+        for ring in range(len(profile) - 1):
+            for j in range(sides):
+                a = ring * sides + j
+                b = ring * sides + (j + 1) % sides
+                c = (ring + 1) * sides + (j + 1) % sides
+                e = (ring + 1) * sides + j
+                faces.append((a, b, c, e))
+        faces.append(tuple(range(sides - 1, -1, -1)))
+        faces.append(tuple((len(profile) - 1) * sides + j for j in range(sides)))
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(verts, [], faces)
+        mesh.update()
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        for poly in mesh.polygons:
+            poly.use_smooth = True
+        mesh.materials.append(mat)
+        obj["bone"] = bone
+        return obj
 
     # Long wolf torso and muscular chest/shoulder mass.
     ell("Body", (0.295, 0.79, 0.265), (0, 0.055, 0.705), coat, "spine")
