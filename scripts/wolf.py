@@ -124,7 +124,7 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
-    ell("Head", (0.222, 0.355, 0.148), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
+    ell("Head", (0.205, 0.345, 0.145), (0, -0.675, 0.905), coat, "head", (0, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
     ell("Cheek_L", (0.058, 0.072, 0.040), (0.112, -0.710, 0.855), coat, "head")
     ell("Cheek_R", (0.058, 0.072, 0.040), (-0.112, -0.710, 0.855), coat, "head")
@@ -173,9 +173,9 @@ def build(a, material, part):
                       (sx * 0.150, -0.585, 1.045), coat, "head",
                       rot=(sx * -10, 0, sx * -10), segments=32, subsurf=2))
         # Recessed eye cluster follows the actual ellipsoid surface at this x/z.
-        ell(f"EyeSocket_{side}", (0.030, 0.012, 0.021), (sx * 0.102, -0.748, 0.958), dark, "head")
-        ell(f"Eye_{side}", (0.014, 0.008, 0.012), (sx * 0.102, -0.756, 0.959), blue, "head")
-        ell(f"EyeGlint_{side}", (0.003, 0.002, 0.003), (sx * 0.099, -0.762, 0.963), white, "head")
+        ell(f"EyeSocket_{side}", (0.025, 0.010, 0.017), (sx * 0.102, -0.748, 0.958), dark, "head")
+        ell(f"Eye_{side}", (0.010, 0.006, 0.009), (sx * 0.102, -0.756, 0.959), blue, "head")
+        ell(f"EyeGlint_{side}", (0.0025, 0.0015, 0.0025), (sx * 0.099, -0.762, 0.963), white, "head")
         ell(f"Brow_{side}", (0.052, 0.092, 0.026), (sx * 0.105, -0.720, 0.982), coat, "head", (sx * -8, 0, sx * -12))
 
     # Four clearly separated, jointed legs with broad toes and dark claws.
