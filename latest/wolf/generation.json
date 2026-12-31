@@ -12,8 +12,8 @@
     "shoes": "#F4F1EA"
   },
   "parts": 58,
-  "triangles": 349084,
-  "vertices": 174654,
+  "triangles": 339132,
+  "vertices": 169682,
   "materials": [
     "Aged Norse gold",
     "Charcoal details",
@@ -25,14 +25,14 @@
     "Weathered Norse leather"
   ],
   "bbox_min_m": [
-    -0.337,
+    -0.3118,
     -1.0678,
-    0.003
+    0.005
   ],
   "bbox_max_m": [
-    0.337,
+    0.3118,
     1.0068,
-    1.1697
+    1.1515
   ],
   "rig": {
     "bones": 21,
@@ -47,80 +47,80 @@
     "joints": {
       "front_upper.L": {
         "pass": true,
-        "weighted_vertices": 1740,
-        "moved_m": 0.0656,
+        "weighted_vertices": 1340,
+        "moved_m": 0.06429,
         "torso_drift_m": 0.0
       },
       "front_lower.L": {
         "pass": true,
-        "weighted_vertices": 2433,
-        "moved_m": 0.07124,
+        "weighted_vertices": 2169,
+        "moved_m": 0.07283,
         "torso_drift_m": 0.0
       },
       "front_paw.L": {
         "pass": true,
         "weighted_vertices": 18382,
-        "moved_m": 0.05295,
+        "moved_m": 0.05085,
         "torso_drift_m": 0.0
       },
       "front_upper.R": {
         "pass": true,
-        "weighted_vertices": 1740,
-        "moved_m": 0.0656,
+        "weighted_vertices": 1340,
+        "moved_m": 0.06429,
         "torso_drift_m": 0.0
       },
       "front_lower.R": {
         "pass": true,
-        "weighted_vertices": 2433,
-        "moved_m": 0.07124,
+        "weighted_vertices": 2169,
+        "moved_m": 0.07283,
         "torso_drift_m": 0.0
       },
       "front_paw.R": {
         "pass": true,
         "weighted_vertices": 18382,
-        "moved_m": 0.05295,
+        "moved_m": 0.05085,
         "torso_drift_m": 0.0
       },
       "hind_upper.L": {
         "pass": true,
-        "weighted_vertices": 2017,
-        "moved_m": 0.06495,
+        "weighted_vertices": 1701,
+        "moved_m": 0.06557,
         "torso_drift_m": 0.0
       },
       "hind_lower.L": {
         "pass": true,
-        "weighted_vertices": 2574,
-        "moved_m": 0.06855,
+        "weighted_vertices": 2379,
+        "moved_m": 0.06887,
         "torso_drift_m": 0.0
       },
       "hind_paw.L": {
         "pass": true,
         "weighted_vertices": 18382,
-        "moved_m": 0.05072,
+        "moved_m": 0.04856,
         "torso_drift_m": 0.0
       },
       "hind_upper.R": {
         "pass": true,
-        "weighted_vertices": 2017,
-        "moved_m": 0.06495,
+        "weighted_vertices": 1701,
+        "moved_m": 0.06557,
         "torso_drift_m": 0.0
       },
       "hind_lower.R": {
         "pass": true,
-        "weighted_vertices": 2574,
-        "moved_m": 0.06855,
+        "weighted_vertices": 2379,
+        "moved_m": 0.06887,
         "torso_drift_m": 0.0
       },
       "hind_paw.R": {
         "pass": true,
         "weighted_vertices": 18382,
-        "moved_m": 0.05072,
+        "moved_m": 0.04856,
         "torso_drift_m": 0.0
       },
       "head": {
         "pass": true,
-        "weighted_vertices": 36607,
-        "moved_m": 0.06337,
+        "weighted_vertices": 36147,
+        "moved_m": 0.06381,
         "torso_drift_m": 0.0
       },
       "jaw": {
@@ -158,10 +158,10 @@
         "view": "front",
         "file": "nordic-wolf-front.png",
         "frame_extent": [
-          0.363,
-          0.637,
-          0.135,
-          0.596
+          0.374,
+          0.626,
+          0.138,
+          0.589
         ],
         "focus_meshes": 58
       },
@@ -171,8 +171,8 @@
         "frame_extent": [
           0.174,
           0.81,
-          0.204,
-          0.578
+          0.206,
+          0.572
         ],
         "focus_meshes": 58
       },
@@ -182,8 +182,8 @@
         "frame_extent": [
           0.185,
           0.702,
-          0.13,
-          0.591
+          0.134,
+          0.584
         ],
         "focus_meshes": 58
       },
@@ -191,10 +191,10 @@
         "view": "back",
         "file": "nordic-wolf-back.png",
         "frame_extent": [
-          0.37,
-          0.63,
-          0.175,
-          0.578
+          0.38,
+          0.62,
+          0.179,
+          0.572
         ],
         "focus_meshes": 58
       },
@@ -204,8 +204,8 @@
         "frame_extent": [
           0.271,
           0.78,
-          0.163,
-          0.611
+          0.169,
+          0.606
         ],
         "focus_meshes": 58
       },
@@ -215,8 +215,8 @@
         "frame_extent": [
           0.076,
           0.939,
-          0.247,
-          0.822
+          0.255,
+          0.803
         ],
         "focus_meshes": 21
       }
