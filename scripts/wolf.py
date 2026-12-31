@@ -124,10 +124,10 @@ def build(a, material, part):
 
     # Neck slopes forward into a broad, angular wolf head.
     link("Neck", (0, -0.28, 0.77), (0, -0.60, 0.91), 0.185, coat, "neck")
-    ell("Head", (0.238, 0.365, 0.164), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
+    ell("Head", (0.222, 0.355, 0.148), (0, -0.675, 0.905), coat, "head", (3, 0, 0))
     # Low cheek planes blend into the longer skull instead of reading as separate balls.
-    ell("Cheek_L", (0.068, 0.080, 0.048), (0.112, -0.710, 0.855), coat, "head")
-    ell("Cheek_R", (0.068, 0.080, 0.048), (-0.112, -0.710, 0.855), coat, "head")
+    ell("Cheek_L", (0.058, 0.072, 0.040), (0.112, -0.710, 0.855), coat, "head")
+    ell("Cheek_R", (0.058, 0.072, 0.040), (-0.112, -0.710, 0.855), coat, "head")
 
     # A single tapered, ring-built muzzle replaces the detached pill-shaped primitive.
     def muzzle_mesh():
@@ -299,8 +299,8 @@ def fuse_anatomy(parts):
             poly.material_index = 0
             poly.use_smooth = True
         relax = active.modifiers.new("Anatomical surface relax", "SMOOTH")
-        relax.factor = 0.48
-        relax.iterations = 4
+        relax.factor = 0.66
+        relax.iterations = 8
         bpy.context.view_layer.objects.active = active
         bpy.ops.object.modifier_apply(modifier=relax.name)
         active["wolf_region"] = region
@@ -326,7 +326,7 @@ def fuse_anatomy(parts):
         for side in ("L", "R")
         for toe in (-1, 0, 1)
     ]
-    merge(body_parts, "Body", "body_full", 0.0045)
+    merge(body_parts, "Body", "body_full", 0.0038)
     merge(["Head", "Cheek_L", "Cheek_R", "Muzzle",
            "EarBase_L", "EarBase_R", "EarTip_L", "EarTip_R",
            "EarInner_L", "EarInner_R"],
