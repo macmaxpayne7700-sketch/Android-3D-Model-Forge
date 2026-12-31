@@ -369,7 +369,7 @@ def _wolf_body_points(parts):
                                              "hind_upper.", "hind_lower.", "hind_paw."))}
         ev = obj.evaluated_get(dg)
         for vertex in obj.data.vertices:
-            if any(g.group in leg_groups and g.weight > 0.05 for g in vertex.groups):
+            if any(g.group in leg_groups and g.weight > 1e-6 for g in vertex.groups):
                 continue
             out.append(ev.matrix_world @ ev.data.vertices[vertex.index].co)
     return out
