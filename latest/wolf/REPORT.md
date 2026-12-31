@@ -4,7 +4,7 @@
 
 | Property | Value |
 |---|---|
-| Generator | `wolf` v0.3.0 |
+| Generator | `wolf` v0.4.0 |
 | Blender | 4.2.3 LTS |
 | Pose | T-pose (verified) |
 | Height | 1.1465 m |
@@ -13,7 +13,7 @@
 | Vertices / triangles (GLB) | 169682 / 339132 |
 | Materials | Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights, Weathered Norse leather |
 | Rig | 21 bones, constrained blended per-vertex skinning |
-| GLB size | 8661 KB |
+| GLB size | 8568 KB |
 
 ## Checks
 
@@ -21,7 +21,7 @@
 - ✅ `glb_structure_valid` 58 meshes, 169682 verts, 339132 tris
 - ✅ `materials_present` Aged Norse gold, Charcoal details, Ear inner, Glacial blue eyes, Silver frost coat, Slate underfur, Snow highlights, Weathered Norse leather
 - ✅ `materials_assigned` 0 primitives without material
-- ✅ `size_reasonable` 8868416 bytes
+- ✅ `size_reasonable` 8773532 bytes
 - ✅ `expected_parts_present` 18 parts
 - ✅ `geometry_finite` 
 - ✅ `bbox_nonzero` size (0.624, 2.075, 1.146) m
